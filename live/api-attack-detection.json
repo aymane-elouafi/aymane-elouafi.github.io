@@ -4,10 +4,10 @@
  "url": "https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI",
  "branch": "main",
  "created_at": "2026-11-11T21:46:13Z",
- "pushed_at": "2026-11-21T13:55:23Z",
+ "pushed_at": "2026-11-21T20:41:49Z",
  "stars": 0,
  "languages": {
-  "Python": 417914,
+  "Python": 422299,
   "CSS": 35112,
   "JavaScript": 30024,
   "Go": 5365,
@@ -15,9 +15,9 @@
   "Dockerfile": 397,
   "Shell": 394
  },
- "commit_count": 15,
- "files": 107,
- "bytes": 1698753,
+ "commit_count": 18,
+ "files": 109,
+ "bytes": 1704076,
  "top": [
   {
    "path": ".dockerignore",
@@ -101,6 +101,24 @@
   }
  ],
  "commits": [
+  {
+   "sha": "d56a34d",
+   "msg": "Create the response/honeypot settings object in the main process when running several workers (fixes the Honeypots & Lea",
+   "date": "2026-11-21T20:39:43Z",
+   "url": "https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/commit/d56a34ddf212babc1b44d000150e9a7b56891680"
+  },
+  {
+   "sha": "6303c43",
+   "msg": "Add SIEM export: JSON-lines file and CEF over UDP syslog",
+   "date": "2026-11-21T16:49:10Z",
+   "url": "https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/commit/6303c4365da3bf36e573fb9026b41a5d99f14f3e"
+  },
+  {
+   "sha": "dd56920",
+   "msg": "Skip the body-read timeout for requests that cannot have a body",
+   "date": "2026-11-21T13:57:47Z",
+   "url": "https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/commit/dd56920db356490425d684bcff9d5e1c630ed624"
+  },
   {
    "sha": "959121b",
    "msg": "Use uvloop when installed; add uvloop/httptools to requirements; record measured gain",
@@ -4539,5 +4557,5 @@
    }
   ]
  },
- "synced_at": "2026-11-21T19:40:56.114Z"
+ "synced_at": "2026-11-21T23:56:57.671Z"
 }
