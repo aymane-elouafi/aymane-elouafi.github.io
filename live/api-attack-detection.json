@@ -4,10 +4,10 @@
  "url": "https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI",
  "branch": "main",
  "created_at": "2026-11-11T21:46:13Z",
- "pushed_at": "2026-11-21T11:49:46Z",
+ "pushed_at": "2026-11-21T13:55:23Z",
  "stars": 0,
  "languages": {
-  "Python": 409094,
+  "Python": 417914,
   "CSS": 35112,
   "JavaScript": 30024,
   "Go": 5365,
@@ -15,9 +15,9 @@
   "Dockerfile": 397,
   "Shell": 394
  },
- "commit_count": 12,
- "files": 106,
- "bytes": 1690257,
+ "commit_count": 15,
+ "files": 107,
+ "bytes": 1698753,
  "top": [
   {
    "path": ".dockerignore",
@@ -101,6 +101,24 @@
   }
  ],
  "commits": [
+  {
+   "sha": "959121b",
+   "msg": "Use uvloop when installed; add uvloop/httptools to requirements; record measured gain",
+   "date": "2026-11-21T13:42:17Z",
+   "url": "https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/commit/959121bfa172bd96cfa31fb36f29a5dfb31301c0"
+  },
+  {
+   "sha": "05377ad",
+   "msg": "Add Prometheus /metrics endpoint to the admin API",
+   "date": "2026-11-21T13:36:18Z",
+   "url": "https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/commit/05377ad452046a66ccf5f00951e03f8778e0410b"
+  },
+  {
+   "sha": "82c4671",
+   "msg": "Add multi-worker gateway (proxy.workers), raw-socket load tester, throughput measurements",
+   "date": "2026-11-21T13:23:37Z",
+   "url": "https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/commit/82c4671119d47a3af3f2aa3dacbd71ab29e3a1a8"
+  },
   {
    "sha": "1da9986",
    "msg": "Add load tester and first performance numbers; cap per-client history at 500",
@@ -4521,5 +4539,5 @@
    }
   ]
  },
- "synced_at": "2026-11-21T12:26:38.013Z"
+ "synced_at": "2026-11-21T19:40:56.114Z"
 }
