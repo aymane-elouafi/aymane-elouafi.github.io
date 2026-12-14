@@ -1,0 +1,185 @@
+<svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hero-art-title" preserveAspectRatio="xMidYMid slice">
+  <title id="hero-art-title">A painting of the enterprise lab as a walled town at dawn: the gatehouse with a green flag is the firewall, the watchtower sweeping its light is the IDS, and a traveller in a red cloak walks up the road.</title>
+  <defs>
+    <filter id="h-edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="h-brush" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.06" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- pigment: blotchy light/dark variation, like gouache drying unevenly -->
+    <filter id="h-pigment" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="4"/>
+      <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0 0.16  0 0 0 1.4 -0.55"/>
+    </filter>
+    <filter id="h-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 1.6 -0.62"/>
+    </filter>
+    <filter id="h-fleck" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="9" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.93  0 0 0 9 -6.2"/>
+    </filter>
+    <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fa6d8"/>
+      <stop offset=".34" stop-color="#a7cbe8"/>
+      <stop offset=".56" stop-color="#efd9c0"/>
+      <stop offset=".72" stop-color="#f6c391"/>
+    </linearGradient>
+    <linearGradient id="h-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7b6e3"/><stop offset="1" stop-color="#a593cf"/>
+    </linearGradient>
+    <linearGradient id="h-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#97b0de"/><stop offset="1" stop-color="#7590c8"/>
+    </linearGradient>
+    <linearGradient id="h-hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bddca4"/><stop offset="1" stop-color="#9dc98d"/>
+    </linearGradient>
+    <linearGradient id="h-hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#97c886"/><stop offset="1" stop-color="#6fa86a"/>
+    </linearGradient>
+    <linearGradient id="h-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6cab68"/><stop offset="1" stop-color="#4b8c56"/>
+    </linearGradient>
+    <linearGradient id="h-tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dcc29a"/><stop offset=".55" stop-color="#f3e3c6"/><stop offset="1" stop-color="#fbf0dc"/>
+    </linearGradient>
+    <linearGradient id="h-cypress" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#24543f"/><stop offset=".6" stop-color="#2f6b4f"/><stop offset="1" stop-color="#4b8a5f"/>
+    </linearGradient>
+    <radialGradient id="h-sunglow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fde6b0" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#fbd79a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fbd79a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="h-lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff2c2" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff2c2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ===== sky ===== -->
+  <rect width="600" height="720" fill="url(#h-sky)"/>
+  <g filter="url(#h-brush)" fill="none" stroke-linecap="round" opacity=".5">
+    <path d="M-20 70 C 120 58 240 84 380 66 S 560 56 640 72" stroke="#9fc5e6" stroke-width="22"/>
+    <path d="M40 140 C 160 128 300 150 420 134 S 560 128 620 140" stroke="#c4dcef" stroke-width="16"/>
+    <path d="M-20 214 C 100 204 220 226 340 210 S 520 200 640 218" stroke="#dbe7ef" stroke-width="18"/>
+    <path d="M-20 288 C 140 280 260 300 400 286 S 560 280 640 292" stroke="#f9e1c3" stroke-width="20"/>
+    <path d="M60 330 C 200 322 320 340 460 328" stroke="#fbd3a6" stroke-width="12"/>
+  </g>
+
+  <!-- sun -->
+  <circle cx="420" cy="332" r="150" fill="url(#h-sunglow)"/>
+  <circle cx="420" cy="332" r="56" fill="#f5ae55" filter="url(#h-edge)"/>
+  <path d="M378 318 A 46 46 0 0 1 452 298" fill="none" stroke="#fbd08a" stroke-width="10" stroke-linecap="round" opacity=".8" filter="url(#h-edge)"/>
+
+
+  <!-- ===== mountains ===== -->
+  <g filter="url(#h-edge)">
+    <path d="M-30 430 L50 352 L104 380 L190 300 L262 364 L320 322 L384 378 L456 324 L522 364 L630 296 L630 500 L-30 500 Z" fill="url(#h-far)"/>
+    <!-- sunlit faces (light comes from the right) -->
+    <path d="M190 300 L262 364 L238 368 L214 336 Z M320 322 L384 378 L364 380 L338 346 Z M456 324 L522 364 L502 368 L476 342 Z M50 352 L104 380 L86 384 L66 364 Z" fill="#ddd0ef" opacity=".75"/>
+    <path d="M-30 452 L36 410 L108 436 L176 392 L250 432 L326 396 L404 438 L482 402 L556 432 L630 400 L630 520 L-30 520 Z" fill="url(#h-mid)"/>
+    <path d="M176 392 L250 432 L230 436 L198 410 Z M326 396 L404 438 L384 442 L348 414 Z M482 402 L556 432 L536 436 L504 418 Z" fill="#b3c6e8" opacity=".7"/>
+  </g>
+
+  <!-- ===== hills ===== -->
+  <g filter="url(#h-brush)">
+    <path d="M-30 506 C 50 478 130 484 196 474 C 260 450 352 446 424 470 C 486 480 560 476 630 490 L630 580 L-30 580 Z" fill="url(#h-hill1)"/>
+    <path d="M-30 548 C 80 526 160 518 230 522 C 310 526 400 512 476 522 C 540 530 592 526 630 536 L630 640 L-30 640 Z" fill="url(#h-hill2)"/>
+  </g>
+  <g filter="url(#h-brush)" fill="none" stroke-linecap="round" opacity=".45">
+    <path d="M20 520 C 80 506 140 504 190 498" stroke="#d3e8bd" stroke-width="7"/>
+    <path d="M440 492 C 500 494 560 492 610 500" stroke="#d3e8bd" stroke-width="6"/>
+    <path d="M30 566 C 110 552 170 548 240 550" stroke="#5f9c5d" stroke-width="8"/>
+    <path d="M380 556 C 450 548 520 552 600 560" stroke="#5f9c5d" stroke-width="8"/>
+  </g>
+
+  <!-- ===== the town ===== -->
+  <g class="town" filter="url(#h-edge)">
+    <!-- houses behind the wall: one roof color per zone -->
+    <path d="M182 458 L182 420 L206 398 L230 420 L230 458 Z" fill="#f7e9cf"/>
+    <path d="M182 458 L182 420 L196 407 L196 458 Z" fill="#e8d1aa"/>
+    <path d="M176 423 L206 394 L236 423 Z" fill="#ec7046"/><path d="M176 423 L206 394 L206 423 Z" fill="#c9502c"/>
+    <path d="M230 458 L230 428 L250 410 L270 428 L270 458 Z" fill="#f3e2c3"/>
+    <path d="M224 431 L250 406 L276 431 Z" fill="#4f7fd6"/><path d="M224 431 L250 406 L250 431 Z" fill="#3961b4"/>
+    <path d="M334 458 L334 428 L356 408 L378 428 L378 458 Z" fill="#f7e9cf"/>
+    <path d="M328 431 L356 403 L384 431 Z" fill="#f0bd45"/><path d="M328 431 L356 403 L356 431 Z" fill="#d49b26"/>
+    <path d="M378 458 L378 420 L400 400 L422 420 L422 458 Z" fill="#f3e2c3"/>
+    <path d="M372 423 L400 395 L428 423 Z" fill="#f29aaa"/><path d="M372 423 L400 395 L400 423 Z" fill="#d97588"/>
+    <rect x="199" y="430" width="6" height="9" rx="1.5" fill="#6b4a33"/><rect x="246" y="436" width="6" height="8" rx="1.5" fill="#f6c35a"/>
+    <rect x="352" y="436" width="6" height="8" rx="1.5" fill="#6b4a33"/><rect x="396" y="430" width="6" height="9" rx="1.5" fill="#f6c35a"/>
+    <!-- the keep -->
+    <rect x="146" y="388" width="38" height="88" fill="url(#h-tower)"/>
+    <path d="M140 391 L165 344 L190 391 Z" fill="#8a6cc9"/><path d="M140 391 L165 344 L165 391 Z" fill="#6a4ca8"/>
+    <rect x="160" y="404" width="8" height="12" rx="4" fill="#6b4a33"/>
+    <!-- the wall and its merlons -->
+    <path d="M140 486 L140 450 L152 450 L152 440 L166 440 L166 450 L180 450 L180 440 L194 440 L194 450 L208 450 L208 440 L222 440 L222 450 L236 450 L236 440 L250 440 L250 450 L264 450 L264 486 Z" fill="#f4e3c5"/>
+    <path d="M336 486 L336 440 L350 440 L350 450 L364 450 L364 440 L378 440 L378 450 L392 450 L392 440 L406 440 L406 450 L420 450 L420 440 L434 440 L434 450 L446 450 L446 486 Z" fill="#f4e3c5"/>
+    <path d="M140 476 L264 476 L264 486 L140 486 Z M336 476 L446 476 L446 486 L336 486 Z" fill="#dcc29a"/>
+    <!-- the gatehouse: the firewall -->
+    <path d="M262 490 L262 402 L276 402 L276 392 L290 392 L290 402 L310 402 L310 392 L324 392 L324 402 L338 402 L338 490 Z" fill="#fbf0da"/>
+    <path d="M262 490 L262 402 L276 402 L276 392 L284 392 L284 490 Z" fill="#e9d3ae"/>
+    <path d="M284 490 L284 460 C 284 442 316 442 316 460 L316 490 Z" fill="#5b4636"/>
+    <path d="M288 490 L288 462 C 288 448 312 448 312 462 L312 490" fill="none" stroke="#8a6a4f" stroke-width="2" opacity=".6"/>
+    <rect x="293" y="412" width="14" height="18" rx="7" fill="#f6c35a"/>
+    <!-- the watchtower: the IDS -->
+    <rect x="428" y="356" width="30" height="130" fill="url(#h-tower)"/>
+    <rect x="422" y="336" width="42" height="24" fill="#f8cf6a"/>
+    <rect x="422" y="336" width="12" height="24" fill="#e2b04c"/>
+    <path d="M416 338 L443 304 L470 338 Z" fill="#2a9590"/><path d="M416 338 L443 304 L443 338 Z" fill="#16706f"/>
+    <rect x="439" y="380" width="8" height="12" rx="4" fill="#6b4a33"/>
+  </g>
+  <!-- ===== the road and the meadow ===== -->
+  <rect x="0" y="600" width="600" height="120" fill="#5f9e5e"/>
+  <path filter="url(#h-brush)" d="M300 488 C 298 520 256 538 220 560 C 172 590 124 616 98 656 C 80 684 74 706 66 740 L196 740 C 192 708 206 680 230 654 C 262 622 306 602 320 570 C 334 540 326 512 318 488 Z" fill="#f0cf99"/>
+  <path filter="url(#h-brush)" d="M300 488 C 298 520 256 538 220 560 C 172 590 124 616 98 656 C 80 684 74 706 66 740 L96 740 C 102 708 112 682 132 656 C 160 622 212 594 248 570 C 282 548 302 520 306 488 Z" fill="#ddb377"/>
+  <g filter="url(#h-brush)">
+    <path d="M-30 602 C 60 590 128 596 168 612 C 138 652 112 692 102 740 L-30 740 Z" fill="url(#h-front)"/>
+    <path d="M630 590 C 540 580 444 592 366 604 C 336 644 306 692 288 740 L630 740 Z" fill="url(#h-front)"/>
+  </g>
+  <!-- grass strokes -->
+  <g fill="none" stroke-linecap="round" opacity=".85">
+    <path d="M24 664 l5 -16 M40 674 l-2 -15 M56 660 l4 -14 M150 668 l5 -14 M380 650 l-4 -15 M404 640 l4 -13 M444 662 l-3 -14 M536 640 l-5 -15 M556 654 l3 -15 M586 690 l-4 -14 M320 690 l3 -14" stroke="#3f7f47" stroke-width="2.4"/>
+    <path d="M32 700 l4 -14 M128 706 l-3 -13 M362 704 l4 -14 M498 708 l-3 -14 M574 714 l4 -14" stroke="#86c070" stroke-width="2.4"/>
+  </g>
+
+  <!-- trees -->
+  <g filter="url(#h-edge)">
+    <path d="M68 646 C 48 604 54 540 78 496 C 102 540 106 604 88 646 Z" fill="url(#h-cypress)"/>
+    <path d="M104 656 C 88 620 92 566 110 532 C 128 566 130 620 118 656 Z" fill="url(#h-cypress)"/>
+    <rect x="514" y="584" width="6" height="34" fill="#6b4a33"/><rect x="551" y="600" width="6" height="30" fill="#6b4a33"/>
+    <circle cx="518" cy="560" r="36" fill="#4f9a63"/><circle cx="530" cy="550" r="22" fill="#6fb877" opacity=".8"/>
+    <circle cx="556" cy="584" r="27" fill="#3f8a5f"/><circle cx="564" cy="576" r="15" fill="#5fa86c" opacity=".8"/>
+    <path d="M470 606 C 450 570 454 522 472 490 C 490 522 494 570 482 606 Z" fill="url(#h-cypress)"/>
+  </g>
+
+  <!-- flowers -->
+  <g class="flowers">
+    <circle cx="40" cy="680" r="5" fill="#f29aaa"/><circle cx="60" cy="704" r="4" fill="#f9cb7a"/><circle cx="22" cy="714" r="4" fill="#fff8ee"/>
+    <circle cx="134" cy="702" r="4" fill="#fff8ee"/><circle cx="152" cy="686" r="5" fill="#f29aaa"/>
+    <circle cx="374" cy="674" r="5" fill="#f9cb7a"/><circle cx="400" cy="696" r="4" fill="#f29aaa"/><circle cx="432" cy="666" r="4" fill="#fff8ee"/>
+    <circle cx="472" cy="702" r="5" fill="#f29aaa"/><circle cx="514" cy="678" r="4" fill="#f9cb7a"/><circle cx="550" cy="708" r="5" fill="#fff8ee"/>
+    <circle cx="582" cy="662" r="4" fill="#f29aaa"/><circle cx="332" cy="710" r="4" fill="#fff8ee"/><circle cx="452" cy="688" r="3" fill="#b39ddb"/>
+  </g>
+
+  <!-- the traveller in red: the attacker walking up to the gate -->
+  <g class="traveller" transform="translate(180 604)">
+    <ellipse cx="0" cy="27" rx="12" ry="3" fill="#3a2e25" opacity=".18"/>
+    <path d="M-11 26 L0 -6 L11 26 Z" fill="#d8482b"/>
+    <path d="M-11 26 L0 -6 L-2 26 Z" fill="#b2361d"/>
+    <circle cx="0" cy="-10" r="6.5" fill="#f1c8a0"/>
+    <path d="M-7.5 -9 C -7 -21 7 -21 7.5 -9 C 4 -14 -4 -14 -7.5 -9 Z" fill="#b2361d"/>
+    <line x1="9" y1="8" x2="17" y2="2" stroke="#4a3a2e" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="18" cy="6" r="9" fill="url(#h-lamp)"/>
+    <circle cx="18" cy="6" r="3.6" fill="#f9cb7a"/>
+  </g>
+
+
+  <!-- paint texture over everything -->
+  <rect width="600" height="720" filter="url(#h-pigment)" opacity=".35" style="mix-blend-mode:multiply"/>
+  <rect width="600" height="720" filter="url(#h-grain)" opacity=".5" style="mix-blend-mode:multiply"/>
+  <rect width="600" height="720" filter="url(#h-fleck)" opacity=".5"/>
+</svg>

@@ -25,7 +25,7 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#fbf6ec">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/cloud-soc-aws.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -106,11 +106,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=62364b4f85">
-  <script defer src="/menu.js?v=62364b4f85"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..700,100,1;1,9..144,500..700,100,1&family=Figtree:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=b851fa7067">
+  <script defer src="/menu.js?v=b851fa7067"></script>
 </head>
-<body class="page-doc">
+<body class="page-doc" data-phase="project">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
@@ -140,7 +140,7 @@
         </ul>
       </details>
       <p class="nav-title">Methodology</p>
-      <details class="nav-group" open>
+      <details class="nav-group" data-phase="recon" open>
         <summary><span class="nav-num">01</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
         <p class="nav-sec">Host Discovery &amp; Port Scanning</p>
         <ul>
@@ -162,19 +162,19 @@
           <li><a href="/linux-remote-management.html">Linux Remote Management (SSH, Rsync, R-Services)</a></li>
         </ul>
       </details>
-      <div class="nav-group nav-empty"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
-      <details class="nav-group" open>
+      <div class="nav-group nav-empty" data-phase="vuln"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
+      <details class="nav-group" data-phase="exploit" open>
         <summary><span class="nav-num">03</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
         <p class="nav-sec">Web Exploitation</p>
         <ul>
           <li><a href="/wordpress.html">Hacking WordPress</a></li>
         </ul>
       </details>
-      <div class="nav-group nav-empty"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
-      <div class="nav-group nav-empty"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
-      <div class="nav-group nav-empty"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty" data-phase="post"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty" data-phase="lateral"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty" data-phase="ad"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
       <p class="nav-title">More</p>
-      <details class="nav-group" open>
+      <details class="nav-group" data-phase="project" open>
         <summary><span class="nav-num"></span><span class="nav-label">Project write-ups</span><span class="nav-count">4</span></summary>
         <ul>
           <li><a href="/enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
@@ -183,7 +183,7 @@
           <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
         </ul>
       </details>
-      <details class="nav-group">
+      <details class="nav-group" data-phase="walk">
         <summary><span class="nav-num"></span><span class="nav-label">Walkthroughs</span><span class="nav-count">1</span></summary>
         <ul>
           <li><a href="/cap.html">Cap - HTB Walkthrough</a></li>
@@ -195,8 +195,13 @@
     <main id="main" class="doc">
       <header class="doc-head">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#projects">Projects</a></nav>
-        <h1>Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</h1>
-        <p class="doc-dek">My end-of-year internship project at Devoteam CyberTrust: a cloud-native SOC on AWS — four attack scenarios across the cloud stack, a Wazuh detection engineered for every stage mapped to MITRE ATT&amp;CK, and an experimental AI-augmented triage layer.</p>
+        <div class="doc-title">
+          <div>
+            <h1>Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</h1>
+            <p class="doc-dek">My end-of-year internship project at Devoteam CyberTrust: a cloud-native SOC on AWS — four attack scenarios across the cloud stack, a Wazuh detection engineered for every stage mapped to MITRE ATT&amp;CK, and an experimental AI-augmented triage layer.</p>
+          </div>
+          
+        </div>
         <p class="doc-meta"><time datetime="2026-06-20">20 Jun 2026</time><span>3 min read</span><span>Part 3 of 3 in Projects</span></p>
       </header>
       <aside class="doc-rail" aria-label="On this page">
@@ -282,6 +287,29 @@
     </main>
   </div>
   <footer class="site-footer">
+    <div class="footer-art" aria-hidden="true"><img src="/art/night.svg" alt="" width="1200" height="300" loading="lazy" decoding="async"><svg class="art art-motion" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="nm-lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe39a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nm-beam" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g class="twinkle" fill="#fff6dc">
+    <path d="M220 70 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5 Z"/>
+    <path d="M560 60 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5 Z"/>
+    <path d="M900 90 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5 Z"/>
+  </g>
+  <circle class="lamp" cx="987" cy="172" r="22" fill="url(#nm-lamp)"/>
+  <g class="beam-pivot" transform="translate(987 172)" style="mix-blend-mode:screen">
+    <path class="beam" d="M0 0 L-300 54 L-290 104 Z" fill="url(#nm-beam)"/>
+  </g>
+  <!-- fireflies -->
+  <g class="fireflies" fill="#ffe39a">
+    <circle cx="120" cy="262" r="2"/><circle cx="300" cy="250" r="1.6"/><circle cx="520" cy="268" r="2"/><circle cx="700" cy="258" r="1.6"/><circle cx="1120" cy="266" r="2"/>
+  </g>
+</svg></div>
     <div class="site-footer-inner">
       <div class="footer-id">
         <strong>Aymane Elouafi</strong>
@@ -295,6 +323,6 @@
       <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
     </div>
   </footer>
-  <script src="/post.js?v=62364b4f85"></script>
+  <script src="/post.js?v=b851fa7067"></script>
 </body>
 </html>

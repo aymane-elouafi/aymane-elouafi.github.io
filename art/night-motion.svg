@@ -1,0 +1,23 @@
+<svg class="art art-motion" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="nm-lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe39a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nm-beam" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g class="twinkle" fill="#fff6dc">
+    <path d="M220 70 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5 Z"/>
+    <path d="M560 60 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5 Z"/>
+    <path d="M900 90 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5 Z"/>
+  </g>
+  <circle class="lamp" cx="987" cy="172" r="22" fill="url(#nm-lamp)"/>
+  <g class="beam-pivot" transform="translate(987 172)" style="mix-blend-mode:screen">
+    <path class="beam" d="M0 0 L-300 54 L-290 104 Z" fill="url(#nm-beam)"/>
+  </g>
+  <!-- fireflies -->
+  <g class="fireflies" fill="#ffe39a">
+    <circle cx="120" cy="262" r="2"/><circle cx="300" cy="250" r="1.6"/><circle cx="520" cy="268" r="2"/><circle cx="700" cy="258" r="1.6"/><circle cx="1120" cy="266" r="2"/>
+  </g>
+</svg>

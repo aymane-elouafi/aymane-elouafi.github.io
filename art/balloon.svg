@@ -1,0 +1,104 @@
+<svg viewBox="0 0 600 450" width="600" height="450" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="balloon-title" preserveAspectRatio="xMidYMid slice">
+  <title id="balloon-title">A painting of reconnaissance from above: a striped hot-air balloon with a lookout and a telescope drifts over patchwork fields, dropping map pins on the houses it has found.</title>
+  <defs>
+    <filter id="b-edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="17" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="b-brush" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.07" numOctaves="3" seed="19" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="b-pigment" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="4" seed="23"/>
+      <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .16  0 0 0 1.4 -.55"/>
+    </filter>
+    <filter id="b-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="29" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 1.6 -.62"/>
+    </filter>
+    <linearGradient id="b-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fb2df"/><stop offset=".55" stop-color="#bfd8ec"/><stop offset=".8" stop-color="#f5dcc0"/>
+    </linearGradient>
+    <linearGradient id="b-env" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/>
+    </linearGradient>
+    <clipPath id="b-envclip"><path d="M220 54 C 170 54 140 96 142 142 C 144 190 186 222 206 250 L262 250 C 282 222 324 190 326 142 C 328 96 296 54 248 54 Z"/></clipPath>
+  </defs>
+
+  <rect width="600" height="450" fill="url(#b-sky)"/>
+  <g filter="url(#b-brush)" fill="none" stroke-linecap="round" opacity=".5">
+    <path d="M-20 60 C 140 48 300 74 460 56 S 600 50 640 60" stroke="#a6c9e8" stroke-width="20"/>
+    <path d="M40 150 C 200 140 340 160 500 146" stroke="#d7e6f2" stroke-width="14"/>
+    <path d="M-20 230 C 160 222 320 240 640 226" stroke="#f8e2c6" stroke-width="16"/>
+  </g>
+  <g class="cloud cloud-a" filter="url(#b-edge)">
+    <path d="M410 120 C 408 106 426 98 438 106 C 446 90 476 88 486 102 C 500 96 522 104 520 118 C 532 120 534 132 520 134 L420 134 C 406 134 402 124 410 120 Z" fill="#fff8ef"/>
+  </g>
+  <g class="cloud cloud-b" filter="url(#b-edge)" opacity=".9">
+    <path d="M40 184 C 40 174 54 170 62 176 C 70 164 92 166 98 178 C 110 176 118 184 114 192 L46 192 C 36 192 34 186 40 184 Z" fill="#fff8ef"/>
+  </g>
+
+  <!-- distant hills -->
+  <g filter="url(#b-brush)">
+    <path d="M-20 300 C 80 278 160 286 240 280 C 340 272 440 262 640 284 L640 340 L-20 340 Z" fill="#a9c9a0"/>
+  </g>
+  <!-- the patchwork fields -->
+  <g filter="url(#b-edge)">
+    <path d="M-20 318 C 120 300 300 296 640 306 L640 470 L-20 470 Z" fill="#8cc184"/>
+    <path d="M-10 330 L120 318 L136 360 L-10 372 Z" fill="#e9c46a"/>
+    <path d="M120 318 L260 310 L270 350 L136 360 Z" fill="#6fae6a"/>
+    <path d="M260 310 L400 306 L404 346 L270 350 Z" fill="#c8dc8a"/>
+    <path d="M400 306 L560 304 L570 344 L404 346 Z" fill="#e8a868"/>
+    <path d="M-10 372 L136 360 L150 410 L-10 424 Z" fill="#9fcf8e"/>
+    <path d="M136 360 L270 350 L282 402 L150 410 Z" fill="#f1d68d"/>
+    <path d="M270 350 L404 346 L412 398 L282 402 Z" fill="#5f9e5e"/>
+    <path d="M404 346 L570 344 L584 396 L412 398 Z" fill="#b9d888"/>
+    <path d="M-10 424 L150 410 L160 470 L-10 470 Z" fill="#e0b45c"/>
+    <path d="M150 410 L282 402 L290 470 L160 470 Z" fill="#7dba74"/>
+    <path d="M282 402 L412 398 L420 470 L290 470 Z" fill="#efc77a"/>
+    <path d="M412 398 L584 396 L600 470 L420 470 Z" fill="#6fae6a"/>
+  </g>
+  <g fill="none" stroke="#5a8f4e" stroke-width="2" opacity=".45">
+    <path d="M10 342 L120 334 M14 354 L126 346 M160 380 L272 372 M164 392 L276 384 M300 420 L414 416 M304 436 L416 432"/>
+  </g>
+  <!-- the hosts it has found: little houses with map pins -->
+  <g filter="url(#b-edge)">
+    <path d="M200 340 L200 326 L210 318 L220 326 L220 340 Z" fill="#f7e9cf"/><path d="M197 327 L210 316 L223 327 Z" fill="#c9502c"/>
+    <path d="M454 330 L454 316 L464 308 L474 316 L474 330 Z" fill="#f7e9cf"/><path d="M451 317 L464 306 L477 317 Z" fill="#3961b4"/>
+    <path d="M330 392 L330 376 L342 366 L354 376 L354 392 Z" fill="#f7e9cf"/><path d="M327 377 L342 364 L357 377 Z" fill="#d49b26"/>
+    <path d="M520 382 L520 368 L530 360 L540 368 L540 382 Z" fill="#f7e9cf"/><path d="M517 369 L530 358 L543 369 Z" fill="#7a4e33"/>
+  </g>
+  <g class="pins">
+    <path d="M210 300 C 202 300 198 306 198 311 C 198 318 210 328 210 328 C 210 328 222 318 222 311 C 222 306 218 300 210 300 Z" fill="#0a7a4e"/><circle cx="210" cy="311" r="4" fill="#fbf6ec"/>
+    <path d="M464 288 C 456 288 452 294 452 299 C 452 306 464 316 464 316 C 464 316 476 306 476 299 C 476 294 472 288 464 288 Z" fill="#0a7a4e"/><circle cx="464" cy="299" r="4" fill="#fbf6ec"/>
+    <path d="M342 346 C 334 346 330 352 330 357 C 330 364 342 374 342 374 C 342 374 354 364 354 357 C 354 352 350 346 342 346 Z" fill="#c13a20"/><circle cx="342" cy="357" r="4" fill="#fbf6ec"/>
+  </g>
+  <!-- the dotted trail of the flight -->
+  <path d="M30 270 C 90 250 120 230 160 236 C 200 242 210 262 232 262" fill="none" stroke="#fbf6ec" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round" opacity=".9"/>
+
+  <!-- the balloon -->
+  <g class="balloon">
+    <g filter="url(#b-edge)">
+      <g clip-path="url(#b-envclip)">
+        <rect x="130" y="40" width="210" height="220" fill="#f4e3c5"/>
+        <rect x="152" y="40" width="26" height="220" fill="#d8482b"/>
+        <rect x="200" y="40" width="26" height="220" fill="#f0bd45"/>
+        <rect x="244" y="40" width="26" height="220" fill="#d8482b"/>
+        <rect x="290" y="40" width="26" height="220" fill="#3d6bc9"/>
+        <rect x="130" y="40" width="210" height="220" fill="url(#b-env)"/>
+      </g>
+      <path d="M206 250 L262 250 L254 262 L214 262 Z" fill="#9b6a43"/>
+      <path d="M210 262 L216 280 M258 262 L252 280 M234 262 L234 280" stroke="#4a3a2e" stroke-width="1.8"/>
+      <rect x="214" y="280" width="40" height="22" rx="3" fill="#9b6a43"/>
+      <rect x="214" y="280" width="40" height="6" rx="2" fill="#b07a4f"/>
+      <!-- the lookout and the telescope -->
+      <circle cx="244" cy="272" r="6" fill="#f1c8a0"/>
+      <path d="M238 270 C 238 262 250 262 250 270 Z" fill="#2b5cb8"/>
+      <g transform="rotate(32 250 274)"><rect x="248" y="270" width="26" height="6" rx="2" fill="#3d6bc9"/><rect x="270" y="269" width="5" height="8" rx="1.5" fill="#e0a23a"/></g>
+    </g>
+  </g>
+
+  <rect width="600" height="450" filter="url(#b-pigment)" opacity=".32" style="mix-blend-mode:multiply"/>
+  <rect width="600" height="450" filter="url(#b-grain)" opacity=".5" style="mix-blend-mode:multiply"/>
+</svg>

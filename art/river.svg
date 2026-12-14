@@ -1,0 +1,87 @@
+<svg viewBox="0 0 600 450" width="600" height="450" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="river-title" preserveAspectRatio="xMidYMid slice">
+  <title id="river-title">A painting of attack detection: a river of requests flows through a fishing net; the blue fish (normal traffic) swim on, the red ones (attacks) are caught.</title>
+  <defs>
+    <filter id="r-edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="41" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="r-brush" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.07" numOctaves="3" seed="43" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="r-pigment" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="4" seed="47"/>
+      <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .16  0 0 0 1.4 -.55"/>
+    </filter>
+    <filter id="r-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="53" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 1.6 -.62"/>
+    </filter>
+    <linearGradient id="r-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3c99c"/><stop offset="1" stop-color="#f8e3c8"/>
+    </linearGradient>
+    <linearGradient id="r-water" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fc3c9"/><stop offset="1" stop-color="#3f8fa6"/>
+    </linearGradient>
+    <pattern id="r-mesh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0 H12 M0 0 V12" stroke="#6b4a33" stroke-width="1.6" fill="none"/>
+    </pattern>
+    <g id="fish"><path d="M-14 0 C -8 -8 6 -8 12 0 C 6 8 -8 8 -14 0 Z"/><path d="M12 0 L22 -7 L20 0 L22 7 Z"/></g>
+  </defs>
+
+  <rect width="600" height="450" fill="url(#r-sky)"/>
+  <circle cx="110" cy="70" r="40" fill="#f6b85c" filter="url(#r-edge)"/>
+  <g filter="url(#r-brush)" fill="none" stroke-linecap="round" opacity=".5">
+    <path d="M200 50 C 320 40 440 62 640 46" stroke="#fbe3c6" stroke-width="18"/>
+    <path d="M-20 120 C 120 110 260 126 420 114" stroke="#f6d2ab" stroke-width="12"/>
+  </g>
+  <!-- far bank -->
+  <g filter="url(#r-brush)">
+    <path d="M-20 150 C 80 130 200 140 300 132 C 400 124 500 130 640 120 L640 210 L-20 210 Z" fill="#b5d69f"/>
+    <path d="M-20 190 C 100 176 220 184 340 176 C 460 168 560 172 640 166 L640 240 L-20 240 Z" fill="#8cc184"/>
+  </g>
+  <!-- the river, from the hills down to the front -->
+  <path filter="url(#r-brush)" d="M-20 226 C 120 214 240 222 340 230 C 440 238 520 236 640 226 L640 380 C 520 366 420 372 300 386 C 200 398 90 396 -20 388 Z" fill="url(#r-water)"/>
+  <g class="ripples" fill="none" stroke="#d6eeea" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+    <path d="M40 260 C 60 254 80 262 100 256"/><path d="M160 300 C 184 292 204 302 228 294"/><path d="M60 340 C 84 332 104 342 128 334"/>
+    <path d="M440 280 C 464 272 484 282 508 274"/><path d="M500 340 C 524 332 544 342 568 334"/><path d="M330 330 C 350 324 368 332 388 326"/>
+  </g>
+  <!-- the net (the detector), between two posts -->
+  <g filter="url(#r-edge)">
+    <rect x="296" y="200" width="10" height="200" rx="3" fill="#7a4e33"/>
+    <rect x="404" y="196" width="10" height="206" rx="3" fill="#7a4e33"/>
+    <path d="M306 216 C 340 236 376 236 404 214 L404 380 C 376 396 340 396 306 386 Z" fill="url(#r-mesh)" opacity=".75"/>
+    <path d="M306 216 C 340 236 376 236 404 214" fill="none" stroke="#9b6a43" stroke-width="3"/>
+    <path d="M306 386 C 340 396 376 396 404 380" fill="none" stroke="#9b6a43" stroke-width="3"/>
+  </g>
+  <!-- fish: blue ones pass, red ones are caught in the net -->
+  <g class="fish-pass">
+    <use href="#fish" transform="translate(90 300) scale(-1.6 1.6)" fill="#3d6bc9"/>
+    <use href="#fish" transform="translate(180 262) scale(-1.6 1.6)" fill="#5f8fe0"/>
+    <use href="#fish" transform="translate(500 312) scale(-1.6 1.6)" fill="#3d6bc9"/>
+    <use href="#fish" transform="translate(548 262) scale(-1.6 1.6)" fill="#5f8fe0"/>
+  </g>
+  <g class="fish-caught">
+    <use href="#fish" transform="translate(336 282) rotate(-12) scale(-1.6 1.6)" fill="#d8482b"/>
+    <use href="#fish" transform="translate(372 330) rotate(10) scale(-1.6 1.6)" fill="#e0613a"/>
+    <use href="#fish" transform="translate(240 344) scale(-1.6 1.6)" fill="#d8482b"/>
+  </g>
+  <!-- near bank with reeds and the watcher's hut (the gateway) -->
+  <g filter="url(#r-brush)">
+    <path d="M-20 384 C 100 392 200 392 300 382 C 420 370 520 364 640 372 L640 470 L-20 470 Z" fill="#6fae6a"/>
+  </g>
+  <g filter="url(#r-edge)">
+    <path d="M470 396 L470 352 L500 328 L530 352 L530 396 Z" fill="#f4e3c5"/>
+    <path d="M470 396 L470 352 L485 340 L485 396 Z" fill="#e2c9a2"/>
+    <path d="M462 356 L500 322 L538 356 Z" fill="#2a9590"/><path d="M462 356 L500 322 L500 356 Z" fill="#136d6b"/>
+    <rect x="493" y="368" width="14" height="28" rx="2" fill="#5b4636"/>
+    <rect x="510" y="360" width="10" height="10" rx="2" fill="#f6c35a"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="3">
+    <path d="M60 420 l-4 -40 M72 424 l2 -46 M84 420 l6 -36 M560 420 l-3 -38 M572 424 l3 -44" stroke="#3f7f47"/>
+    <path d="M56 380 l0 -10 M74 378 l0 -10 M90 384 l0 -10" stroke="#9b6a43" stroke-width="6"/>
+  </g>
+
+  <rect width="600" height="450" filter="url(#r-pigment)" opacity=".3" style="mix-blend-mode:multiply"/>
+  <rect width="600" height="450" filter="url(#r-grain)" opacity=".5" style="mix-blend-mode:multiply"/>
+</svg>

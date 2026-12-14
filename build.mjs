@@ -31,7 +31,7 @@ const SAME_AS = [LINKEDIN, GITHUB, HTB];
 const ROLE = "Cybersecurity Engineer";
 const GA_ID = "G-V2R1YY0P62"; // Google Analytics measurement ID
 const CLARITY_ID = "zds571drnj"; // Microsoft Clarity project ID
-const FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap";
+const FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..700,100,1;1,9..144,500..700,100,1&family=Figtree:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap";
 
 const posts = JSON.parse(readFileSync("posts.json", "utf8"));
 const methodology = JSON.parse(readFileSync("methodology.json", "utf8"));
@@ -82,6 +82,27 @@ function sectionPosts(sec) {
 const phasePosts = ph => ph.sections.flatMap(sectionPosts);
 const pad2 = n => String(n).padStart(2, "0");
 
+// A painting = the static scene as an <img> (rasterized once, cached across pages)
+// + an inline overlay with only the few parts that move (cheap to animate).
+const ART = name => readFileSync(`art/${name}.svg`, "utf8").trim();
+const ART_ALT = {
+  hero: "A painting of the enterprise lab as a walled town at dawn: the gatehouse with a green flag is the firewall, the watchtower sweeping its light is the IDS, and a traveller in a red cloak walks up the road.",
+  balloon: "A painting of reconnaissance from above: a striped hot-air balloon with a lookout and a telescope drifts over patchwork fields, dropping map pins on the houses it has found.",
+  river: "A painting of attack detection: a river of requests flows through a fishing net; the blue fish (normal traffic) swim on, the red ones (attacks) are caught.",
+};
+const ART_SIZE = { hero: [600, 720], balloon: [600, 450], river: [600, 450], night: [1200, 300] };
+function painting(name, { motion = false, pos = "" } = {}) {
+  const [w, h] = ART_SIZE[name];
+  const alt = ART_ALT[name] || "";
+  return `<div class="painting-frame${pos ? ` pos-${pos}` : ""}"><img src="/art/${name}.svg" alt="${attr(alt)}" width="${w}" height="${h}"${name === "hero" ? "" : ' loading="lazy"'} decoding="async">${motion ? ART(`${name}-motion`) : ""}</div>`;
+}
+// every note takes the color and the painted stamp of its methodology phase
+const PHASE = {};
+methodology.forEach(ph => phasePosts(ph).forEach(p => { PHASE[p.id] = ph.id; }));
+posts.forEach(p => { if (hasTag(p, "walkthrough")) PHASE[p.id] = "walk"; if (hasTag(p, "project")) PHASE[p.id] = "project"; });
+const STAMPS = new Set(["recon", "vuln", "exploit", "post", "lateral", "ad", "walk"]);
+const stamp = (key, size, cls) => STAMPS.has(key) ? `<img class="${cls}" src="/art/phase-${key}.svg" alt="" width="${size}" height="${size}">` : "";
+
 // ---- small inline icons (stroke = currentColor) ----
 const ICON = {
   menu: `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
@@ -122,7 +143,7 @@ function head({ title, description, canonical, ogType, jsonld }) {
   <meta name="author" content="${attr(AUTHOR)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#fbf6ec">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="${attr(canonical)}">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -174,6 +195,7 @@ ${withMenu ? `      <button class="menu-toggle" type="button" aria-controls="sid
 
 function siteFooter() {
   return `  <footer class="site-footer">
+    <div class="footer-art" aria-hidden="true"><img src="/art/night.svg" alt="" width="1200" height="300" loading="lazy" decoding="async">${ART("night-motion")}</div>
     <div class="site-footer-inner">
       <div class="footer-id">
         <strong>${AUTHOR}</strong>
@@ -197,7 +219,7 @@ function sidebar(currentId) {
   const link = (href, text, cur) =>
     `<li><a href="${href}"${cur ? ' aria-current="page"' : ""}>${esc(text)}</a></li>`;
   const list = (items, toLink) => `<ul>\n${items.map(x => "          " + toLink(x)).join("\n")}\n        </ul>`;
-  const group = ({ cls = "", num, label, count, open, body }) => `      <details class="nav-group${cls}"${open ? " open" : ""}>
+  const group = ({ cls = "", num, label, count, open, body, phase = "" }) => `      <details class="nav-group${cls}"${phase ? ` data-phase="${phase}"` : ""}${open ? " open" : ""}>
         <summary><span class="nav-num">${num}</span><span class="nav-label">${label}</span><span class="nav-count">${count}</span></summary>
         ${body}
       </details>`;
@@ -210,17 +232,17 @@ function sidebar(currentId) {
   const phasesHtml = methodology.map(ph => {
     const all = phasePosts(ph);
     if (!all.length) {
-      return `      <div class="nav-group nav-empty"><span class="nav-num">${pad2(ph.num)}</span><span class="nav-label">${esc(ph.title)}</span><span class="nav-soon">soon</span></div>`;
+      return `      <div class="nav-group nav-empty" data-phase="${ph.id}"><span class="nav-num">${pad2(ph.num)}</span><span class="nav-label">${esc(ph.title)}</span><span class="nav-soon">soon</span></div>`;
     }
     const body = ph.sections.map(sec => {
       const items = sectionPosts(sec);
       return items.length ? `<p class="nav-sec">${esc(sec.title)}</p>\n        ${list(items, p => link(`/${p.id}.html`, navTitle(p), p.id === currentId))}` : "";
     }).filter(Boolean).join("\n        ");
-    return group({ num: pad2(ph.num), label: esc(ph.title), count: all.length, open: true, body });
+    return group({ num: pad2(ph.num), label: esc(ph.title), count: all.length, open: true, body, phase: ph.id });
   }).join("\n");
 
-  const extra = (label, items) => items.length ? group({
-    num: "", label, count: items.length, open: items.some(p => p.id === currentId),
+  const extra = (label, items, phase) => items.length ? group({
+    num: "", label, count: items.length, open: items.some(p => p.id === currentId), phase,
     body: list(items, p => link(`/${p.id}.html`, p.title, p.id === currentId)),
   }) : "";
 
@@ -234,8 +256,8 @@ ${liveHtml}
       <p class="nav-title">Methodology</p>
 ${phasesHtml}
       <p class="nav-title">More</p>
-${extra("Project write-ups", projectList)}
-${extra("Walkthroughs", walkthroughs)}
+${extra("Project write-ups", projectList, "project")}
+${extra("Walkthroughs", walkthroughs, "walk")}
     </nav>
   </aside>
   <div class="backdrop" id="backdrop" hidden></div>`;
@@ -438,15 +460,20 @@ for (const post of posts) {
     ogType: "article",
     jsonld,
   })}
-<body class="page-doc">
+<body class="page-doc" data-phase="${PHASE[post.id] || "project"}">
 ${siteHeader(true)}
   <div class="doc-shell">
 ${sidebar(post.id)}
     <main id="main" class="doc">
       <header class="doc-head">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#${isProject ? "projects" : "notes"}">${isProject ? "Projects" : "Notes"}</a>${post.series && !isProject ? `<span aria-hidden="true">/</span><span>${esc(post.series)}</span>` : ""}</nav>
-        <h1>${esc(post.title)}</h1>
-        <p class="doc-dek">${esc(post.description)}</p>
+        <div class="doc-title">
+          <div>
+            <h1>${esc(post.title)}</h1>
+            <p class="doc-dek">${esc(post.description)}</p>
+          </div>
+          ${stamp(PHASE[post.id], 88, "doc-stamp")}
+        </div>
         <p class="doc-meta"><time datetime="${attr(post.date)}">${fmtDate(post.date)}</time><span>${minutes} min read</span>${partOf}</p>
       </header>
 ${railHtml(toc)}
@@ -589,6 +616,7 @@ ${p.chapters.map(c => `        <a class="chapter ch-${c.status}" href="${attr(c.
     </section>`;
 }
 
+const LIVE_ART = { network: "hero", pipeline: "balloon", stream: "river" };
 const VIZ_CAPTION = {
   network: "Simulated traffic that follows the lab's real firewall policy. Attack scenarios appear once their screenshots are in the repo. Click a machine for its role and config.",
   pipeline: "How a tool call moves through the agent, then a replay of a real run from the repo's test fixtures.",
@@ -626,10 +654,15 @@ ${siteHeader()}
   <main id="main" class="live-page" data-live="${p.id}" data-repo="${attr(p.repo)}" data-visual="${p.visual}" data-ver="${attr(d ? d.synced_at : "")}">
 
     <header class="live-hero">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#projects">Projects</a></nav>
-      <p class="live-kicker"><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span><span>Synced from ${ext(`https://github.com/${attr(p.repo)}`, esc(p.repo))}</span></p>
-      <h1>${esc(p.title)}</h1>
-      <p class="lede">${esc(p.tagline)}</p>
+      <div class="live-hero-top">
+        <div class="live-hero-text">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#projects">Projects</a></nav>
+          <p class="live-kicker"><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span><span>Synced from ${ext(`https://github.com/${attr(p.repo)}`, esc(p.repo))}</span></p>
+          <h1>${esc(p.title)}</h1>
+          <p class="lede">${esc(p.tagline)}</p>
+        </div>
+        <figure class="painting live-art">${painting(LIVE_ART[p.visual], { pos: p.visual === "network" ? "bottom" : "" })}</figure>
+      </div>
       <dl class="live-stats">
         <div class="stat stat-wide"><dt>Roadmap</dt><dd>${prog.done} of ${prog.total} done${prog.wip ? ` <span class="stat-wip">· ${prog.wip} in progress</span>` : ""}</dd><dd class="stat-meter">${meter(prog)}</dd></div>
         <div class="stat"><dt>Last push</dt><dd data-ago="${attr(d ? d.pushed_at : "")}" data-push="${attr(p.repo)}">${d ? fmtDate(d.pushed_at) : "-"}</dd></div>
@@ -671,7 +704,7 @@ ${siteFooter()}
 function liveCard(p) {
   const d = live[p.id];
   const prog = progressOf(d);
-  return `        <article class="live-card${p.featured ? " is-featured" : ""}">
+  return `        <article class="live-card${p.featured ? " is-featured" : ""}" data-color="${p.visual}">
           <div class="lc-top"><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span><span class="lc-repo">${esc(p.repo.split("/")[1])}</span><span class="lc-push">pushed <b data-ago="${attr(d ? d.pushed_at : "")}" data-push="${attr(p.repo)}">${d ? fmtDate(d.pushed_at) : "-"}</b></span></div>
           <div class="lc-viz" data-mini="${p.visual}" data-id="${p.id}" aria-hidden="true"></div>
           <div class="lc-body">
@@ -702,10 +735,11 @@ function nowCard() {
       </aside>`;
 }
 
-function writeupCard(post) {
+const WASH = ["sky", "sand", "sage", "lilac", "peach", "mint"];
+function writeupCard(post, i) {
   const tags = post.tags.filter(t => t !== "project").slice(0, 4).join(" · ");
   return `        <li>
-          <article class="writeup">
+          <article class="writeup wash-${WASH[i % WASH.length]}">
             <p class="wu-meta"><time datetime="${attr(post.date)}">${fmtDate(post.date)}</time> · ${postMinutes[post.id]} min read</p>
             <h4 class="wu-title"><a href="/${post.id}.html">${esc(post.title)}</a></h4>
             <p class="wu-text">${esc(post.description)}</p>
@@ -730,10 +764,10 @@ ${items.map(kbRow).join("\n")}
           </ul>
           </div>`;
     });
-    return `      <li class="kb-phase${all.length ? "" : " is-empty"}">
-        <span class="kb-num" aria-hidden="true">${pad2(ph.num)}</span>
+    return `      <li class="kb-phase${all.length ? "" : " is-empty"}" data-phase="${ph.id}">
+        <div class="kb-side">${stamp(ph.id, 72, "kb-stamp")}</div>
         <div class="kb-main">
-          <div class="kb-phase-head"><h3>${esc(ph.title)}</h3><span class="kb-count">${all.length ? `${all.length} note${all.length > 1 ? "s" : ""}` : "planned"}</span></div>
+          <div class="kb-phase-head"><span class="kb-num">${pad2(ph.num)}</span><h3>${esc(ph.title)}</h3><span class="kb-count">${all.length ? `${all.length} note${all.length > 1 ? "s" : ""}` : "planned"}</span></div>
           <p class="kb-summary">${esc(ph.summary)}</p>
 ${all.length ? secs.join("\n") : ""}
         </div>
@@ -741,10 +775,10 @@ ${all.length ? secs.join("\n") : ""}
   });
   const walkthroughs = posts.filter(p => hasTag(p, "walkthrough"));
   if (walkthroughs.length) {
-    phases.push(`      <li class="kb-phase kb-extra">
-        <span class="kb-num" aria-hidden="true">+</span>
+    phases.push(`      <li class="kb-phase kb-extra" data-phase="walk">
+        <div class="kb-side">${stamp("walk", 72, "kb-stamp")}</div>
         <div class="kb-main">
-          <div class="kb-phase-head"><h3>Walkthroughs</h3><span class="kb-count">${walkthroughs.length} box${walkthroughs.length > 1 ? "es" : ""}</span></div>
+          <div class="kb-phase-head"><span class="kb-num">+</span><h3>Walkthroughs</h3><span class="kb-count">${walkthroughs.length} box${walkthroughs.length > 1 ? "es" : ""}</span></div>
           <p class="kb-summary">Full boxes, start to finish, with the methodology above applied end to end.</p>
           <div class="kb-sec">
           <ul class="kb-list">
@@ -806,7 +840,7 @@ ${siteHeader()}
     <section class="hero wrap" aria-labelledby="hero-name">
       <div class="hero-main">
         <p class="eyebrow">${ROLE}</p>
-        <h1 id="hero-name">${AUTHOR}</h1>
+        <h1 id="hero-name">Aymane <span class="flourish fl-red">Elouafi</span></h1>
         <p class="hero-lede">I work on both sides of security: penetration testing, detection engineering, SOC operations and incident response.</p>
         <p class="hero-bio">I like breaking things and catching the people who break things. Lately I've been spending a lot of time on ${ext("https://www.hackthebox.com", "Hack The Box")}, and this is where I write down what I learn so I don't lose it.</p>
         <ul class="hero-links">
@@ -815,13 +849,21 @@ ${siteHeader()}
           <li>${ext(HTB, `Hack The Box ${ICON.arrow}`)}</li>
         </ul>
       </div>
+      <div class="hero-art">
+        <figure class="painting">
+          ${painting("hero", { motion: true })}
+          <figcaption>The enterprise lab, painted: the firewall guards the gate, the IDS watches from the tower.</figcaption>
+        </figure>
 ${nowCard()}
+      </div>
     </section>
 
     <!-- ===== PROJECTS: live (synced from GitHub) + write-ups ===== -->
+    <div class="band band-sky">
     <section id="projects" class="section wrap" aria-labelledby="projects-title">
       <header class="section-head">
-        <h2 id="projects-title">Projects</h2>
+        <p class="eyebrow">Projects</p>
+        <h2 id="projects-title">Built in the <span class="flourish fl-blue">open</span></h2>
         <p>Live projects are wired to GitHub: a pipeline syncs every push, so their pages change as the work does. Write-ups document finished builds.</p>
       </header>
       <div class="live-grid">
@@ -832,12 +874,15 @@ ${projects.map(liveCard).join("\n")}
 ${projectPosts.map(writeupCard).join("\n")}
       </ul>
     </section>
+    </div>
 
     <!-- ===== NOTES: the methodology, phase by phase ===== -->
+    <div class="band band-paper">
     <section id="notes" class="section wrap" aria-labelledby="notes-title">
       <header class="section-head section-head-split">
         <div>
-          <h2 id="notes-title">Notes</h2>
+          <p class="eyebrow">Notes</p>
+          <h2 id="notes-title">My methodology, <span class="flourish fl-rasp">phase by phase</span></h2>
           <p>My penetration testing methodology, documented phase by phase while I work through Hack The Box. ${noteCount} notes so far, each with a quick reference of the commands that matter.</p>
         </div>
         <div class="search-field">
@@ -851,6 +896,7 @@ ${projectPosts.map(writeupCard).join("\n")}
 ${notesIndex()}
       </ol>
     </section>
+    </div>
 
   </main>
 ${siteFooter()}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="A treasure map">
+  <defs>
+    <filter id="e" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="33"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="5" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .22  0 0 0 0 .16  0 0 0 0 .1  0 0 0 1.5 -.62"/></filter>
+    <clipPath id="c"><path d="M49 7 C 73 5 91 21 89 47 C 92 72 74 90 48 89 C 22 92 5 74 7 48 C 4 23 23 9 49 7 Z"/></clipPath>
+  </defs>
+  <path d="M49 7 C 73 5 91 21 89 47 C 92 72 74 90 48 89 C 22 92 5 74 7 48 C 4 23 23 9 49 7 Z" fill="#ebeecf" filter="url(#e)"/>
+  <g filter="url(#e)">
+    <path d="M20 24 C 34 20 46 28 60 24 C 68 22 74 22 80 24 L78 74 C 66 72 56 78 44 74 C 34 71 26 74 18 76 Z" fill="#f7e9cf"/>
+    <path d="M20 24 L18 76 C 14 74 12 70 13 66 L15 30 C 15 26 17 24 20 24 Z" fill="#e2c9a2"/>
+    <path d="M80 24 L78 74 C 82 72 84 69 84 66 L85 30 C 85 27 83 25 80 24 Z" fill="#e2c9a2"/>
+    <path d="M28 50 L34 40 L40 50 Z M36 52 L43 40 L50 52 Z" fill="#8a9a3a"/>
+    <circle cx="62" cy="58" r="4" fill="#6fae6a"/><path d="M66 60 C 70 58 72 62 70 64" fill="none" stroke="#5fb5ae" stroke-width="2"/>
+    <path d="M28 66 C 40 66 44 58 52 56 C 58 54 60 46 66 40" fill="none" stroke="#566312" stroke-width="2.6" stroke-dasharray="1 5" stroke-linecap="round"/>
+    <path d="M62 30 L72 40 M72 30 L62 40" stroke="#b5391f" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+  <rect width="96" height="96" filter="url(#g)" opacity=".45" clip-path="url(#c)" style="mix-blend-mode:multiply"/>
+</svg>

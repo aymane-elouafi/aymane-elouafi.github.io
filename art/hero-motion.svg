@@ -1,0 +1,51 @@
+<svg class="art art-motion" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="hm-edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="hm-lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff2c2" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff2c2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hm-beam" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff4cc" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff4cc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- clouds (drift) -->
+  <g class="cloud cloud-a" filter="url(#hm-edge)">
+    <path d="M52 130 C 50 112 72 104 86 112 C 92 92 124 88 138 104 C 152 96 176 104 176 122 C 190 124 194 140 178 142 L60 142 C 46 142 42 132 52 130 Z" fill="#fff9f1"/>
+    <path d="M58 142 L178 142 C 170 136 160 134 150 136 C 132 130 100 132 86 136 C 76 134 64 136 58 142 Z" fill="#eedcd2"/>
+  </g>
+  <g class="cloud cloud-b" filter="url(#hm-edge)">
+    <path d="M404 192 C 402 178 420 170 432 178 C 440 162 470 160 480 174 C 494 168 516 176 514 190 C 526 192 528 204 514 206 L414 206 C 400 206 396 196 404 192 Z" fill="#fff6ec"/>
+    <path d="M410 206 L514 206 C 506 200 496 198 486 200 C 470 194 444 196 432 200 C 424 198 414 200 410 206 Z" fill="#f0d6c6"/>
+  </g>
+  <g class="cloud cloud-c" filter="url(#hm-edge)" opacity=".85">
+    <path d="M268 60 C 268 50 282 46 290 52 C 298 40 320 42 326 54 C 338 52 346 60 342 68 L274 68 C 264 68 262 62 268 60 Z" fill="#fffaf3"/>
+  </g>
+
+  <!-- birds -->
+  <g class="birds" fill="none" stroke="#3a2e25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+    <path d="M180 232 q6 -7 12 0 q6 -7 12 0"/>
+    <path d="M210 216 q5 -6 10 0 q5 -6 10 0"/>
+    <path d="M236 238 q4 -5 8 0 q4 -5 8 0"/>
+  </g>
+  <circle cx="443" cy="348" r="26" fill="url(#hm-lamp)" class="lamp"/>
+  <!-- flags move, so they stay out of the filtered group -->
+  <g class="flag flag-fw">
+    <line x1="300" y1="392" x2="300" y2="356" stroke="#4a3a2e" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M301 357 C 312 352 321 362 334 357 L334 375 C 321 380 312 370 301 375 Z" fill="#2c8a5a"/>
+    <path d="M301 368 C 312 364 321 373 334 368 L334 375 C 321 380 312 370 301 375 Z" fill="#1f6b45"/>
+  </g>
+  <g class="flag flag-keep">
+    <line x1="165" y1="345" x2="165" y2="318" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M166 319 C 174 315 181 322 190 318 L190 332 C 181 336 174 329 166 333 Z" fill="#4f7fd6"/>
+  </g>
+
+  <!-- the IDS searchlight, sweeping the approach -->
+  <g class="beam-pivot" transform="translate(443 348)" style="mix-blend-mode:screen">
+    <path class="beam" d="M0 0 L-300 112 L-288 176 Z" fill="url(#hm-beam)" opacity=".55"/>
+  </g>
+</svg>
