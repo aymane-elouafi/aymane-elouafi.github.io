@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/dns.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -104,165 +106,168 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body>
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html" class="current">Footprinting DNS</a></li>
-            <li><a href="smtp.html">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html">Footprinting MySQL</a></li>
-            <li><a href="mssql.html">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects">
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk">
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
+  </header>
+  <div class="doc-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Notes">
+    <div class="sidebar-head">
+      <span>Notes</span>
+      <button class="sidebar-close" type="button" aria-label="Close the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="sidebar-inner" aria-label="All notes">
+      <details class="nav-group nav-live" open>
+        <summary><span class="nav-num"><span class="live-dot" aria-hidden="true"></span></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
+        <ul>
+          <li><a href="/enterprise-network.html">Enterprise Network Lab</a></li>
+          <li><a href="/recon-agent.html">AI Pentest Agent</a></li>
+          <li><a href="/api-attack-detection.html">Web API Attack Detection with AI</a></li>
+        </ul>
+      </details>
+      <p class="nav-title">Methodology</p>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">01</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
+        <p class="nav-sec">Host Discovery &amp; Port Scanning</p>
+        <ul>
+          <li><a href="/nmap.html">Network Enumeration with Nmap</a></li>
+        </ul>
+        <p class="nav-sec">Service Enumeration / Footprinting</p>
+        <ul>
+          <li><a href="/nfs.html">NFS</a></li>
+          <li><a href="/ftp.html">FTP</a></li>
+          <li><a href="/dns.html" aria-current="page">DNS</a></li>
+          <li><a href="/smtp.html">SMTP</a></li>
+          <li><a href="/imap-pop3.html">IMAP / POP3</a></li>
+          <li><a href="/snmp.html">SNMP</a></li>
+          <li><a href="/mysql.html">MySQL</a></li>
+          <li><a href="/mssql.html">MSSQL</a></li>
+          <li><a href="/oracle-tns.html">Oracle TNS</a></li>
+          <li><a href="/ipmi.html">IPMI</a></li>
+          <li><a href="/windows-remote-management.html">Windows Remote Management (RDP, WinRM, WMI)</a></li>
+          <li><a href="/linux-remote-management.html">Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">03</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
+        <p class="nav-sec">Web Exploitation</p>
+        <ul>
+          <li><a href="/wordpress.html">Hacking WordPress</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
+      <p class="nav-title">More</p>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Project write-ups</span><span class="nav-count">4</span></summary>
+        <ul>
+          <li><a href="/enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
+          <li><a href="/cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
+          <li><a href="/proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
+          <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
+        </ul>
+      </details>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Walkthroughs</span><span class="nav-count">1</span></summary>
+        <ul>
+          <li><a href="/cap.html">Cap - HTB Walkthrough</a></li>
+        </ul>
+      </details>
+    </nav>
   </aside>
-  <main class="container post">
-
-    <a class="back" href="/">← cd ..</a>
-
-    <span class="series-label">Footprinting Services</span>
-    <h1>Footprinting DNS</h1>
-    <p class="post-meta">2026-10-20 · #htb #footprinting #dns #bind9 #dig #zone-transfer #axfr #enumeration</p>
-
-    <input id="post-search" class="search post-search" type="text"
-           placeholder="search in this post...  (Enter = next, Shift+Enter = previous, Esc = clear)"
-           autocomplete="off">
-    <p id="post-search-count" class="search-count" hidden></p>
-
-  <details class="cheatsheet">
-    <summary><span class="arrow">&#9656;</span> Cheat sheet &mdash; useful commands</summary>
-    <div class="cheat-body">
-      <div class="cheat-row">
-        <code>dig soa &lt;domain&gt;</code>
-        <span>SOA record (admin contact, serial)</span>
-      </div>
-      <div class="cheat-row">
-        <code>dig ns &lt;domain&gt; @&lt;server&gt;</code>
-        <span>List the nameservers</span>
-      </div>
-      <div class="cheat-row">
-        <code>dig any &lt;domain&gt; @&lt;server&gt;</code>
-        <span>All records the server will disclose</span>
-      </div>
-      <div class="cheat-row">
-        <code>dig CH TXT version.bind @&lt;server&gt;</code>
-        <span>Grab the BIND version</span>
-      </div>
-      <div class="cheat-row">
-        <code>dig axfr &lt;domain&gt; @&lt;server&gt;</code>
-        <span>Zone transfer (AXFR) - the money shot</span>
-      </div>
-      <div class="cheat-row">
-        <code>dig axfr internal.&lt;domain&gt; @&lt;server&gt;</code>
-        <span>Try internal/other zones too</span>
-      </div>
-      <div class="cheat-row">
-        <code>dnsenum --dnsserver &lt;server&gt; --enum -f &lt;wordlist&gt; &lt;domain&gt;</code>
-        <span>Brute force subdomains</span>
-      </div>
-    </div>
-  </details>
-
-
-
-    <article id="content">
+  <div class="backdrop" id="backdrop" hidden></div>
+    <main id="main" class="doc">
+      <header class="doc-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#notes">Notes</a><span aria-hidden="true">/</span><span>Footprinting Services</span></nav>
+        <h1>Footprinting DNS</h1>
+        <p class="doc-dek">DNS servers and records, Bind9 config and zone files, dangerous settings, dig queries, AXFR zone transfers and subdomain brute forcing.</p>
+        <p class="doc-meta"><time datetime="2026-10-20">20 Oct 2026</time><span>14 min read</span><span>Part 3 of 12 in Footprinting Services</span></p>
+      </header>
+      <aside class="doc-rail" aria-label="On this page">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <div class="toc-search">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="post-search" type="search" placeholder="Find in this note" aria-label="Find in this note" autocomplete="off">
+            <p id="post-search-count" class="search-count" aria-live="polite" hidden></p>
+          </div>
+          <ol class="toc-list">
+            <li class="toc-l2"><a href="#dns-records">DNS records :</a></li>
+            <li class="toc-l2"><a href="#default-configuration">Default Configuration :</a></li>
+            <li class="toc-l2"><a href="#local-dns-configuration">Local DNS Configuration :</a></li>
+            <li class="toc-l2"><a href="#zone-files">Zone Files</a></li>
+            <li class="toc-l2"><a href="#reverse-name-resolution-zone-files">Reverse Name Resolution Zone Files</a></li>
+            <li class="toc-l2"><a href="#dangerous-settings">Dangerous Settings :</a></li>
+            <li class="toc-l2"><a href="#footprinting-the-service">Footprinting the Service :</a></li>
+            <li class="toc-l2"><a href="#dig-ns-query">DIG - NS Query</a></li>
+            <li class="toc-l2"><a href="#dig-version-query">DIG - Version Query :</a></li>
+            <li class="toc-l2"><a href="#dig-any-query">DIG - ANY Query</a></li>
+            <li class="toc-l2"><a href="#dig-axfr-zone-transfer">DIG - AXFR Zone Transfer</a></li>
+            <li class="toc-l2"><a href="#dig-axfr-zone-transfer-internal">DIG -AXFR Zone Transfer - internal</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="doc-body">
+      <details class="cheatsheet" open>
+        <summary><h2>Quick reference</h2><span class="cheat-count">7 commands</span></summary>
+        <div class="cheat-body">
+          <div class="cheat-row">
+            <code>dig soa &lt;domain&gt;</code>
+            <span class="cheat-desc">SOA record (admin contact, serial)</span>
+            <button class="copy-btn" type="button" data-copy="dig soa &lt;domain&gt;" aria-label="Copy: dig soa &lt;domain&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>dig ns &lt;domain&gt; @&lt;server&gt;</code>
+            <span class="cheat-desc">List the nameservers</span>
+            <button class="copy-btn" type="button" data-copy="dig ns &lt;domain&gt; @&lt;server&gt;" aria-label="Copy: dig ns &lt;domain&gt; @&lt;server&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>dig any &lt;domain&gt; @&lt;server&gt;</code>
+            <span class="cheat-desc">All records the server will disclose</span>
+            <button class="copy-btn" type="button" data-copy="dig any &lt;domain&gt; @&lt;server&gt;" aria-label="Copy: dig any &lt;domain&gt; @&lt;server&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>dig CH TXT version.bind @&lt;server&gt;</code>
+            <span class="cheat-desc">Grab the BIND version</span>
+            <button class="copy-btn" type="button" data-copy="dig CH TXT version.bind @&lt;server&gt;" aria-label="Copy: dig CH TXT version.bind @&lt;server&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>dig axfr &lt;domain&gt; @&lt;server&gt;</code>
+            <span class="cheat-desc">Zone transfer (AXFR) - the money shot</span>
+            <button class="copy-btn" type="button" data-copy="dig axfr &lt;domain&gt; @&lt;server&gt;" aria-label="Copy: dig axfr &lt;domain&gt; @&lt;server&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>dig axfr internal.&lt;domain&gt; @&lt;server&gt;</code>
+            <span class="cheat-desc">Try internal/other zones too</span>
+            <button class="copy-btn" type="button" data-copy="dig axfr internal.&lt;domain&gt; @&lt;server&gt;" aria-label="Copy: dig axfr internal.&lt;domain&gt; @&lt;server&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>dnsenum --dnsserver &lt;server&gt; --enum -f &lt;wordlist&gt; &lt;domain&gt;</code>
+            <span class="cheat-desc">Brute force subdomains</span>
+            <button class="copy-btn" type="button" data-copy="dnsenum --dnsserver &lt;server&gt; --enum -f &lt;wordlist&gt; &lt;domain&gt;" aria-label="Copy: dnsenum --dnsserver &lt;server&gt; --enum -f &lt;wordlist&gt; &lt;domain&gt;">Copy</button>
+          </div>
+        </div>
+      </details>
+        <article id="content" class="prose">
 <p><code>Domain Name System</code> (<code>DNS</code>) is an integral part of the Internet. For example, through domain names, such as <a href="https://academy.hackthebox.com">academy.hackthebox.com</a> or <a href="https://www.hackthebox.com">www.hackthebox.com</a>, we can reach the web servers that the hosting provider has assigned one or more specific IP addresses. DNS is a system for resolving computer names into IP addresses, and it does not have a central database.</p>
 <p>There are several types of DNS servers that are used worldwide:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Server Type</strong></th>
@@ -293,12 +298,12 @@
 <td><code>Resolver</code></td>
 <td>Resolvers are not authoritative DNS servers but perform name resolution locally in the computer or router.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>DNS is mainly unencrypted. Devices on the local WLAN and Internet providers can therefore hack in and spy on DNS queries. Since this poses a privacy risk, there are now some solutions for DNS encryption. By default, IT security professionals apply <code>DNS over TLS</code> (<code>DoT</code>) or <code>DNS over HTTPS</code> (<code>DoH</code>) here. In addition, the network protocol <code>DNSCrypt</code> also encrypts the traffic between the computer and the name server.</p>
 <p>DNS does not only link computer names and IP addresses. It also stores and outputs additional information about the services associated with a domain. A DNS query can therefore also be used, for example, to determine which computer serves as the e-mail server for the domain in question or what the domain&#39;s name servers are called.</p>
-<p><a href="images/dns/dns-hierarchy.png" target="_blank" rel="noopener"><img src="images/dns/dns-hierarchy.png" alt="DNS hierarchy: Root, Top Level Domains (net, org, com, dev, io), Second Level Domain inlanefreight.com, Sub-Domains dev / www / mail.inlanefreight.com, Host WS01.dev.inlanefreight.com"></a></p>
-<h2>DNS records :</h2>
-<table>
+<p><a href="images/dns/dns-hierarchy.png" target="_blank" rel="noopener"><img src="images/dns/dns-hierarchy.png" alt="DNS hierarchy: Root, Top Level Domains (net, org, com, dev, io), Second Level Domain inlanefreight.com, Sub-Domains dev / www / mail.inlanefreight.com, Host WS01.dev.inlanefreight.com" loading="lazy" decoding="async"></a></p>
+<h2 id="dns-records">DNS records :<a class="anchor" href="#dns-records" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>DNS Record</strong></th>
@@ -337,9 +342,9 @@
 <td><code>SOA</code></td>
 <td>Provides information about the corresponding DNS zone and email address of the administrative contact.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>The <code>SOA</code> record is located in a domain&#39;s zone file and specifies who is responsible for the operation of the domain and how DNS information for the domain is managed.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ dig soa www.inlanefreight.com
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> dig soa www.inlanefreight.com</span>
 
 ; &lt;&lt;&gt;&gt; DiG 9.16.27-Debian &lt;&lt;&gt;&gt; soa www.inlanefreight.com
 ;; global options: +cmd
@@ -359,9 +364,9 @@ inlanefreight.com.      900     IN      SOA     ns-161.awsdns-20.com. awsdns-hos
 ;; SERVER: 8.8.8.8#53(8.8.8.8)
 ;; WHEN: Thu Jan 05 12:56:10 GMT 2023
 ;; MSG SIZE  rcvd: 128
-</code></pre>
+</code></pre></div>
 <p>The dot (.) is replaced by an at sign (@) in the email address. In this example, the email address of the administrator is <code>awsdns-hostmaster@amazon.com</code>.</p>
-<h2>Default Configuration :</h2>
+<h2 id="default-configuration">Default Configuration :<a class="anchor" href="#default-configuration" aria-label="Link to this section">#</a></h2>
 <p>All DNS servers work with three different types of configuration files:</p>
 <ol>
 <li>local DNS configuration files</li>
@@ -376,8 +381,8 @@ inlanefreight.com.      900     IN      SOA     ns-161.awsdns-20.com. awsdns-hos
 </ul>
 <p>It contains the associated RFC where we can customize the server to our needs and our domain structure with the individual zones for different domains. The configuration file <code>named.conf</code> is divided into several options that control the behavior of the name server. A distinction is made between <code>global options</code> and <code>zone options</code>.</p>
 <p>Global options are general and affect all zones. A zone option only affects the zone to which it is assigned. Options not listed in named.conf have default values. If an option is both global and zone-specific, then the zone option takes precedence.</p>
-<h2>Local DNS Configuration :</h2>
-<pre><code class="language-shell">root@bind9:~# cat /etc/bind/named.conf.local
+<h2 id="local-dns-configuration">Local DNS Configuration :<a class="anchor" href="#local-dns-configuration" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">root@bind9:~#</span><span class="tok-cmd"> cat /etc/bind/named.conf.local</span>
 
 //
 // Do any local configuration here
@@ -391,12 +396,12 @@ zone &quot;domain.com&quot; {
     file &quot;/etc/bind/db.domain.com&quot;;
     allow-update { key rndc-key; };
 };
-</code></pre>
+</code></pre></div>
 <p>In this file, we can define the different zones. These zones are divided into individual files, which in most cases are mainly intended for one domain only.</p>
 <p>A <code>zone file</code> is a text file that describes a DNS zone with the BIND file format. In other words it is a point of delegation in the DNS tree. The BIND file format is the industry-preferred zone file format and is now well established in DNS server software. A zone file describes a zone completely. There must be precisely one <code>SOA</code> record and at least one <code>NS</code> record. The SOA resource record is usually located at the beginning of a zone file. The main goal of these global rules is to improve the readability of zone files. A syntax error usually results in the entire zone file being considered unusable. The name server behaves similarly as if this zone did not exist. It responds to DNS queries with a <code>SERVFAIL</code> error message.</p>
 <p>In short, here, all <code>forward records</code> are entered according to the BIND format. This allows the DNS server to identify which domain, hostname, and role the IP addresses belong to.</p>
-<h2>Zone Files</h2>
-<pre><code class="language-shell">root@bind9:~# cat /etc/bind/db.domain.com
+<h2 id="zone-files">Zone Files<a class="anchor" href="#zone-files" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">root@bind9:~#</span><span class="tok-cmd"> cat /etc/bind/db.domain.com</span>
 
 ;
 ; BIND reverse data file for local loopback interface
@@ -427,10 +432,10 @@ ftp          IN     CNAME   server1
 mx           IN     CNAME   server1
 mx2          IN     CNAME   server2
 www          IN     CNAME   server2
-</code></pre>
+</code></pre></div>
 <p>For the <code>Fully Qualified Domain Name</code> (<code>FQDN</code>) to be resolved from the IP address, the DNS server must have a reverse lookup file. In this file, the computer name (<code>FQDN</code>) is assigned to the last octet of an IP address, which corresponds to the respective host, using a PTR record. The PTR records are responsible for the reverse translation of IP addresses into names, as we have already seen in the above table.</p>
-<h2>Reverse Name Resolution Zone Files</h2>
-<pre><code class="language-shell">root@bind9:~# cat /etc/bind/db.10.129.14
+<h2 id="reverse-name-resolution-zone-files">Reverse Name Resolution Zone Files<a class="anchor" href="#reverse-name-resolution-zone-files" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">root@bind9:~#</span><span class="tok-cmd"> cat /etc/bind/db.10.129.14</span>
 
 ;
 ; BIND reverse data file for local loopback interface
@@ -450,10 +455,10 @@ $TTL 86400
 5    IN     PTR    server1.domain.com.
 7    IN     MX     mx.domain.com.
 ...SNIP...
-</code></pre>
-<h2>Dangerous Settings :</h2>
+</code></pre></div>
+<h2 id="dangerous-settings">Dangerous Settings :<a class="anchor" href="#dangerous-settings" aria-label="Link to this section">#</a></h2>
 <p>A list of vulnerabilities targeting the BIND9 server can be found at <a href="https://www.cvedetails.com/product/144/ISC-Bind.html?vendor_id=64">CVEdetails</a>. In addition, SecurityTrails provides a short <a href="https://web.archive.org/web/20250329174745/https://securitytrails.com/blog/most-popular-types-dns-attacks">list</a> of the most popular attacks on DNS servers.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Option</strong></th>
@@ -476,11 +481,11 @@ $TTL 86400
 <td><code>zone-statistics</code></td>
 <td>Collects statistical data of zones.</td>
 </tr>
-</tbody></table>
-<h2>Footprinting the Service :</h2>
+</tbody></table></div>
+<h2 id="footprinting-the-service">Footprinting the Service :<a class="anchor" href="#footprinting-the-service" aria-label="Link to this section">#</a></h2>
 <p>The footprinting at DNS servers is done as a result of the requests we send. So, first of all, the DNS server can be queried as to which other name servers are known. We do this using the NS record and the specification of the DNS server we want to query using the <code>@</code> character. This is because if there are other DNS servers, we can also use them and query the records. However, other DNS servers may be configured differently and, in addition, may be permanent for other zones.</p>
-<h2>DIG - NS Query</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ dig ns inlanefreight.htb @10.129.14.128
+<h2 id="dig-ns-query">DIG - NS Query<a class="anchor" href="#dig-ns-query" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> dig ns inlanefreight.htb @10.129.14.128</span>
 
 ; &lt;&lt;&gt;&gt; DiG 9.16.1-Ubuntu &lt;&lt;&gt;&gt; ns inlanefreight.htb @10.129.14.128
 ;; global options: +cmd
@@ -504,10 +509,10 @@ ns.inlanefreight.htb.   604800  IN      A       10.129.34.136
 ;; SERVER: 10.129.14.128#53(10.129.14.128)
 ;; WHEN: So Sep 19 18:04:03 CEST 2021
 ;; MSG SIZE  rcvd: 107
-</code></pre>
+</code></pre></div>
 <p>Sometimes it is also possible to query a DNS server&#39;s version using a class CHAOS query and type TXT. However, this entry must exist on the DNS server. For this, we could use the following command:</p>
-<h2>DIG - Version Query :</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ dig CH TXT version.bind @10.129.120.85
+<h2 id="dig-version-query">DIG - Version Query :<a class="anchor" href="#dig-version-query" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> dig CH TXT version.bind @10.129.120.85</span>
 
 ; &lt;&lt;&gt;&gt; DiG 9.10.6 &lt;&lt;&gt;&gt; CH TXT version.bind
 ;; global options: +cmd
@@ -525,10 +530,10 @@ version.bind.       0       CH      TXT     &quot;9.10.6-P1-Debian&quot;
 ;; SERVER: 10.129.120.85#53(10.129.120.85)
 ;; WHEN: Wed Jan 05 20:23:14 UTC 2023
 ;; MSG SIZE  rcvd: 101
-</code></pre>
+</code></pre></div>
 <p>We can use the option <code>ANY</code> to view all available records. This will cause the server to show us all available entries that it is willing to disclose. It is important to note that not all entries from the zones will be shown.</p>
-<h2>DIG - ANY Query</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ dig any inlanefreight.htb @10.129.14.128
+<h2 id="dig-any-query">DIG - ANY Query<a class="anchor" href="#dig-any-query" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> dig any inlanefreight.htb @10.129.14.128</span>
 
 ; &lt;&lt;&gt;&gt; DiG 9.16.1-Ubuntu &lt;&lt;&gt;&gt; any inlanefreight.htb @10.129.14.128
 ;; global options: +cmd
@@ -556,13 +561,13 @@ ns.inlanefreight.htb.   604800  IN      A       10.129.34.136
 ;; SERVER: 10.129.14.128#53(10.129.14.128)
 ;; WHEN: So Sep 19 18:42:13 CEST 2021
 ;; MSG SIZE  rcvd: 437
-</code></pre>
+</code></pre></div>
 <p><code>Zone transfer</code> refers to the transfer of zones to another server in DNS, which generally happens over TCP port 53. This procedure is abbreviated <code>Asynchronous Full Transfer Zone</code> (<code>AXFR</code>). Since a DNS failure usually has severe consequences for a company, the zone file is almost invariably kept identical on several name servers. When changes are made, it must be ensured that all servers have the same data. Synchronization between the servers involved is realized by zone transfer. Using a secret key <code>rndc-key</code>, which we have seen initially in the default configuration, the servers make sure that they communicate with their own master or slave. Zone transfer involves the mere transfer of files or records and the detection of discrepancies in the data sets of the servers involved.</p>
 <p>The original data of a zone is located on a DNS server, which is called the <code>primary</code> name server for this zone. However, to increase the reliability, realize a simple load distribution, or protect the primary from attacks, one or more additional servers are installed in practice in almost all cases, which are called <code>secondary</code> name servers for this zone. For some <code>Top-Level Domains</code> (<code>TLDs</code>), making zone files for the <code>Second Level Domains</code> accessible on at least two servers is mandatory.</p>
 <p>DNS entries are generally only created, modified, or deleted on the primary. This can be done by manually editing the relevant zone file or automatically by a dynamic update from a database. A DNS server that serves as a direct source for synchronizing a zone file is called a master. A DNS server that obtains zone data from a master is called a slave. A primary is always a master, while a secondary can be both a slave and a master.</p>
 <p>The slave fetches the <code>SOA</code> record of the relevant zone from the master at certain intervals, the so-called refresh time, usually one hour, and compares the serial numbers. If the serial number of the SOA record of the master is greater than that of the slave, the data sets no longer match.</p>
-<h2>DIG - AXFR Zone Transfer</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ dig axfr inlanefreight.htb @10.129.14.128
+<h2 id="dig-axfr-zone-transfer">DIG - AXFR Zone Transfer<a class="anchor" href="#dig-axfr-zone-transfer" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> dig axfr inlanefreight.htb @10.129.14.128</span>
 
 ; &lt;&lt;&gt;&gt; DiG 9.16.1-Ubuntu &lt;&lt;&gt;&gt; axfr inlanefreight.htb @10.129.14.128
 ;; global options: +cmd
@@ -580,10 +585,10 @@ inlanefreight.htb.      604800  IN      SOA     inlanefreight.htb. root.inlanefr
 ;; SERVER: 10.129.14.128#53(10.129.14.128)
 ;; WHEN: So Sep 19 18:51:19 CEST 2021
 ;; XFR size: 9 records (messages 1, bytes 520)
-</code></pre>
+</code></pre></div>
 <p>If the administrator used a subnet for the <code>allow-transfer</code> option for testing purposes or as a workaround solution or set it to <code>any</code>, everyone would query the entire zone file at the DNS server. In addition, other zones can be queried, which may even show internal IP addresses and hostnames.</p>
-<h2>DIG -AXFR Zone Transfer - internal</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ dig axfr internal.inlanefreight.htb @10.129.14.128
+<h2 id="dig-axfr-zone-transfer-internal">DIG -AXFR Zone Transfer - internal<a class="anchor" href="#dig-axfr-zone-transfer-internal" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> dig axfr internal.inlanefreight.htb @10.129.14.128</span>
 
 ; &lt;&lt;&gt;&gt; DiG 9.16.1-Ubuntu &lt;&lt;&gt;&gt; axfr internal.inlanefreight.htb @10.129.14.128
 ;; global options: +cmd
@@ -605,17 +610,17 @@ internal.inlanefreight.htb. 604800 IN   SOA     inlanefreight.htb. root.inlanefr
 ;; SERVER: 10.129.14.128#53(10.129.14.128)
 ;; WHEN: So Sep 19 18:53:11 CEST 2021
 ;; XFR size: 15 records (messages 1, bytes 664)
-</code></pre>
+</code></pre></div>
 <p>The individual <code>A</code> records with the hostnames can also be found out with the help of a brute-force attack. To do this, we need a list of possible hostnames, which we use to send the requests in order. Such lists are provided, for example, by <a href="https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt">SecLists</a>.</p>
 <p>An option would be to execute a <code>for-loop</code> in Bash that lists these entries and sends the corresponding query to the desired DNS server.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ for sub in $(cat /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt);do dig $sub.inlanefreight.htb @10.129.14.128 | grep -v &#39;;\|SOA&#39; | sed -r &#39;/^\s*$/d&#39; | grep $sub | tee -a subdomains.txt;done
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> for sub in $(cat /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt);do dig $sub.inlanefreight.htb @10.129.14.128 | grep -v &#39;;\|SOA&#39; | sed -r &#39;/^\s*$/d&#39; | grep $sub | tee -a subdomains.txt;done</span>
 
 ns.inlanefreight.htb.   604800  IN      A       10.129.34.136
 mail1.inlanefreight.htb. 604800 IN      A       10.129.18.201
 app.inlanefreight.htb.  604800  IN      A       10.129.18.15
-</code></pre>
+</code></pre></div>
 <p>Many different tools can be used for this, and most of them work in the same way. One of these tools is, for example <a href="https://github.com/fwaeytens/dnsenum">DNSenum</a>.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ dnsenum --dnsserver 10.129.14.128 --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt inlanefreight.htb
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> dnsenum --dnsserver 10.129.14.128 --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt inlanefreight.htb</span>
 
 dnsenum VERSION:1.2.6
 
@@ -657,30 +662,50 @@ ns.inlanefreight.htb.                    604800   IN    A        10.129.34.136
 
 ...SNIP...
 done.
-</code></pre>
+</code></pre></div>
 
-    </article>
-
-  <nav class="series">
-    <p class="prompt">$ ls ~/series/footprinting-services</p>
-    <ul>
-      <li><a href="nfs.html">Footprinting NFS</a></li>
-      <li><a href="ftp.html">Footprinting FTP</a></li>
-      <li class="current">Footprinting DNS &lt;- you are here</li>
-      <li><a href="smtp.html">Footprinting SMTP</a></li>
-      <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-      <li><a href="snmp.html">Footprinting SNMP</a></li>
-      <li><a href="mysql.html">Footprinting MySQL</a></li>
-      <li><a href="mssql.html">Footprinting MSSQL</a></li>
-      <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-      <li><a href="ipmi.html">Footprinting IPMI</a></li>
-      <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-      <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-    </ul>
-  </nav>
-
-  </main>
-
-  <script src="/post.js?v=f8c0f41403"></script>
+        </article>
+      <footer class="doc-foot">
+        <p class="doc-tags">Topics: <span>htb</span><span>footprinting</span><span>dns</span><span>bind9</span><span>dig</span><span>zone-transfer</span><span>axfr</span><span>enumeration</span></p>
+        <nav class="pager" aria-label="Footprinting Services">
+          <a class="pager-prev" href="/ftp.html" rel="prev"><small>← Previous</small><span>Footprinting FTP</span></a>
+          <a class="pager-next" href="/smtp.html" rel="next"><small>Next →</small><span>Footprinting SMTP</span></a>
+        </nav>
+        <details class="series-list">
+          <summary>All 12 posts in Footprinting Services</summary>
+          <ol>
+            <li><a href="/nfs.html">Footprinting NFS</a></li>
+            <li><a href="/ftp.html">Footprinting FTP</a></li>
+            <li><span aria-current="page">Footprinting DNS</span></li>
+            <li><a href="/smtp.html">Footprinting SMTP</a></li>
+            <li><a href="/imap-pop3.html">Footprinting IMAP / POP3</a></li>
+            <li><a href="/snmp.html">Footprinting SNMP</a></li>
+            <li><a href="/mysql.html">Footprinting MySQL</a></li>
+            <li><a href="/mssql.html">Footprinting MSSQL</a></li>
+            <li><a href="/oracle-tns.html">Footprinting Oracle TNS</a></li>
+            <li><a href="/ipmi.html">Footprinting IPMI</a></li>
+            <li><a href="/windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
+            <li><a href="/linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+          </ol>
+        </details>
+      </footer>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
 </body>
 </html>

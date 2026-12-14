@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/mssql.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -104,160 +106,159 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body>
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html">Footprinting DNS</a></li>
-            <li><a href="smtp.html">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html">Footprinting MySQL</a></li>
-            <li><a href="mssql.html" class="current">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects">
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk">
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
+  </header>
+  <div class="doc-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Notes">
+    <div class="sidebar-head">
+      <span>Notes</span>
+      <button class="sidebar-close" type="button" aria-label="Close the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="sidebar-inner" aria-label="All notes">
+      <details class="nav-group nav-live" open>
+        <summary><span class="nav-num"><span class="live-dot" aria-hidden="true"></span></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
+        <ul>
+          <li><a href="/enterprise-network.html">Enterprise Network Lab</a></li>
+          <li><a href="/recon-agent.html">AI Pentest Agent</a></li>
+          <li><a href="/api-attack-detection.html">Web API Attack Detection with AI</a></li>
+        </ul>
+      </details>
+      <p class="nav-title">Methodology</p>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">01</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
+        <p class="nav-sec">Host Discovery &amp; Port Scanning</p>
+        <ul>
+          <li><a href="/nmap.html">Network Enumeration with Nmap</a></li>
+        </ul>
+        <p class="nav-sec">Service Enumeration / Footprinting</p>
+        <ul>
+          <li><a href="/nfs.html">NFS</a></li>
+          <li><a href="/ftp.html">FTP</a></li>
+          <li><a href="/dns.html">DNS</a></li>
+          <li><a href="/smtp.html">SMTP</a></li>
+          <li><a href="/imap-pop3.html">IMAP / POP3</a></li>
+          <li><a href="/snmp.html">SNMP</a></li>
+          <li><a href="/mysql.html">MySQL</a></li>
+          <li><a href="/mssql.html" aria-current="page">MSSQL</a></li>
+          <li><a href="/oracle-tns.html">Oracle TNS</a></li>
+          <li><a href="/ipmi.html">IPMI</a></li>
+          <li><a href="/windows-remote-management.html">Windows Remote Management (RDP, WinRM, WMI)</a></li>
+          <li><a href="/linux-remote-management.html">Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">03</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
+        <p class="nav-sec">Web Exploitation</p>
+        <ul>
+          <li><a href="/wordpress.html">Hacking WordPress</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
+      <p class="nav-title">More</p>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Project write-ups</span><span class="nav-count">4</span></summary>
+        <ul>
+          <li><a href="/enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
+          <li><a href="/cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
+          <li><a href="/proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
+          <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
+        </ul>
+      </details>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Walkthroughs</span><span class="nav-count">1</span></summary>
+        <ul>
+          <li><a href="/cap.html">Cap - HTB Walkthrough</a></li>
+        </ul>
+      </details>
+    </nav>
   </aside>
-  <main class="container post">
-
-    <a class="back" href="/">← cd ..</a>
-
-    <span class="series-label">Footprinting Services</span>
-    <h1>Footprinting MSSQL</h1>
-    <p class="post-meta">2026-10-24 · #htb #footprinting #mssql #sql-server #database #impacket #windows #enumeration</p>
-
-    <input id="post-search" class="search post-search" type="text"
-           placeholder="search in this post...  (Enter = next, Shift+Enter = previous, Esc = clear)"
-           autocomplete="off">
-    <p id="post-search-count" class="search-count" hidden></p>
-
-  <details class="cheatsheet">
-    <summary><span class="arrow">&#9656;</span> Cheat sheet &mdash; useful commands</summary>
-    <div class="cheat-body">
-      <div class="cheat-row">
-        <code>nmap --script ms-sql-info,ms-sql-ntlm-info,ms-sql-empty-password -p1433 &lt;target&gt;</code>
-        <span>Footprint MSSQL</span>
-      </div>
-      <div class="cheat-row">
-        <code>msf&gt; use auxiliary/scanner/mssql/mssql_ping</code>
-        <span>Metasploit MSSQL ping scan</span>
-      </div>
-      <div class="cheat-row">
-        <code>locate mssqlclient</code>
-        <span>Find Impacket's mssqlclient.py</span>
-      </div>
-      <div class="cheat-row">
-        <code>python3 mssqlclient.py &lt;user&gt;@&lt;target&gt; -windows-auth</code>
-        <span>Connect with Windows auth</span>
-      </div>
-      <div class="cheat-row">
-        <code>select name from sys.databases</code>
-        <span>List the databases</span>
-      </div>
-    </div>
-  </details>
-
-
-
-    <article id="content">
+  <div class="backdrop" id="backdrop" hidden></div>
+    <main id="main" class="doc">
+      <header class="doc-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#notes">Notes</a><span aria-hidden="true">/</span><span>Footprinting Services</span></nav>
+        <h1>Footprinting MSSQL</h1>
+        <p class="doc-dek">Microsoft SQL Server clients and default databases, Windows auth and named pipes, scanning port 1433 with Nmap/Metasploit, and connecting with mssqlclient.py.</p>
+        <p class="doc-meta"><time datetime="2026-10-24">24 Oct 2026</time><span>7 min read</span><span>Part 8 of 12 in Footprinting Services</span></p>
+      </header>
+      <aside class="doc-rail" aria-label="On this page">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <div class="toc-search">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="post-search" type="search" placeholder="Find in this note" aria-label="Find in this note" autocomplete="off">
+            <p id="post-search-count" class="search-count" aria-live="polite" hidden></p>
+          </div>
+          <ol class="toc-list">
+            <li class="toc-l2"><a href="#mssql-clients">MSSQL Clients</a></li>
+            <li class="toc-l2"><a href="#mssql-databases">MSSQL Databases</a></li>
+            <li class="toc-l2"><a href="#default-configuration">Default Configuration</a></li>
+            <li class="toc-l2"><a href="#dangerous-settings">Dangerous Settings</a></li>
+            <li class="toc-l3"><a href="#understanding-named-pipes">Understanding Named Pipes</a></li>
+            <li class="toc-l3"><a href="#named-pipes-in-microsoft-sql-server">Named Pipes in Microsoft SQL Server</a></li>
+            <li class="toc-l2"><a href="#footprinting-the-service">Footprinting the Service</a></li>
+            <li class="toc-l3"><a href="#nmap-mssql-script-scan">Nmap MSSQL Script Scan</a></li>
+            <li class="toc-l3"><a href="#mssql-ping-in-metasploit">MSSQL Ping in Metasploit</a></li>
+            <li class="toc-l3"><a href="#connecting-with-mssqlclient-py">Connecting with mssqlclient.py</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="doc-body">
+      <details class="cheatsheet" open>
+        <summary><h2>Quick reference</h2><span class="cheat-count">5 commands</span></summary>
+        <div class="cheat-body">
+          <div class="cheat-row">
+            <code>nmap --script ms-sql-info,ms-sql-ntlm-info,ms-sql-empty-password -p1433 &lt;target&gt;</code>
+            <span class="cheat-desc">Footprint MSSQL</span>
+            <button class="copy-btn" type="button" data-copy="nmap --script ms-sql-info,ms-sql-ntlm-info,ms-sql-empty-password -p1433 &lt;target&gt;" aria-label="Copy: nmap --script ms-sql-info,ms-sql-ntlm-info,ms-sql-empty-password -p1433 &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>msf&gt; use auxiliary/scanner/mssql/mssql_ping</code>
+            <span class="cheat-desc">Metasploit MSSQL ping scan</span>
+            <button class="copy-btn" type="button" data-copy="msf&gt; use auxiliary/scanner/mssql/mssql_ping" aria-label="Copy: msf&gt; use auxiliary/scanner/mssql/mssql_ping">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>locate mssqlclient</code>
+            <span class="cheat-desc">Find Impacket's mssqlclient.py</span>
+            <button class="copy-btn" type="button" data-copy="locate mssqlclient" aria-label="Copy: locate mssqlclient">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>python3 mssqlclient.py &lt;user&gt;@&lt;target&gt; -windows-auth</code>
+            <span class="cheat-desc">Connect with Windows auth</span>
+            <button class="copy-btn" type="button" data-copy="python3 mssqlclient.py &lt;user&gt;@&lt;target&gt; -windows-auth" aria-label="Copy: python3 mssqlclient.py &lt;user&gt;@&lt;target&gt; -windows-auth">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>select name from sys.databases</code>
+            <span class="cheat-desc">List the databases</span>
+            <button class="copy-btn" type="button" data-copy="select name from sys.databases" aria-label="Copy: select name from sys.databases">Copy</button>
+          </div>
+        </div>
+      </details>
+        <article id="content" class="prose">
 <p><a href="https://www.microsoft.com/en-us/sql-server/sql-server-2019">Microsoft SQL</a> (<code>MSSQL</code>) is Microsoft&#39;s SQL-based relational database management system. Unlike MySQL, which we discussed in the last section, MSSQL is closed source and was initially written to run on Windows operating systems. It is popular among database administrators and developers when building applications that run on Microsoft&#39;s .NET framework due to its strong native support for .NET. There are versions of MSSQL that will run on Linux and MacOS, but we will more likely come across MSSQL instances on targets running Windows.</p>
-<h2>MSSQL Clients</h2>
+<h2 id="mssql-clients">MSSQL Clients<a class="anchor" href="#mssql-clients" aria-label="Link to this section">#</a></h2>
 <p><a href="https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver15">SQL Server Management Studio</a> (<code>SSMS</code>) comes as a feature that can be installed with the MSSQL install package or can be downloaded &amp; installed separately. It is commonly installed on the server for initial configuration and long-term management of databases by admins. Keep in mind that since SSMS is a client-side application, it can be installed and used on any system an admin or developer is planning to manage the database from. It doesn&#39;t only exist on the server hosting the database. This means we could come across a vulnerable system with SSMS with saved credentials that allow us to connect to the database. The image below shows SSMS in action.</p>
-<p><a href="images/mssql/ssms.png" target="_blank" rel="noopener"><img src="images/mssql/ssms.png" alt="SQL Server Management Studio showing Object Explorer with the Employees database expanded"></a></p>
+<p><a href="images/mssql/ssms.png" target="_blank" rel="noopener"><img src="images/mssql/ssms.png" alt="SQL Server Management Studio showing Object Explorer with the Employees database expanded" loading="lazy" decoding="async"></a></p>
 <p>Any other clients can be used to access a database running on MSSQL. Including but not limited to:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th></th>
@@ -274,16 +275,16 @@
 <td><a href="https://www.macsqlclient.com">SQLPro</a></td>
 <td><a href="https://github.com/SecureAuthCorp/impacket/blob/master/examples/mssqlclient.py">Impacket&#39;s mssqlclient.py</a></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>Of the MSSQL clients listed above, pentesters may find Impacket&#39;s mssqlclient.py to be the most useful due to SecureAuthCorp&#39;s Impacket project being present on many pentesting distributions at install. To find if and where the client is located on our host, we can use the following command:</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ locate mssqlclient
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> locate mssqlclient</span>
 
 /usr/bin/impacket-mssqlclient
 /usr/share/doc/python3-impacket/examples/mssqlclient.py
-</code></pre>
-<h2>MSSQL Databases</h2>
+</code></pre></div>
+<h2 id="mssql-databases">MSSQL Databases<a class="anchor" href="#mssql-databases" aria-label="Link to this section">#</a></h2>
 <p>MSSQL has default system databases that can help us understand the structure of all the databases that may be hosted on a target server. Here are the default databases and a brief description of each:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Default System Database</th>
@@ -310,13 +311,13 @@
 <td><code>resource</code></td>
 <td>Read-only database containing system objects included with SQL server</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>Table source: <a href="https://docs.microsoft.com/en-us/sql/relational-databases/databases/system-databases?view=sql-server-ver15">System Databases Microsoft Doc</a></p>
-<h2>Default Configuration</h2>
+<h2 id="default-configuration">Default Configuration<a class="anchor" href="#default-configuration" aria-label="Link to this section">#</a></h2>
 <p>When an admin initially installs and configures MSSQL to be network accessible, the SQL service will likely run as <code>NT SERVICE\MSSQLSERVER</code>. Connecting from the client-side is possible through Windows Authentication, and by default, encryption is not enforced when attempting to connect.</p>
-<p><a href="images/mssql/auth.png" target="_blank" rel="noopener"><img src="images/mssql/auth.png" alt="SQL Server connection window showing Windows Authentication to server ILF-SQL-01"></a></p>
+<p><a href="images/mssql/auth.png" target="_blank" rel="noopener"><img src="images/mssql/auth.png" alt="SQL Server connection window showing Windows Authentication to server ILF-SQL-01" loading="lazy" decoding="async"></a></p>
 <p>Authentication being set to <code>Windows Authentication</code> means that the underlying Windows OS will process the login request and use either the local SAM database or the domain controller (hosting Active Directory) before allowing connectivity to the database management system. Using Active Directory can be ideal for auditing activity and controlling access in a Windows environment, but if an account is compromised, it could lead to privilege escalation and lateral movement across a Windows domain environment.</p>
-<h2>Dangerous Settings</h2>
+<h2 id="dangerous-settings">Dangerous Settings<a class="anchor" href="#dangerous-settings" aria-label="Link to this section">#</a></h2>
 <p>It can be beneficial to place ourselves in the perspective of an IT administrator when we are on an engagement. This mindset can help us remember to look for various settings that may have been misconfigured or configured in a dangerous manner by an admin. It only takes one tiny misconfiguration that could compromise a critical server or service on the network. This applies to just about every network service and server role that can be configured, including MSSQL.</p>
 <p>This is not an extensive list because there are countless ways MSSQL databases can be configured by admins based on the needs of their respective organizations. We may benefit from looking into the following:</p>
 <ul>
@@ -325,7 +326,7 @@
 <li>The use of <a href="https://docs.microsoft.com/en-us/sql/tools/configuration-manager/named-pipes-properties?view=sql-server-ver15">named pipes</a></li>
 <li>Weak &amp; default <code>sa</code> credentials. Admins may forget to disable this account</li>
 </ul>
-<h3>Understanding Named Pipes</h3>
+<h3 id="understanding-named-pipes">Understanding Named Pipes<a class="anchor" href="#understanding-named-pipes" aria-label="Link to this section">#</a></h3>
 <p>Named pipes are a Windows inter-process communication (IPC) mechanism that allows different processes to communicate with each other. They provide a way to exchange data on the same machine or across a network using a file-like interface. Named pipes can be created and accessed by multiple processes, enabling efficient data transfer without the need for intermediary files.</p>
 <p>Characteristics of named pipes:</p>
 <ul>
@@ -334,7 +335,7 @@
 <li><strong>Access:</strong> Multiple processes can read from and write to a named pipe simultaneously.</li>
 <li><strong>Blocking and Non-blocking Modes:</strong> Named pipes can operate in both blocking and non-blocking modes, allowing for flexible communication strategies.</li>
 </ul>
-<h3>Named Pipes in Microsoft SQL Server</h3>
+<h3 id="named-pipes-in-microsoft-sql-server">Named Pipes in Microsoft SQL Server<a class="anchor" href="#named-pipes-in-microsoft-sql-server" aria-label="Link to this section">#</a></h3>
 <p>Named pipes are commonly used in Microsoft SQL Server for local or trusted-network connections. They facilitate communication between SQL Server and client applications, especially in environments where TCP/IP connections may not be preferred or available.</p>
 <p>Default configuration:</p>
 <ul>
@@ -347,11 +348,11 @@
 <li><strong>Security:</strong> They can be configured to work within trusted networks, providing a secure communication channel without exposing data over TCP/IP.</li>
 <li><strong>Legacy Applications:</strong> Many older applications defaulted to using named pipes for SQL Server connectivity, particularly those developed in the late 1990s and early 2000s.</li>
 </ul>
-<h2>Footprinting the Service</h2>
+<h2 id="footprinting-the-service">Footprinting the Service<a class="anchor" href="#footprinting-the-service" aria-label="Link to this section">#</a></h2>
 <p>There are many ways we can approach footprinting the MSSQL service, the more specific we can get with our scans, the more useful information we will be able to gather. Nmap has default mssql scripts that can be used to target the default TCP port <code>1433</code> that MSSQL listens on.</p>
 <p>The scripted Nmap scan below provides us with helpful information. We can see the <code>hostname</code>, <code>database instance name</code>, <code>software version of MSSQL</code> and that <code>named pipes are enabled</code>. We will benefit from adding these discoveries to our notes.</p>
-<h3>Nmap MSSQL Script Scan</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap --script ms-sql-info,ms-sql-empty-password,ms-sql-xp-cmdshell,ms-sql-config,ms-sql-ntlm-info,ms-sql-tables,ms-sql-hasdbaccess,ms-sql-dac,ms-sql-dump-hashes --script-args mssql.instance-port=1433,mssql.username=sa,mssql.password=,mssql.instance-name=MSSQLSERVER -sV -p 1433 10.129.201.248
+<h3 id="nmap-mssql-script-scan">Nmap MSSQL Script Scan<a class="anchor" href="#nmap-mssql-script-scan" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap --script ms-sql-info,ms-sql-empty-password,ms-sql-xp-cmdshell,ms-sql-config,ms-sql-ntlm-info,ms-sql-tables,ms-sql-hasdbaccess,ms-sql-dac,ms-sql-dump-hashes --script-args mssql.instance-port=1433,mssql.username=sa,mssql.password=,mssql.instance-name=MSSQLSERVER -sV -p 1433 10.129.201.248</span>
 
 Starting Nmap 7.91 ( https://nmap.org ) at 2021-11-08 09:40 EST
 Nmap scan report for 10.129.201.248
@@ -386,15 +387,15 @@ Host script results:
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 8.52 seconds
-</code></pre>
+</code></pre></div>
 <p>We can also use Metasploit to run an auxiliary scanner called <code>mssql_ping</code> that will scan the MSSQL service and provide helpful information in our footprinting process.</p>
-<h3>MSSQL Ping in Metasploit</h3>
-<pre><code class="language-shell">msf6 auxiliary(scanner/mssql/mssql_ping) &gt; set rhosts 10.129.201.248
+<h3 id="mssql-ping-in-metasploit">MSSQL Ping in Metasploit<a class="anchor" href="#mssql-ping-in-metasploit" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">msf6 auxiliary(scanner/mssql/mssql_ping) &gt;</span><span class="tok-cmd"> set rhosts 10.129.201.248</span>
 
 rhosts =&gt; 10.129.201.248
 
 
-msf6 auxiliary(scanner/mssql/mssql_ping) &gt; run
+<span class="tok-prompt">msf6 auxiliary(scanner/mssql/mssql_ping) &gt;</span><span class="tok-cmd"> run</span>
 
 [*] 10.129.201.248:       - SQL Server information for 10.129.201.248:
 [+] 10.129.201.248:       -    ServerName      = SQL-01
@@ -405,10 +406,10 @@ msf6 auxiliary(scanner/mssql/mssql_ping) &gt; run
 [+] 10.129.201.248:       -    np              = \\SQL-01\pipe\sql\query
 [*] 10.129.201.248:       - Scanned 1 of 1 hosts (100% complete)
 [*] Auxiliary module execution completed
-</code></pre>
-<h3>Connecting with mssqlclient.py</h3>
+</code></pre></div>
+<h3 id="connecting-with-mssqlclient-py">Connecting with mssqlclient.py<a class="anchor" href="#connecting-with-mssqlclient-py" aria-label="Link to this section">#</a></h3>
 <p>If we can guess or gain access to credentials, this allows us to remotely connect to the MSSQL server and start interacting with databases using T-SQL (<code>Transact-SQL</code>). Authenticating with MSSQL will enable us to interact directly with databases through the SQL Database Engine. From Pwnbox or a personal attack host, we can use Impacket&#39;s mssqlclient.py to connect as seen in the output below. Once connected to the server, it may be good to get a lay of the land and list the databases present on the system.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ python3 mssqlclient.py Administrator@10.129.201.248 -windows-auth
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> python3 mssqlclient.py Administrator@10.129.201.248 -windows-auth</span>
 
 Impacket v0.9.22 - Copyright 2020 SecureAuth Corporation
 
@@ -422,7 +423,7 @@ Password:
 [*] ACK: Result: 1 - Microsoft SQL Server (150 7208) 
 [!] Press help for extra shell commands
 
-SQL&gt; select name from sys.databases
+<span class="tok-prompt">SQL&gt;</span><span class="tok-cmd"> select name from sys.databases</span>
 
 name
 --------------------------------------
@@ -431,30 +432,50 @@ tempdb
 model
 msdb
 Transactions
-</code></pre>
+</code></pre></div>
 
-    </article>
-
-  <nav class="series">
-    <p class="prompt">$ ls ~/series/footprinting-services</p>
-    <ul>
-      <li><a href="nfs.html">Footprinting NFS</a></li>
-      <li><a href="ftp.html">Footprinting FTP</a></li>
-      <li><a href="dns.html">Footprinting DNS</a></li>
-      <li><a href="smtp.html">Footprinting SMTP</a></li>
-      <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-      <li><a href="snmp.html">Footprinting SNMP</a></li>
-      <li><a href="mysql.html">Footprinting MySQL</a></li>
-      <li class="current">Footprinting MSSQL &lt;- you are here</li>
-      <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-      <li><a href="ipmi.html">Footprinting IPMI</a></li>
-      <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-      <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-    </ul>
-  </nav>
-
-  </main>
-
-  <script src="/post.js?v=f8c0f41403"></script>
+        </article>
+      <footer class="doc-foot">
+        <p class="doc-tags">Topics: <span>htb</span><span>footprinting</span><span>mssql</span><span>sql-server</span><span>database</span><span>impacket</span><span>windows</span><span>enumeration</span></p>
+        <nav class="pager" aria-label="Footprinting Services">
+          <a class="pager-prev" href="/mysql.html" rel="prev"><small>← Previous</small><span>Footprinting MySQL</span></a>
+          <a class="pager-next" href="/oracle-tns.html" rel="next"><small>Next →</small><span>Footprinting Oracle TNS</span></a>
+        </nav>
+        <details class="series-list">
+          <summary>All 12 posts in Footprinting Services</summary>
+          <ol>
+            <li><a href="/nfs.html">Footprinting NFS</a></li>
+            <li><a href="/ftp.html">Footprinting FTP</a></li>
+            <li><a href="/dns.html">Footprinting DNS</a></li>
+            <li><a href="/smtp.html">Footprinting SMTP</a></li>
+            <li><a href="/imap-pop3.html">Footprinting IMAP / POP3</a></li>
+            <li><a href="/snmp.html">Footprinting SNMP</a></li>
+            <li><a href="/mysql.html">Footprinting MySQL</a></li>
+            <li><span aria-current="page">Footprinting MSSQL</span></li>
+            <li><a href="/oracle-tns.html">Footprinting Oracle TNS</a></li>
+            <li><a href="/ipmi.html">Footprinting IPMI</a></li>
+            <li><a href="/windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
+            <li><a href="/linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+          </ol>
+        </details>
+      </footer>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
 </body>
 </html>

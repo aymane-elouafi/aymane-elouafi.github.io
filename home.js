@@ -1,78 +1,82 @@
-// ===== Home page: search =====
-// The list of posts is baked into the page by build.mjs (good for SEO).
-// This only adds the live search over titles, tags and full post text.
+// ===== Home page: search the notes =====
+// The methodology index is baked into the page by build.mjs (good for SEO).
+// Searching filters it in place: titles, descriptions, tags and the full
+// text of every note. Press "/" anywhere to jump to the search box.
+(function () {
+  "use strict";
 
-// the notes list + search cover write-ups only; projects are featured separately
-const posts = JSON.parse(document.getElementById("posts-data").textContent)
-  .filter(function (p) { return (p.tags || []).indexOf("project") === -1; });
-const list = document.getElementById("post-list");
-const noResults = document.getElementById("no-results");
+  var input = document.getElementById("search");
+  var kb = document.getElementById("kb");
+  var empty = document.getElementById("no-results");
+  if (!input || !kb) return;
 
-function esc(s) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
+  var byId = {};
+  JSON.parse(document.getElementById("posts-data").textContent).forEach(function (p) { byId[p.id] = p; });
+  var rows = Array.prototype.slice.call(kb.querySelectorAll("li[data-id]"));
+  var boxes = Array.prototype.slice.call(kb.querySelectorAll(".kb-sec, .kb-phase"));
 
-// wrap every occurrence of the search term in <mark>
-function highlight(text, query) {
-  if (!query) return esc(text);
-  const safe = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return esc(text).replace(new RegExp("(" + safe + ")", "gi"), "<mark>$1</mark>");
-}
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function highlight(text, query) {
+    var safe = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return esc(text).replace(new RegExp("(" + esc(safe) + ")", "gi"), "<mark>$1</mark>");
+  }
+  // a short preview around the match, for when it's only in the body text
+  function snippet(text, query) {
+    var i = text.toLowerCase().indexOf(query.toLowerCase());
+    if (i === -1) return "";
+    var start = Math.max(0, i - 50), end = Math.min(text.length, i + query.length + 70);
+    return (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
+  }
 
-// a short preview around the match, for when it's only in the body text
-function snippet(text, query) {
-  const i = text.toLowerCase().indexOf(query.toLowerCase());
-  if (i === -1) return "";
-  const start = Math.max(0, i - 40);
-  const end = Math.min(text.length, i + query.length + 60);
-  return (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
-}
+  function apply() {
+    var raw = input.value.trim();
+    var q = raw.toLowerCase();
+    var words = q.split(/\s+/).filter(Boolean);
+    var shown = 0;
 
-function render(results, query) {
-  list.innerHTML = "";
-  results.forEach(function (post) {
-    const tags = post.tags.map(function (t) { return "#" + t; }).join(" ");
-    const series = post.series
-      ? `<span class="series-label">${esc(post.series)}</span>` : "";
-
-    let preview = "";
-    if (query) {
-      const inMeta = (post.title + " " + post.description + " " + post.series + " " + post.tags.join(" "))
-        .toLowerCase().includes(query.toLowerCase());
-      if (!inMeta) {
-        const snip = snippet(post.text, query);
-        if (snip) preview = `<div class="post-match">${highlight(snip, query)}</div>`;
+    rows.forEach(function (li) {
+      var p = byId[li.getAttribute("data-id")];
+      var old = li.querySelector(".kb-match");
+      if (old) old.remove();
+      if (!p) return;
+      var meta = (p.title + " " + p.description + " " + p.series + " " + p.tags.join(" ")).toLowerCase();
+      var all = meta + " " + p.text.toLowerCase();
+      var ok = words.every(function (w) { return all.indexOf(w) !== -1; });
+      li.hidden = !ok;
+      if (!ok) return;
+      shown++;
+      // when the hit is only in the body, show where
+      if (q && words.length === 1 && meta.indexOf(q) === -1) {
+        var s = snippet(p.text, raw);
+        if (s) {
+          var m = document.createElement("span");
+          m.className = "kb-match";
+          m.innerHTML = highlight(s, raw);
+          li.appendChild(m);
+        }
       }
-    }
+    });
 
-    const item = document.createElement("li");
-    item.innerHTML = `
-      <a href="${post.id}.html">
-        ${series}
-        <div class="post-title">${highlight(post.title, query)}</div>
-        <div class="post-desc">${highlight(post.description, query)}</div>
-        ${preview}
-        <div class="post-meta">${post.date} · ${tags}</div>
-      </a>
-    `;
-    list.appendChild(item);
+    // while searching, hide sections and phases with nothing left in them
+    boxes.forEach(function (box) {
+      box.hidden = !!q && !box.querySelector("li[data-id]:not([hidden])");
+    });
+    empty.hidden = !q || shown > 0;
+    if (!empty.hidden) empty.textContent = "No notes match “" + raw + "”.";
+  }
+
+  input.addEventListener("input", apply);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { input.value = ""; apply(); input.blur(); }
   });
-  noResults.hidden = results.length > 0;
-}
-
-render(posts, "");
-
-document.getElementById("search").addEventListener("input", function (event) {
-  const query = event.target.value.trim();
-  const q = query.toLowerCase();
-
-  const found = posts.filter(function (post) {
-    const haystack = [post.title, post.description, post.series, post.tags.join(" "), post.text]
-      .join(" ").toLowerCase();
-    return q.split(/\s+/).every(function (word) { return haystack.includes(word); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    e.preventDefault();
+    input.focus();
+    input.scrollIntoView({ block: "center", behavior: "smooth" });
   });
-
-  render(found, q.split(/\s+/).length === 1 ? query : "");
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
+})();

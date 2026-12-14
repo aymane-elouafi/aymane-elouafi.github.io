@@ -1,5 +1,7 @@
 # aymane-elouafi.github.io
 
+The design system (colors, type, layout and why) is in [DESIGN.md](DESIGN.md).
+
 ## Live projects
 
 The pages `enterprise-network.html`, `recon-agent.html` and `api-attack-detection.html`

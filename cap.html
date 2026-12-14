@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/cap.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -99,175 +101,175 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body>
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html">Footprinting DNS</a></li>
-            <li><a href="smtp.html">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html">Footprinting MySQL</a></li>
-            <li><a href="mssql.html">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects">
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk" open>
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html" class="current">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
+  </header>
+  <div class="doc-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Notes">
+    <div class="sidebar-head">
+      <span>Notes</span>
+      <button class="sidebar-close" type="button" aria-label="Close the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="sidebar-inner" aria-label="All notes">
+      <details class="nav-group nav-live" open>
+        <summary><span class="nav-num"><span class="live-dot" aria-hidden="true"></span></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
+        <ul>
+          <li><a href="/enterprise-network.html">Enterprise Network Lab</a></li>
+          <li><a href="/recon-agent.html">AI Pentest Agent</a></li>
+          <li><a href="/api-attack-detection.html">Web API Attack Detection with AI</a></li>
+        </ul>
+      </details>
+      <p class="nav-title">Methodology</p>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">01</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
+        <p class="nav-sec">Host Discovery &amp; Port Scanning</p>
+        <ul>
+          <li><a href="/nmap.html">Network Enumeration with Nmap</a></li>
+        </ul>
+        <p class="nav-sec">Service Enumeration / Footprinting</p>
+        <ul>
+          <li><a href="/nfs.html">NFS</a></li>
+          <li><a href="/ftp.html">FTP</a></li>
+          <li><a href="/dns.html">DNS</a></li>
+          <li><a href="/smtp.html">SMTP</a></li>
+          <li><a href="/imap-pop3.html">IMAP / POP3</a></li>
+          <li><a href="/snmp.html">SNMP</a></li>
+          <li><a href="/mysql.html">MySQL</a></li>
+          <li><a href="/mssql.html">MSSQL</a></li>
+          <li><a href="/oracle-tns.html">Oracle TNS</a></li>
+          <li><a href="/ipmi.html">IPMI</a></li>
+          <li><a href="/windows-remote-management.html">Windows Remote Management (RDP, WinRM, WMI)</a></li>
+          <li><a href="/linux-remote-management.html">Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">03</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
+        <p class="nav-sec">Web Exploitation</p>
+        <ul>
+          <li><a href="/wordpress.html">Hacking WordPress</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
+      <p class="nav-title">More</p>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Project write-ups</span><span class="nav-count">4</span></summary>
+        <ul>
+          <li><a href="/enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
+          <li><a href="/cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
+          <li><a href="/proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
+          <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
+        </ul>
+      </details>
+      <details class="nav-group" open>
+        <summary><span class="nav-num"></span><span class="nav-label">Walkthroughs</span><span class="nav-count">1</span></summary>
+        <ul>
+          <li><a href="/cap.html" aria-current="page">Cap - HTB Walkthrough</a></li>
+        </ul>
+      </details>
+    </nav>
   </aside>
-  <main class="container post">
-
-    <a class="back" href="/">← cd ..</a>
-
-    
-    <h1>Cap - HTB Walkthrough</h1>
-    <p class="post-meta">2026-10-19 · #htb #walkthrough #linux #idor #wireshark #capabilities #privesc</p>
-
-    <input id="post-search" class="search post-search" type="text"
-           placeholder="search in this post...  (Enter = next, Shift+Enter = previous, Esc = clear)"
-           autocomplete="off">
-    <p id="post-search-count" class="search-count" hidden></p>
-
-  <details class="cheatsheet">
-    <summary><span class="arrow">&#9656;</span> Cheat sheet &mdash; useful commands</summary>
-    <div class="cheat-body">
-      <div class="cheat-row">
-        <code>nmap -sT -sC -sV -O -p- --min-rate 10000 &lt;target&gt;</code>
-        <span>Full TCP port scan</span>
-      </div>
-      <div class="cheat-row">
-        <code>browse to /data/0</code>
-        <span>IDOR - grab another user's pcap</span>
-      </div>
-      <div class="cheat-row">
-        <code>Wireshark: filter 'ftp' &gt; Follow TCP Stream</code>
-        <span>Read FTP creds in clear text</span>
-      </div>
-      <div class="cheat-row">
-        <code>ssh nathan@&lt;target&gt;</code>
-        <span>Login (password reuse from FTP)</span>
-      </div>
-      <div class="cheat-row">
-        <code>getcap -r / 2&gt;/dev/null</code>
-        <span>Find files with capabilities</span>
-      </div>
-      <div class="cheat-row">
-        <code>/usr/bin/python3.8 -c 'import os; os.setuid(0); os.system("/bin/bash")'</code>
-        <span>Root via cap_setuid</span>
-      </div>
-    </div>
-  </details>
-
-  <nav class="toc">
-    <p class="prompt">$ cat contents.txt</p>
-    <ul>
-      <li><a href="#section-0">1. Enumeration</a></li>
-      <li><a href="#section-1">2. Foothold</a></li>
-      <li><a href="#section-2">3. Privilege Escalation</a></li>
-      <li><a href="#section-3">4. Lessons Learned</a></li>
-    </ul>
-  </nav>
-
-    <article id="content">
+  <div class="backdrop" id="backdrop" hidden></div>
+    <main id="main" class="doc">
+      <header class="doc-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#notes">Notes</a></nav>
+        <h1>Cap - HTB Walkthrough</h1>
+        <p class="doc-dek">Easy Linux box: IDOR to grab a pcap, FTP creds in clear text, SSH as nathan, then root through python3.8 with cap_setuid.</p>
+        <p class="doc-meta"><time datetime="2026-10-19">19 Oct 2026</time><span>6 min read</span></p>
+      </header>
+      <aside class="doc-rail" aria-label="On this page">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <div class="toc-search">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="post-search" type="search" placeholder="Find in this note" aria-label="Find in this note" autocomplete="off">
+            <p id="post-search-count" class="search-count" aria-live="polite" hidden></p>
+          </div>
+          <ol class="toc-list">
+            <li class="toc-l2"><a href="#1-enumeration">1. Enumeration</a></li>
+            <li class="toc-l3"><a href="#nmap-scan">Nmap Scan :</a></li>
+            <li class="toc-l3"><a href="#ftp-anonymous-login">FTP Anonymous Login :</a></li>
+            <li class="toc-l2"><a href="#2-foothold">2. Foothold</a></li>
+            <li class="toc-l3"><a href="#the-web-app-and-the-idor">The Web App and the IDOR :</a></li>
+            <li class="toc-l3"><a href="#analyzing-the-pcap-in-wireshark">Analyzing the pcap in Wireshark :</a></li>
+            <li class="toc-l3"><a href="#ftp-login-as-nathan">FTP Login as nathan :</a></li>
+            <li class="toc-l3"><a href="#user-flag">User Flag :</a></li>
+            <li class="toc-l3"><a href="#ssh-with-the-same-password">SSH with the Same Password :</a></li>
+            <li class="toc-l2"><a href="#3-privilege-escalation">3. Privilege Escalation</a></li>
+            <li class="toc-l3"><a href="#running-linpeas">Running LinPEAS :</a></li>
+            <li class="toc-l3"><a href="#interesting-finding-capabilities">Interesting Finding: Capabilities :</a></li>
+            <li class="toc-l3"><a href="#why-does-python-have-this-capability">Why Does Python Have This Capability?</a></li>
+            <li class="toc-l3"><a href="#what-are-linux-capabilities">What Are Linux Capabilities?</a></li>
+            <li class="toc-l3"><a href="#cap-setuid">CAP_SETUID :</a></li>
+            <li class="toc-l3"><a href="#exploiting-cap-setuid">Exploiting cap_setuid :</a></li>
+            <li class="toc-l3"><a href="#root-flag">Root Flag :</a></li>
+            <li class="toc-l2"><a href="#4-lessons-learned">4. Lessons Learned</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="doc-body">
+      <details class="cheatsheet" open>
+        <summary><h2>Quick reference</h2><span class="cheat-count">6 commands</span></summary>
+        <div class="cheat-body">
+          <div class="cheat-row">
+            <code>nmap -sT -sC -sV -O -p- --min-rate 10000 &lt;target&gt;</code>
+            <span class="cheat-desc">Full TCP port scan</span>
+            <button class="copy-btn" type="button" data-copy="nmap -sT -sC -sV -O -p- --min-rate 10000 &lt;target&gt;" aria-label="Copy: nmap -sT -sC -sV -O -p- --min-rate 10000 &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>browse to /data/0</code>
+            <span class="cheat-desc">IDOR - grab another user's pcap</span>
+            <button class="copy-btn" type="button" data-copy="browse to /data/0" aria-label="Copy: browse to /data/0">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>Wireshark: filter 'ftp' &gt; Follow TCP Stream</code>
+            <span class="cheat-desc">Read FTP creds in clear text</span>
+            <button class="copy-btn" type="button" data-copy="Wireshark: filter 'ftp' &gt; Follow TCP Stream" aria-label="Copy: Wireshark: filter 'ftp' &gt; Follow TCP Stream">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>ssh nathan@&lt;target&gt;</code>
+            <span class="cheat-desc">Login (password reuse from FTP)</span>
+            <button class="copy-btn" type="button" data-copy="ssh nathan@&lt;target&gt;" aria-label="Copy: ssh nathan@&lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>getcap -r / 2&gt;/dev/null</code>
+            <span class="cheat-desc">Find files with capabilities</span>
+            <button class="copy-btn" type="button" data-copy="getcap -r / 2&gt;/dev/null" aria-label="Copy: getcap -r / 2&gt;/dev/null">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>/usr/bin/python3.8 -c 'import os; os.setuid(0); os.system("/bin/bash")'</code>
+            <span class="cheat-desc">Root via cap_setuid</span>
+            <button class="copy-btn" type="button" data-copy="/usr/bin/python3.8 -c 'import os; os.setuid(0); os.system(&quot;/bin/bash&quot;)'" aria-label="Copy: /usr/bin/python3.8 -c 'import os; os.setuid(0); os.system(&quot;/bin/bash&quot;)'">Copy</button>
+          </div>
+        </div>
+      </details>
+        <article id="content" class="prose">
 <p><strong>Cap</strong> is an easy Linux machine on Hack The Box. The attack path in one line:</p>
 <blockquote>
 <p><strong>IDOR</strong> on the web app → download someone else&#39;s network capture → <strong>FTP credentials in clear text</strong> inside it → <strong>SSH</strong> as nathan (password reuse) → <strong>python3.8 has the <code>cap_setuid</code> capability</strong> → root.</p>
 </blockquote>
 <hr>
-<h2 id="section-0">1. Enumeration</h2>
-<h3>Nmap Scan :</h3>
+<h2 id="1-enumeration">1. Enumeration<a class="anchor" href="#1-enumeration" aria-label="Link to this section">#</a></h2>
+<h3 id="nmap-scan">Nmap Scan :<a class="anchor" href="#nmap-scan" aria-label="Link to this section">#</a></h3>
 <p>Full TCP port scan (<code>-p-</code>) with default scripts (<code>-sC</code>), version detection (<code>-sV</code>) and OS detection (<code>-O</code>). <code>--min-rate 10000</code> makes it much faster.</p>
-<pre><code class="language-shell">
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">
 ┌─[aymane@parrot]─[~]
 └──╼ $sudo nmap -sT -sC -sV -O -p- --min-rate 10000 10.129.138.18
 [sudo] password for aymane: 
@@ -294,16 +296,16 @@ Service Info: OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 89.66 seconds
-</code></pre>
+</code></pre></div>
 <p>3 open ports:</p>
 <ul>
 <li><strong>21</strong> : FTP (vsftpd 3.0.3)</li>
 <li><strong>22</strong> : SSH (OpenSSH 8.2p1)</li>
 <li><strong>80</strong> : a web app running on Gunicorn (a Python web server) called &quot;Security Dashboard&quot;</li>
 </ul>
-<h3>FTP Anonymous Login :</h3>
+<h3 id="ftp-anonymous-login">FTP Anonymous Login :<a class="anchor" href="#ftp-anonymous-login" aria-label="Link to this section">#</a></h3>
 <p>First easy check on FTP: is anonymous login allowed? (more about this in my <a href="ftp.html">Footprinting FTP</a> notes)</p>
-<pre><code class="language-shell">┌─[aymane@parrot]─[~]
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell">┌─[aymane@parrot]─[~]
 └──╼ $ftp 10.129.138.18
 Connected to 10.129.138.18.
 220 (vsFTPd 3.0.3)
@@ -312,75 +314,75 @@ Name (10.129.138.18:aymane): anonymous
 Password: 
 530 Login incorrect.
 ftp: Login failed
-ftp&gt; exit
+<span class="tok-prompt">ftp&gt;</span><span class="tok-cmd"> exit</span>
 221 Goodbye.
-</code></pre>
+</code></pre></div>
 <p>No anonymous access, so we move to the web app.</p>
 <hr>
-<h2 id="section-1">2. Foothold</h2>
-<h3>The Web App and the IDOR :</h3>
+<h2 id="2-foothold">2. Foothold<a class="anchor" href="#2-foothold" aria-label="Link to this section">#</a></h2>
+<h3 id="the-web-app-and-the-idor">The Web App and the IDOR :<a class="anchor" href="#the-web-app-and-the-idor" aria-label="Link to this section">#</a></h3>
 <p>The &quot;Security Dashboard&quot; has a <strong>Security Snapshot</strong> feature: it captures 5 seconds of network traffic and shows the result at <code>/data/&lt;id&gt;</code>, with a button to download the capture as a <code>.pcap</code> file. Each new capture gets the next number (<code>/data/1</code>, <code>/data/2</code>...).</p>
 <p>By changing the id in the URL to <strong><code>/data/0</code></strong>, we can see a capture that is not ours. The app never checks if the capture belongs to the user asking for it. This is called an <strong>IDOR</strong> (Insecure Direct Object Reference). Capture <code>0</code> was made before us, probably when the machine was set up, so it may contain interesting traffic. We download it.</p>
-<p><a href="images/cap/01.png" target="_blank" rel="noopener"><img src="images/cap/01.png" alt="Dashboard showing capture /data/0"></a></p>
-<h3>Analyzing the pcap in Wireshark :</h3>
+<p><a href="images/cap/01.png" target="_blank" rel="noopener"><img src="images/cap/01.png" alt="Dashboard showing capture /data/0" loading="lazy" decoding="async"></a></p>
+<h3 id="analyzing-the-pcap-in-wireshark">Analyzing the pcap in Wireshark :<a class="anchor" href="#analyzing-the-pcap-in-wireshark" aria-label="Link to this section">#</a></h3>
 <p>We open <code>0.pcap</code> in Wireshark. There is FTP traffic in it, and since <strong>FTP is clear text</strong>, the <code>USER</code> and <code>PASS</code> commands are readable. Here with the filter <code>tcp.stream eq 3</code>:</p>
-<p><a href="images/cap/02.png" target="_blank" rel="noopener"><img src="images/cap/02.png" alt="Wireshark showing the FTP login packets"></a></p>
+<p><a href="images/cap/02.png" target="_blank" rel="noopener"><img src="images/cap/02.png" alt="Wireshark showing the FTP login packets" loading="lazy" decoding="async"></a></p>
 <p>Right click on a packet → <strong>Follow → TCP Stream</strong> shows the whole FTP conversation as text. We get a username and a password:</p>
-<p><a href="images/cap/03.png" target="_blank" rel="noopener"><img src="images/cap/03.png" alt="Follow TCP Stream with USER nathan and his password"></a></p>
+<p><a href="images/cap/03.png" target="_blank" rel="noopener"><img src="images/cap/03.png" alt="Follow TCP Stream with USER nathan and his password" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>Tip: the filter <code>ftp</code> (or <code>ftp.request.command == &quot;PASS&quot;</code>) finds FTP logins quickly in a big capture.</p>
 </blockquote>
-<h3>FTP Login as nathan :</h3>
+<h3 id="ftp-login-as-nathan">FTP Login as nathan :<a class="anchor" href="#ftp-login-as-nathan" aria-label="Link to this section">#</a></h3>
 <p>The credentials work on FTP, and we land in nathan&#39;s home folder:</p>
-<p><a href="images/cap/04.png" target="_blank" rel="noopener"><img src="images/cap/04.png" alt="FTP login as nathan"></a></p>
-<p><a href="images/cap/05.png" target="_blank" rel="noopener"><img src="images/cap/05.png" alt="Listing nathan's home folder"></a></p>
-<h3>User Flag :</h3>
-<p><a href="images/cap/06.png" target="_blank" rel="noopener"><img src="images/cap/06.png" alt="Downloading user.txt"></a></p>
-<p><a href="images/cap/07.png" target="_blank" rel="noopener"><img src="images/cap/07.png" alt="User flag"></a></p>
-<h3>SSH with the Same Password :</h3>
+<p><a href="images/cap/04.png" target="_blank" rel="noopener"><img src="images/cap/04.png" alt="FTP login as nathan" loading="lazy" decoding="async"></a></p>
+<p><a href="images/cap/05.png" target="_blank" rel="noopener"><img src="images/cap/05.png" alt="Listing nathan's home folder" loading="lazy" decoding="async"></a></p>
+<h3 id="user-flag">User Flag :<a class="anchor" href="#user-flag" aria-label="Link to this section">#</a></h3>
+<p><a href="images/cap/06.png" target="_blank" rel="noopener"><img src="images/cap/06.png" alt="Downloading user.txt" loading="lazy" decoding="async"></a></p>
+<p><a href="images/cap/07.png" target="_blank" rel="noopener"><img src="images/cap/07.png" alt="User flag" loading="lazy" decoding="async"></a></p>
+<h3 id="ssh-with-the-same-password">SSH with the Same Password :<a class="anchor" href="#ssh-with-the-same-password" aria-label="Link to this section">#</a></h3>
 <p>People often reuse the same password for different services. The FTP credentials also work for <strong>SSH</strong>, which gives us a real shell on the machine:</p>
-<p><a href="images/cap/08.png" target="_blank" rel="noopener"><img src="images/cap/08.png" alt="SSH login as nathan"></a></p>
+<p><a href="images/cap/08.png" target="_blank" rel="noopener"><img src="images/cap/08.png" alt="SSH login as nathan" loading="lazy" decoding="async"></a></p>
 <hr>
-<h2 id="section-2">3. Privilege Escalation</h2>
-<h3>Running LinPEAS :</h3>
+<h2 id="3-privilege-escalation">3. Privilege Escalation<a class="anchor" href="#3-privilege-escalation" aria-label="Link to this section">#</a></h2>
+<h3 id="running-linpeas">Running LinPEAS :<a class="anchor" href="#running-linpeas" aria-label="Link to this section">#</a></h3>
 <p><a href="https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS">LinPEAS</a> is a script that automatically checks a Linux machine for common privilege escalation paths (SUID files, capabilities, cron jobs, passwords in files...).</p>
 <p>We host it on our machine with a Python web server:</p>
-<p><a href="images/cap/09.png" target="_blank" rel="noopener"><img src="images/cap/09.png" alt="Python HTTP server serving linpeas.sh"></a></p>
+<p><a href="images/cap/09.png" target="_blank" rel="noopener"><img src="images/cap/09.png" alt="Python HTTP server serving linpeas.sh" loading="lazy" decoding="async"></a></p>
 <p>Then download it on the target in <code>/tmp</code>, make it executable and run it:</p>
-<p><a href="images/cap/10.png" target="_blank" rel="noopener"><img src="images/cap/10.png" alt="Downloading and running LinPEAS on the target"></a></p>
-<p><a href="images/cap/11.png" target="_blank" rel="noopener"><img src="images/cap/11.png" alt="LinPEAS basic information"></a></p>
-<h3>Interesting Finding: Capabilities :</h3>
+<p><a href="images/cap/10.png" target="_blank" rel="noopener"><img src="images/cap/10.png" alt="Downloading and running LinPEAS on the target" loading="lazy" decoding="async"></a></p>
+<p><a href="images/cap/11.png" target="_blank" rel="noopener"><img src="images/cap/11.png" alt="LinPEAS basic information" loading="lazy" decoding="async"></a></p>
+<h3 id="interesting-finding-capabilities">Interesting Finding: Capabilities :<a class="anchor" href="#interesting-finding-capabilities" aria-label="Link to this section">#</a></h3>
 <p>LinPEAS shows that <strong><code>/usr/bin/python3.8</code> has the <code>cap_setuid</code> capability</strong>:</p>
-<p><a href="images/cap/12.png" target="_blank" rel="noopener"><img src="images/cap/12.png" alt="python3.8 with cap_setuid"></a></p>
+<p><a href="images/cap/12.png" target="_blank" rel="noopener"><img src="images/cap/12.png" alt="python3.8 with cap_setuid" loading="lazy" decoding="async"></a></p>
 <p>We can also find this manually with:</p>
-<pre><code class="language-shell">getcap -r / 2&gt;/dev/null
-</code></pre>
-<h3>Why Does Python Have This Capability?</h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">getcap -r / 2&gt;/dev/null
+</code></pre></div>
+<h3 id="why-does-python-have-this-capability">Why Does Python Have This Capability?<a class="anchor" href="#why-does-python-have-this-capability" aria-label="Link to this section">#</a></h3>
 <p>also in the flask app code :</p>
-<p><a href="images/cap/13.png" target="_blank" rel="noopener"><img src="images/cap/13.png" alt="Flask app code running tcpdump with os.setuid(0)"></a><br>we can see that the dev give this capability so he can run the command</p>
+<p><a href="images/cap/13.png" target="_blank" rel="noopener"><img src="images/cap/13.png" alt="Flask app code running tcpdump with os.setuid(0)" loading="lazy" decoding="async"></a><br>we can see that the dev give this capability so he can run the command</p>
 <p>The app needs root to run <code>tcpdump</code> (capturing traffic needs high privileges). Instead of running the whole app as root, the developer gave <code>python3</code> the <code>cap_setuid</code> capability so the app can switch to root (<code>os.setuid(0)</code>) just for this command. The comment in the code says it all: <em>&quot;hacky solution for now&quot;</em>. The problem is that the capability is on the python binary itself, so <strong>any user</strong> who runs python3.8 gets it, not only the app.</p>
-<h3>What Are Linux Capabilities?</h3>
+<h3 id="what-are-linux-capabilities">What Are Linux Capabilities?<a class="anchor" href="#what-are-linux-capabilities" aria-label="Link to this section">#</a></h3>
 <blockquote>
 <p>Linux capabilities are a kernel-level privilege model that breaks the all-or-nothing nature of root into discrete units of authority. Instead of giving a process full administrative power, an administrator can assign only the specific capability it needs, such as opening a privileged network port or adjusting selected system settings. In practice, this makes Linux capabilities a core least-privilege mechanism for services, daemons, containers, and other workloads that must perform a narrow privileged action without inheriting unrestricted root access.<br>The concept is closely tied to broader privilege management in the NIST Cybersecurity Framework 2.0, because it supports reducing unnecessary privilege exposure. The security value is not that capabilities eliminate risk, but that they make privilege more explicit, auditable, and easier to constrain than traditional setuid-root execution. </p>
 </blockquote>
 <p>Source : <a href="https://nhimg.org/glossary/linux-capabilities/">https://nhimg.org/glossary/linux-capabilities/</a></p>
-<h3>CAP_SETUID :</h3>
-<p><a href="images/cap/14.png" target="_blank" rel="noopener"><img src="images/cap/14.png" alt="CAP_SETUID in the capabilities man page"></a><br>Source : <a href="https://man7.org/linux/man-pages/man7/capabilities.7.html">https://man7.org/linux/man-pages/man7/capabilities.7.html</a></p>
+<h3 id="cap-setuid">CAP_SETUID :<a class="anchor" href="#cap-setuid" aria-label="Link to this section">#</a></h3>
+<p><a href="images/cap/14.png" target="_blank" rel="noopener"><img src="images/cap/14.png" alt="CAP_SETUID in the capabilities man page" loading="lazy" decoding="async"></a><br>Source : <a href="https://man7.org/linux/man-pages/man7/capabilities.7.html">https://man7.org/linux/man-pages/man7/capabilities.7.html</a></p>
 <p>In simple words: <code>cap_setuid</code> lets a process <strong>change its user ID to anyone, including 0 (root)</strong>. The <code>+eip</code> at the end of the LinPEAS line means the capability is active as soon as the binary runs. Giving it to an interpreter like Python is the same as giving root to everyone, because Python can call <code>setuid</code> itself.</p>
-<h3>Exploiting cap_setuid :</h3>
+<h3 id="exploiting-cap-setuid">Exploiting cap_setuid :<a class="anchor" href="#exploiting-cap-setuid" aria-label="Link to this section">#</a></h3>
 <p>The same trick used for SUID Python works here:</p>
-<p><a href="images/cap/15.png" target="_blank" rel="noopener"><img src="images/cap/15.png" alt="Exploiting SUID Python3"></a><br>Source : <a href="https://computingforgeeks.com/linux-privilege-escalation-guide-kali/">https://computingforgeeks.com/linux-privilege-escalation-guide-kali/</a></p>
+<p><a href="images/cap/15.png" target="_blank" rel="noopener"><img src="images/cap/15.png" alt="Exploiting SUID Python3" loading="lazy" decoding="async"></a><br>Source : <a href="https://computingforgeeks.com/linux-privilege-escalation-guide-kali/">https://computingforgeeks.com/linux-privilege-escalation-guide-kali/</a></p>
 <p>We open <code>python3.8</code>, change our UID to 0 with <code>os.setuid(0)</code>, then start a shell, which now runs as root:</p>
-<p><a href="images/cap/16.png" target="_blank" rel="noopener"><img src="images/cap/16.png" alt="Opening python3.8 and importing os"></a></p>
-<p><a href="images/cap/17.png" target="_blank" rel="noopener"><img src="images/cap/17.png" alt="os.setuid(0) then a root shell"></a></p>
+<p><a href="images/cap/16.png" target="_blank" rel="noopener"><img src="images/cap/16.png" alt="Opening python3.8 and importing os" loading="lazy" decoding="async"></a></p>
+<p><a href="images/cap/17.png" target="_blank" rel="noopener"><img src="images/cap/17.png" alt="os.setuid(0) then a root shell" loading="lazy" decoding="async"></a></p>
 <p>Or in one line:</p>
-<pre><code class="language-shell">/usr/bin/python3.8 -c &#39;import os; os.setuid(0); os.system(&quot;/bin/bash&quot;)&#39;
-</code></pre>
-<h3>Root Flag :</h3>
-<p><a href="images/cap/18.png" target="_blank" rel="noopener"><img src="images/cap/18.png" alt="Root flag"></a></p>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">/usr/bin/python3.8 -c &#39;import os; os.setuid(0); os.system(&quot;/bin/bash&quot;)&#39;
+</code></pre></div>
+<h3 id="root-flag">Root Flag :<a class="anchor" href="#root-flag" aria-label="Link to this section">#</a></h3>
+<p><a href="images/cap/18.png" target="_blank" rel="noopener"><img src="images/cap/18.png" alt="Root flag" loading="lazy" decoding="async"></a></p>
 <hr>
-<h2 id="section-3">4. Lessons Learned</h2>
-<table>
+<h2 id="4-lessons-learned">4. Lessons Learned<a class="anchor" href="#4-lessons-learned" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Problem</strong></th>
@@ -403,15 +405,30 @@ ftp&gt; exit
 <td><code>cap_setuid</code> on python3.8</td>
 <td>Never give powerful capabilities to interpreters. Run only the needed command with sudo rules or a small dedicated binary.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p><strong>Detection side:</strong> a non-root user&#39;s <code>python3</code> process calling <code>setuid(0)</code> and then spawning <code>/bin/bash</code> as root is very suspicious. It can be caught with auditd rules on the <code>setuid</code> syscall or with an EDR rule on &quot;interpreter spawning a root shell&quot;. Running <code>getcap -r /</code> regularly also helps to spot dangerous capabilities before an attacker does.</p>
 
-    </article>
-
-
-
-  </main>
-
-  <script src="/post.js?v=f8c0f41403"></script>
+        </article>
+      <footer class="doc-foot">
+        <p class="doc-tags">Topics: <span>htb</span><span>linux</span><span>idor</span><span>wireshark</span><span>capabilities</span><span>privesc</span></p>
+      </footer>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
 </body>
 </html>

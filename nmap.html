@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/nmap.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -99,188 +101,212 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body>
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html" class="current">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html">Footprinting DNS</a></li>
-            <li><a href="smtp.html">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html">Footprinting MySQL</a></li>
-            <li><a href="mssql.html">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects">
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk">
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
+  </header>
+  <div class="doc-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Notes">
+    <div class="sidebar-head">
+      <span>Notes</span>
+      <button class="sidebar-close" type="button" aria-label="Close the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="sidebar-inner" aria-label="All notes">
+      <details class="nav-group nav-live" open>
+        <summary><span class="nav-num"><span class="live-dot" aria-hidden="true"></span></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
+        <ul>
+          <li><a href="/enterprise-network.html">Enterprise Network Lab</a></li>
+          <li><a href="/recon-agent.html">AI Pentest Agent</a></li>
+          <li><a href="/api-attack-detection.html">Web API Attack Detection with AI</a></li>
+        </ul>
+      </details>
+      <p class="nav-title">Methodology</p>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">01</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
+        <p class="nav-sec">Host Discovery &amp; Port Scanning</p>
+        <ul>
+          <li><a href="/nmap.html" aria-current="page">Network Enumeration with Nmap</a></li>
+        </ul>
+        <p class="nav-sec">Service Enumeration / Footprinting</p>
+        <ul>
+          <li><a href="/nfs.html">NFS</a></li>
+          <li><a href="/ftp.html">FTP</a></li>
+          <li><a href="/dns.html">DNS</a></li>
+          <li><a href="/smtp.html">SMTP</a></li>
+          <li><a href="/imap-pop3.html">IMAP / POP3</a></li>
+          <li><a href="/snmp.html">SNMP</a></li>
+          <li><a href="/mysql.html">MySQL</a></li>
+          <li><a href="/mssql.html">MSSQL</a></li>
+          <li><a href="/oracle-tns.html">Oracle TNS</a></li>
+          <li><a href="/ipmi.html">IPMI</a></li>
+          <li><a href="/windows-remote-management.html">Windows Remote Management (RDP, WinRM, WMI)</a></li>
+          <li><a href="/linux-remote-management.html">Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">03</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
+        <p class="nav-sec">Web Exploitation</p>
+        <ul>
+          <li><a href="/wordpress.html">Hacking WordPress</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
+      <p class="nav-title">More</p>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Project write-ups</span><span class="nav-count">4</span></summary>
+        <ul>
+          <li><a href="/enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
+          <li><a href="/cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
+          <li><a href="/proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
+          <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
+        </ul>
+      </details>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Walkthroughs</span><span class="nav-count">1</span></summary>
+        <ul>
+          <li><a href="/cap.html">Cap - HTB Walkthrough</a></li>
+        </ul>
+      </details>
+    </nav>
   </aside>
-  <main class="container post">
-
-    <a class="back" href="/">← cd ..</a>
-
-    
-    <h1>Network Enumeration with Nmap</h1>
-    <p class="post-meta">2026-10-11 · #htb #nmap #enumeration #pentest</p>
-
-    <input id="post-search" class="search post-search" type="text"
-           placeholder="search in this post...  (Enter = next, Shift+Enter = previous, Esc = clear)"
-           autocomplete="off">
-    <p id="post-search-count" class="search-count" hidden></p>
-
-  <details class="cheatsheet">
-    <summary><span class="arrow">&#9656;</span> Cheat sheet &mdash; useful commands</summary>
-    <div class="cheat-body">
-      <div class="cheat-row">
-        <code>nmap -sn 10.129.2.0/24</code>
-        <span>Host discovery (no port scan)</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap -sS &lt;target&gt;</code>
-        <span>Default SYN scan</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap -p- &lt;target&gt;</code>
-        <span>Scan all 65535 ports</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap -sV -sC &lt;target&gt;</code>
-        <span>Version detection + default scripts</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap -sU &lt;target&gt;</code>
-        <span>UDP scan</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap -A &lt;target&gt;</code>
-        <span>Aggressive: OS, version, scripts, traceroute</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap --script vuln &lt;target&gt;</code>
-        <span>Run the vuln NSE category</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap -sA -Pn &lt;target&gt;</code>
-        <span>ACK scan (map firewall rules)</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap -D RND:5 &lt;target&gt;</code>
-        <span>Hide behind 5 random decoys</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap --source-port 53 &lt;target&gt;</code>
-        <span>Scan from a trusted source port</span>
-      </div>
-    </div>
-  </details>
-
-  <nav class="toc">
-    <p class="prompt">$ cat contents.txt</p>
-    <ul>
-      <li><a href="#section-0">1. Introduction to Nmap</a></li>
-      <li><a href="#section-1">2. Host Discovery</a></li>
-      <li><a href="#section-2">3. Host and Port Scanning</a></li>
-      <li><a href="#section-3">4. Service Enumeration</a></li>
-      <li><a href="#section-4">5. Nmap Scripting Engine (NSE)</a></li>
-      <li><a href="#section-5">6. Firewall and IDS/IPS Evasion</a></li>
-    </ul>
-  </nav>
-
-    <article id="content">
-<h2 id="section-0">1. Introduction to Nmap</h2>
-<h3>Nmap:</h3>
+  <div class="backdrop" id="backdrop" hidden></div>
+    <main id="main" class="doc">
+      <header class="doc-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#notes">Notes</a></nav>
+        <h1>Network Enumeration with Nmap</h1>
+        <p class="doc-dek">My notes from the HTB Academy Nmap module: host discovery, port scanning, service enumeration, NSE and firewall evasion.</p>
+        <p class="doc-meta"><time datetime="2026-10-11">11 Oct 2026</time><span>30 min read</span></p>
+      </header>
+      <aside class="doc-rail" aria-label="On this page">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <div class="toc-search">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="post-search" type="search" placeholder="Find in this note" aria-label="Find in this note" autocomplete="off">
+            <p id="post-search-count" class="search-count" aria-live="polite" hidden></p>
+          </div>
+          <ol class="toc-list">
+            <li class="toc-l2"><a href="#1-introduction-to-nmap">1. Introduction to Nmap</a></li>
+            <li class="toc-l3"><a href="#nmap">Nmap:</a></li>
+            <li class="toc-l3"><a href="#different-types-of-scans">Different types of scans :</a></li>
+            <li class="toc-l3"><a href="#syntax">Syntax :</a></li>
+            <li class="toc-l3"><a href="#scan-techniques">Scan Techniques :</a></li>
+            <li class="toc-l2"><a href="#2-host-discovery">2. Host Discovery</a></li>
+            <li class="toc-l3"><a href="#scan-network-range">Scan Network Range :</a></li>
+            <li class="toc-l3"><a href="#scan-ip-list">Scan IP List :</a></li>
+            <li class="toc-l3"><a href="#scan-multiple-ips">Scan Multiple IPs :</a></li>
+            <li class="toc-l2"><a href="#3-host-and-port-scanning">3. Host and Port Scanning</a></li>
+            <li class="toc-l3"><a href="#discovering-open-tcp-ports">Discovering Open TCP Ports :</a></li>
+            <li class="toc-l3"><a href="#connect-scan-st">Connect Scan (-sT) :</a></li>
+            <li class="toc-l3"><a href="#filtered-ports">Filtered Ports :</a></li>
+            <li class="toc-l3"><a href="#discovering-open-udp-ports">Discovering Open UDP Ports :</a></li>
+            <li class="toc-l3"><a href="#udp-port-scan">UDP Port Scan :</a></li>
+            <li class="toc-l3"><a href="#version-scan">Version Scan :</a></li>
+            <li class="toc-l3"><a href="#saving-the-results">Saving the results :</a></li>
+            <li class="toc-l3"><a href="#style-sheets">Style sheets</a></li>
+            <li class="toc-l2"><a href="#4-service-enumeration">4. Service Enumeration</a></li>
+            <li class="toc-l3"><a href="#service-version-detection">Service Version Detection :</a></li>
+            <li class="toc-l3"><a href="#banner-grabbing">Banner Grabbing :</a></li>
+            <li class="toc-l2"><a href="#5-nmap-scripting-engine-nse">5. Nmap Scripting Engine (NSE)</a></li>
+            <li class="toc-l3"><a href="#default-scripts">Default Scripts :</a></li>
+            <li class="toc-l3"><a href="#specific-scripts-category">Specific Scripts Category :</a></li>
+            <li class="toc-l3"><a href="#defined-scripts">Defined Scripts :</a></li>
+            <li class="toc-l3"><a href="#nmap-aggressive-scan-a">Nmap - Aggressive Scan (-A) :</a></li>
+            <li class="toc-l3"><a href="#vulnerability-assessment">Vulnerability Assessment :</a></li>
+            <li class="toc-l3"><a href="#nmap-vuln-category-script-vuln">Nmap -Vuln Category (--script vuln) :</a></li>
+            <li class="toc-l2"><a href="#6-firewall-and-ids-ips-evasion">6. Firewall and IDS/IPS Evasion</a></li>
+            <li class="toc-l3"><a href="#determine-firewalls-and-their-rules">Determine Firewalls and Their Rules</a></li>
+            <li class="toc-l3"><a href="#syn-scan">SYN-Scan :</a></li>
+            <li class="toc-l3"><a href="#ack-scan">ACK-Scan :</a></li>
+            <li class="toc-l3"><a href="#decoys">Decoys :</a></li>
+            <li class="toc-l3"><a href="#scan-by-using-decoys">Scan by Using Decoys :</a></li>
+            <li class="toc-l3"><a href="#testing-firewall-rule">Testing Firewall Rule :</a></li>
+            <li class="toc-l3"><a href="#scan-by-using-different-source-ip">Scan by Using Different Source IP :</a></li>
+            <li class="toc-l3"><a href="#dns-proxying">DNS Proxying :</a></li>
+            <li class="toc-l3"><a href="#syn-scan-of-a-filtered-port">SYN-Scan of a filtered Port :</a></li>
+            <li class="toc-l3"><a href="#syn-scan-from-a-dns-port">SYN-Scan from a DNS Port :</a></li>
+            <li class="toc-l3"><a href="#connect-to-the-filtered-port">Connect to the filtered Port :</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="doc-body">
+      <details class="cheatsheet" open>
+        <summary><h2>Quick reference</h2><span class="cheat-count">10 commands</span></summary>
+        <div class="cheat-body">
+          <div class="cheat-row">
+            <code>nmap -sn 10.129.2.0/24</code>
+            <span class="cheat-desc">Host discovery (no port scan)</span>
+            <button class="copy-btn" type="button" data-copy="nmap -sn 10.129.2.0/24" aria-label="Copy: nmap -sn 10.129.2.0/24">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap -sS &lt;target&gt;</code>
+            <span class="cheat-desc">Default SYN scan</span>
+            <button class="copy-btn" type="button" data-copy="nmap -sS &lt;target&gt;" aria-label="Copy: nmap -sS &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap -p- &lt;target&gt;</code>
+            <span class="cheat-desc">Scan all 65535 ports</span>
+            <button class="copy-btn" type="button" data-copy="nmap -p- &lt;target&gt;" aria-label="Copy: nmap -p- &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap -sV -sC &lt;target&gt;</code>
+            <span class="cheat-desc">Version detection + default scripts</span>
+            <button class="copy-btn" type="button" data-copy="nmap -sV -sC &lt;target&gt;" aria-label="Copy: nmap -sV -sC &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap -sU &lt;target&gt;</code>
+            <span class="cheat-desc">UDP scan</span>
+            <button class="copy-btn" type="button" data-copy="nmap -sU &lt;target&gt;" aria-label="Copy: nmap -sU &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap -A &lt;target&gt;</code>
+            <span class="cheat-desc">Aggressive: OS, version, scripts, traceroute</span>
+            <button class="copy-btn" type="button" data-copy="nmap -A &lt;target&gt;" aria-label="Copy: nmap -A &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap --script vuln &lt;target&gt;</code>
+            <span class="cheat-desc">Run the vuln NSE category</span>
+            <button class="copy-btn" type="button" data-copy="nmap --script vuln &lt;target&gt;" aria-label="Copy: nmap --script vuln &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap -sA -Pn &lt;target&gt;</code>
+            <span class="cheat-desc">ACK scan (map firewall rules)</span>
+            <button class="copy-btn" type="button" data-copy="nmap -sA -Pn &lt;target&gt;" aria-label="Copy: nmap -sA -Pn &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap -D RND:5 &lt;target&gt;</code>
+            <span class="cheat-desc">Hide behind 5 random decoys</span>
+            <button class="copy-btn" type="button" data-copy="nmap -D RND:5 &lt;target&gt;" aria-label="Copy: nmap -D RND:5 &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap --source-port 53 &lt;target&gt;</code>
+            <span class="cheat-desc">Scan from a trusted source port</span>
+            <button class="copy-btn" type="button" data-copy="nmap --source-port 53 &lt;target&gt;" aria-label="Copy: nmap --source-port 53 &lt;target&gt;">Copy</button>
+          </div>
+        </div>
+      </details>
+        <article id="content" class="prose">
+<h2 id="1-introduction-to-nmap">1. Introduction to Nmap<a class="anchor" href="#1-introduction-to-nmap" aria-label="Link to this section">#</a></h2>
+<h3 id="nmap">Nmap:<a class="anchor" href="#nmap" aria-label="Link to this section">#</a></h3>
 <p>Network Mapper (<code>Nmap</code>) is an open-source network analysis and security auditing tool written in C, C++, Python, and Lua. It is designed to scan networks and identify which hosts are available on the network using raw packets, and services and applications, including the name and version, where possible. It can also identify the operating systems and versions of these hosts. Besides other features, Nmap also offers scanning capabilities that can determine if packet filters, firewalls, or intrusion detection systems (IDS) are configured as needed.</p>
-<h3>Different types of scans :</h3>
+<h3 id="different-types-of-scans">Different types of scans :<a class="anchor" href="#different-types-of-scans" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Host discovery</li>
 <li>Port scanning</li>
@@ -288,10 +314,10 @@
 <li>OS detection</li>
 <li>Scriptable interaction with the target service (Nmap Scripting Engine)</li>
 </ul>
-<h3>Syntax :</h3>
-<pre><code class="language-shell">nmap &lt;scan types&gt; &lt;options&gt; &lt;target&gt;
-</code></pre>
-<h3>Scan Techniques :</h3>
+<h3 id="syntax">Syntax :<a class="anchor" href="#syntax" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">nmap &lt;scan types&gt; &lt;options&gt; &lt;target&gt;
+</code></pre></div>
+<h3 id="scan-techniques">Scan Techniques :<a class="anchor" href="#scan-techniques" aria-label="Link to this section">#</a></h3>
 <p>The default scan is   TCP-SYN scan <code>-sS</code> : The TCP-SYN scan sends one packet with the SYN flag and, therefore, never completes the three-way handshake, which results in not establishing a full TCP connection to the scanned port.</p>
 <ul>
 <li>If our target sends a <code>SYN-ACK</code> flagged packet back to us, Nmap detects that the port is <code>open</code>.</li>
@@ -299,7 +325,7 @@
 <li>If Nmap does not receive a packet back, it will display it as <code>filtered</code>. Depending on the firewall configuration, certain packets may be dropped or ignored by the firewall.</li>
 </ul>
 <h5>Example:</h5>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap -sS localhost
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap -sS localhost</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-11 22:50 UTC
 Nmap scan report for localhost (127.0.0.1)
@@ -312,16 +338,16 @@ PORT     STATE SERVICE
 5901/tcp open  vnc-1
 
 Nmap done: 1 IP address (1 host up) scanned in 0.18 seconds
-</code></pre>
+</code></pre></div>
 <hr>
-<h2 id="section-1">2. Host Discovery</h2>
-<h3>Scan Network Range :</h3>
-<pre><code class="language-shell">sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d&quot; &quot; -f5
-</code></pre>
+<h2 id="2-host-discovery">2. Host Discovery<a class="anchor" href="#2-host-discovery" aria-label="Link to this section">#</a></h2>
+<h3 id="scan-network-range">Scan Network Range :<a class="anchor" href="#scan-network-range" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d&quot; &quot; -f5
+</code></pre></div>
 <p>-sn : Disables port scanning.<br>-oA tnet : Stores the results in all formats starting with the name &#39;tnet&#39;.</p>
-<h3>Scan IP List :</h3>
+<h3 id="scan-ip-list">Scan IP List :<a class="anchor" href="#scan-ip-list" aria-label="Link to this section">#</a></h3>
 <p>Example of the list:</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ cat hosts.lst
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> cat hosts.lst</span>
 
 10.129.2.4
 10.129.2.10
@@ -330,24 +356,24 @@ Nmap done: 1 IP address (1 host up) scanned in 0.18 seconds
 10.129.2.19
 10.129.2.20
 10.129.2.28
-</code></pre>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d&quot; &quot; -f5
+</code></pre></div>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d&quot; &quot; -f5</span>
 
 10.129.2.18
 10.129.2.19
 10.129.2.20
-</code></pre>
+</code></pre></div>
 <p>-iL : Performs defined scans against targets in provided &#39;host.lst&#39; list.</p>
 <p>We see that only 3 of 7 hosts are active. Remember, this may mean that the other hosts ignore the default <strong>ICMP echo requests</strong> because of their firewall configurations. Since <code>Nmap</code> does not receive a response, it marks those hosts as inactive.</p>
-<h3>Scan Multiple IPs :</h3>
-<pre><code class="language-shell">sudo nmap -sn -oA tnet 10.129.2.18 10.129.2.19 10.129.2.20
-</code></pre>
+<h3 id="scan-multiple-ips">Scan Multiple IPs :<a class="anchor" href="#scan-multiple-ips" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">sudo nmap -sn -oA tnet 10.129.2.18 10.129.2.19 10.129.2.20
+</code></pre></div>
 <p>If these IP addresses are next to each other, we can also define the range in the respective octet using <code>-</code> . </p>
-<pre><code class="language-shell">sudo nmap -sn -oA tnet 10.129.2.18-20
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">sudo nmap -sn -oA tnet 10.129.2.18-20
+</code></pre></div>
 <p>If we disable port scan (<code>-sn</code>), Nmap automatically ping scan with <code>ICMP Echo Requests</code> (<code>-PE</code>). Once such a request is sent, we usually expect an <code>ICMP reply</code> if the pinging host is alive.</p>
 <p>The more interesting fact is that our previous scans did not do that because before Nmap could send an ICMP echo request, it would send an <code>ARP ping</code> resulting in an <code>ARP reply</code>. We can confirm this with the &quot;<code>--packet-trace</code>&quot; option. To ensure that ICMP echo requests are sent, we also define the option (<code>-PE</code>) for this.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.18 -sn -oA host -PE --packet-trace 
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.18 -sn -oA host -PE --packet-trace </span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 00:08 CEST
 SENT (0.0074s) ARP who-has 10.129.2.18 tell 10.10.14.2
@@ -356,10 +382,10 @@ Nmap scan report for 10.129.2.18
 Host is up (0.023s latency).
 MAC Address: DE:AD:00:00:BE:EF
 Nmap done: 1 IP address (1 host up) scanned in 0.05 seconds
-</code></pre>
+</code></pre></div>
 <p>-PE : performs the ping scan by using &#39;ICMP Echo requests&#39; against the target.<br>--packet-trace : Shows all packets sent and received.</p>
 <p>Example 2 (Another way to determine why Nmap has our target marked as &quot;alive&quot; is with the &quot;<code>--reason</code>&quot; option.):</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.18 -sn -oA host -PE --reason 
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.18 -sn -oA host -PE --reason </span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 00:10 CEST
 SENT (0.0074s) ARP who-has 10.129.2.18 tell 10.10.14.2
@@ -368,11 +394,11 @@ Nmap scan report for 10.129.2.18
 Host is up, received arp-response (0.028s latency).
 MAC Address: DE:AD:00:00:BE:EF
 Nmap done: 1 IP address (1 host up) scanned in 0.03 seconds
-</code></pre>
+</code></pre></div>
 <p>--reason : displays the reason for specific result , in the example we can see : Host is up, <code>received arp-response</code>  (0.028s latency).</p>
 <p>We see here that <code>Nmap</code> does indeed detect whether the host is alive or not through the <code>ARP request</code> and <code>ARP reply</code> alone.</p>
 <p>To disable ARP requests and scan our target with the desired <code>ICMP echo requests</code>, we can disable ARP pings by setting the &quot;<code>--disable-arp-ping</code>&quot; option.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.18 -sn -oA host -PE --packet-trace --disable-arp-ping 
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.18 -sn -oA host -PE --packet-trace --disable-arp-ping </span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 00:12 CEST
 SENT (0.0107s) ICMP [10.10.14.2 &gt; 10.129.2.18 Echo request (type=8/code=0) id=13607 seq=0] IP [ttl=255 id=23541 iplen=28 ]
@@ -381,9 +407,9 @@ Nmap scan report for 10.129.2.18
 Host is up (0.086s latency).
 MAC Address: DE:AD:00:00:BE:EF
 Nmap done: 1 IP address (1 host up) scanned in 0.11 seconds
-</code></pre>
+</code></pre></div>
 <hr>
-<h2 id="section-2">3. Host and Port Scanning</h2>
+<h2 id="3-host-and-port-scanning">3. Host and Port Scanning<a class="anchor" href="#3-host-and-port-scanning" aria-label="Link to this section">#</a></h2>
 <p>After we have found out that our target is alive, we want to get a more accurate picture of the system. The information we need includes:</p>
 <ul>
 <li>Open ports and its services</li>
@@ -400,13 +426,13 @@ Nmap done: 1 IP address (1 host up) scanned in 0.11 seconds
 <li><code>open | filtered </code>: if we do not get a response for a specific port . This indicates that a firewall or packet filter may protect the port.</li>
 <li><code>closed | filtered</code> : occurs in the IP ID idle scans and idicates that it was impossible to determine if the scanned port is closed or filtered by a firewall.</li>
 </ul>
-<h3>Discovering Open TCP Ports :</h3>
+<h3 id="discovering-open-tcp-ports">Discovering Open TCP Ports :<a class="anchor" href="#discovering-open-tcp-ports" aria-label="Link to this section">#</a></h3>
 <p>By default, Nmap scans the top 1000 TCP ports with the SYN scan (<code>-sS</code>). This SYN scan is set only to default when we run it as root because of the socket permissions required to create raw TCP packets .<br>Otherwise, the TCP scan (<code>-sT</code>)  is performed by default. </p>
 <ul>
 <li>Define Ports : <code>-p 22,25,80,139,445</code> or by range <code>-p 22-445</code> or by top ports <code>--top-ports=10</code>.</li>
 <li>To scan all ports : <code>-p-</code> , and the top 100 ports : <code>-F</code></li>
 </ul>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 --top-ports=10 
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 --top-ports=10 </span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 15:36 CEST
 Nmap scan report for 10.129.2.28
@@ -426,9 +452,9 @@ PORT     STATE    SERVICE
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 1.44 seconds
-</code></pre>
+</code></pre></div>
 <p>If we trace the packets <code>Nmap</code> sends, we will see the <code>RST</code> flag on <code>TCP port 21</code> that our target sends back to us. To have a clear view of the SYN scan, we disable the ICMP echo requests (<code>-Pn</code>), DNS resolution (<code>-n</code>), and ARP ping scan (<code>--disable-arp-ping</code>).</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p 21 --packet-trace -Pn -n --disable-arp-ping
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p 21 --packet-trace -Pn -n --disable-arp-ping</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 15:39 CEST
 SENT (0.0429s) TCP 10.10.14.2:63090 &gt; 10.129.2.28:21 S ttl=56 id=57322 iplen=44  seq=1699105818 win=1024 &lt;mss 1460&gt;
@@ -441,10 +467,10 @@ PORT   STATE  SERVICE
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 0.07 seconds
-</code></pre>
+</code></pre></div>
 <p>We can see from the SENT line that we (<code>10.10.14.2</code>) sent a TCP packet with the <code>SYN</code> flag (<code>S</code>) to our target (<code>10.129.2.28</code>). In the next RCVD line, we can see that the target responds with a TCP packet containing the <code>RST</code> and <code>ACK</code> flags (<code>RA</code>). <code>RST</code> and <code>ACK</code> flags are used to acknowledge receipt of the TCP packet (<code>ACK</code>) and to end the TCP session (<code>RST</code>).</p>
 <h5>Request</h5>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Message</strong></th>
@@ -475,9 +501,9 @@ Nmap done: 1 IP address (1 host up) scanned in 0.07 seconds
 <td><code>ttl=56 id=57322 iplen=44 seq=1699105818 win=1024 mss 1460</code></td>
 <td>Additional TCP Header parameters.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h5>Response</h5>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Message</strong></th>
@@ -508,13 +534,13 @@ Nmap done: 1 IP address (1 host up) scanned in 0.07 seconds
 <td><code>ttl=64 id=0 iplen=40 seq=0 win=0</code></td>
 <td>Additional TCP Header parameters.</td>
 </tr>
-</tbody></table>
-<h3>Connect Scan (<code>-sT</code>) :</h3>
+</tbody></table></div>
+<h3 id="connect-scan-st">Connect Scan (<code>-sT</code>) :<a class="anchor" href="#connect-scan-st" aria-label="Link to this section">#</a></h3>
 <p>The Nmap <a href="https://nmap.org/book/scan-methods-connect-scan.html">TCP Connect Scan</a> (<code>-sT</code>) uses the TCP three-way handshake to determine if a specific port on a target host is open or closed. The scan sends an <code>SYN</code> packet to the target port and waits for a response. It is considered open if the target port responds with an <code>SYN-ACK</code> packet and closed if it responds with an <code>RST</code> packet.</p>
-<h3>Filtered Ports :</h3>
+<h3 id="filtered-ports">Filtered Ports :<a class="anchor" href="#filtered-ports" aria-label="Link to this section">#</a></h3>
 <p>When a port is shown as filtered, it can have several reasons. In most cases, firewalls have certain rules set to handle specific connections. The packets can either be <code>dropped</code>, or <code>rejected</code>. When a packet gets dropped, <code>Nmap</code> receives no response from our target, and by default, the retry rate (<code>--max-retries</code>) is set to <code>10</code>. This means <code>Nmap</code> will resend the request to the target port to determine if the previous packet was accidentally mishandled or not.</p>
 <p>Let us look at an example where the firewall <code>drops</code> the TCP packets we send for the port scan :</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p 139 --packet-trace -n --disable-arp-ping -Pn
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p 139 --packet-trace -n --disable-arp-ping -Pn</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 15:45 CEST
 SENT (0.0381s) TCP 10.10.14.2:60277 &gt; 10.129.2.28:139 S ttl=47 id=14523 iplen=44  seq=4175236769 win=1024 &lt;mss 1460&gt;
@@ -527,9 +553,9 @@ PORT    STATE    SERVICE
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 2.06 seconds
-</code></pre>
+</code></pre></div>
 <p>We see in the last scan that <code>Nmap</code> sent two TCP packets with the SYN flag. By the duration (<code>2.06s</code>) of the scan, we can recognize that it took much longer than the previous ones (<code>~0.05s</code>). The case is different if the firewall rejects the packets. For this, we look at TCP port <code>445</code>, which is handled accordingly by such a rule of the firewall.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p 445 --packet-trace -n --disable-arp-ping -Pn
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p 445 --packet-trace -n --disable-arp-ping -Pn</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 15:55 CEST
 SENT (0.0388s) TCP 10.129.2.28:52472 &gt; 10.129.2.28:445 S ttl=49 id=21763 iplen=44  seq=1418633433 win=1024 &lt;mss 1460&gt;
@@ -542,15 +568,15 @@ PORT    STATE    SERVICE
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 0.05 seconds
-</code></pre>
+</code></pre></div>
 <p>As a response, we receive an <code>ICMP</code> reply with <code>type 3</code> and <code>error code 3</code>, which indicates that the desired port is unreachable. Nevertheless, if we know that the host is alive, we can strongly assume that the firewall on this port is rejecting the packets, and we will have to take a closer look at this port later.</p>
-<h3>Discovering Open UDP Ports :</h3>
+<h3 id="discovering-open-udp-ports">Discovering Open UDP Ports :<a class="anchor" href="#discovering-open-udp-ports" aria-label="Link to this section">#</a></h3>
 <p>Some system administrators sometimes forget to filter the UDP ports in addition to the TCP ones. Since <code>UDP</code> is a <code>stateless protocol</code> and does not require a three-way handshake like TCP. We do not receive any acknowledgment. Consequently, the timeout is much longer, making the whole <code>UDP scan</code> (<code>-sU</code>) much slower than the <code>TCP scan</code> (<code>-sS</code>).</p>
-<h3>UDP Port Scan :</h3>
-<pre><code class="language-shell">sudo nmap 10.129.2.28 -F -sU
-</code></pre>
+<h3 id="udp-port-scan">UDP Port Scan :<a class="anchor" href="#udp-port-scan" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">sudo nmap 10.129.2.28 -F -sU
+</code></pre></div>
 <p>-sU : Performs  a UDP scan.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -F -sU
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -F -sU</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 16:01 CEST
 Nmap scan report for 10.129.2.28
@@ -565,9 +591,9 @@ PORT     STATE         SERVICE
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 98.07 seconds
-</code></pre>
+</code></pre></div>
 <p><code>Nmap</code> sends empty datagrams to the scanned UDP ports, and we do not receive any response. So we cannot determine if the UDP packet has arrived at all or not. If the UDP port is <code>open</code>, we only get a response if the application is configured to do so.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -sU -Pn -n --disable-arp-ping --packet-trace -p 137 --reason 
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -sU -Pn -n --disable-arp-ping --packet-trace -p 137 --reason </span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 16:15 CEST
 SENT (0.0367s) UDP 10.10.14.2:55478 &gt; 10.129.2.28:137 ttl=57 id=9122 iplen=78
@@ -580,9 +606,9 @@ PORT    STATE SERVICE    REASON
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 0.04 seconds
-</code></pre>
+</code></pre></div>
 <p>If we get an ICMP response with <code>error code 3</code> (port unreachable), we know that the port is indeed <code>closed</code>.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -sU -Pn -n --disable-arp-ping --packet-trace -p 100 --reason 
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -sU -Pn -n --disable-arp-ping --packet-trace -p 100 --reason </span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-15 16:25 CEST
 SENT (0.0445s) UDP 10.10.14.2:63825 &gt; 10.129.2.28:100 ttl=57 id=29925 iplen=28
@@ -595,37 +621,37 @@ PORT    STATE  SERVICE REASON
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in  0.15 seconds
-</code></pre>
+</code></pre></div>
 <p>For all other ICMP responses, the scanned ports are marked as (open|filtered).</p>
 <hr>
-<h3>Version Scan :</h3>
+<h3 id="version-scan">Version Scan :<a class="anchor" href="#version-scan" aria-label="Link to this section">#</a></h3>
 <p>Another handy method for scanning ports is the <code>-sV</code> option which is used to get additional available information from the open ports. This method can identify versions, service names, and details about our target.</p>
-<pre><code class="language-shell">sudo nmap 10.129.2.28 -Pn -n --disable-arp-ping --packet-trace -p 445 --reason  -sV
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">sudo nmap 10.129.2.28 -Pn -n --disable-arp-ping --packet-trace -p 445 --reason  -sV
+</code></pre></div>
 <p>-sV : Performs a service scan.</p>
 <hr>
-<h3>Saving the results :</h3>
+<h3 id="saving-the-results">Saving the results :<a class="anchor" href="#saving-the-results" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Normal output (<code>-oN</code>) with the <code>.nmap</code> file extension</li>
 <li>Grepable output (<code>-oG</code>) with the <code>.gnmap</code> file extension</li>
 <li>XML output (<code>-oX</code>) with the <code>.xml</code> file extension</li>
 </ul>
-<h3>Style sheets</h3>
+<h3 id="style-sheets">Style sheets<a class="anchor" href="#style-sheets" aria-label="Link to this section">#</a></h3>
 <p>With the XML output, we can easily create HTML reports that are easy to read, even for non-technical people. This is later very useful for documentation, as it presents our results in a detailed and clear way. To convert the stored results from XML format to HTML, we can use the tool <code>xsltproc</code>.</p>
-<pre><code class="language-shell">xsltproc target.xml -o target.html
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">xsltproc target.xml -o target.html
+</code></pre></div>
 <hr>
-<h2 id="section-3">4. Service Enumeration</h2>
-<h3>Service Version Detection :</h3>
+<h2 id="4-service-enumeration">4. Service Enumeration<a class="anchor" href="#4-service-enumeration" aria-label="Link to this section">#</a></h2>
+<h3 id="service-version-detection">Service Version Detection :<a class="anchor" href="#service-version-detection" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>We can use the version scan to scan the specific ports for services and their versions (<code>-sV</code>).</li>
 <li>To view the scan status, we can press the <code>[Space Bar]</code> during the scan, which will cause <code>Nmap</code> to show us the scan status.</li>
 <li>Another option (<code>--stats-every=5s</code>) that we can use is defining how periods of time the status should be shown. Here we can specify the number of seconds (<code>s</code>) or minutes (<code>m</code>), after which we want to get the status.</li>
 <li>We can also increase the <code>verbosity level</code> (<code>-v</code> / <code>-vv</code>), which will show us the open ports directly when <code>Nmap</code> detects them.</li>
 </ul>
-<h3>Banner Grabbing :</h3>
+<h3 id="banner-grabbing">Banner Grabbing :<a class="anchor" href="#banner-grabbing" aria-label="Link to this section">#</a></h3>
 <p>Primarily, <code>Nmap</code> looks at the banners of the scanned ports and prints them out. If it cannot identify versions through the banners, <code>Nmap</code> attempts to identify them through a signature-based matching system, but this significantly increases the scan&#39;s duration. One disadvantage to <code>Nmap</code>&#39;s presented results is that the automatic scan can miss some information because sometimes <code>Nmap</code> does not know how to handle it. Let us look at an example of this.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p- -sV -Pn -n --disable-arp-ping --packet-trace
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p- -sV -Pn -n --disable-arp-ping --packet-trace</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-16 20:10 CEST
 &lt;SNIP&gt;
@@ -642,7 +668,7 @@ Service Info: Host:  inlane
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 0.47 seconds
-</code></pre>
+</code></pre></div>
 <p>--packet-trace : Shows all packets sent and received .</p>
 <p>If we look at the results from <code>Nmap</code>, we can see the port&#39;s status, service name, and hostname. Nevertheless, let us look at this line here:</p>
 <ul>
@@ -650,16 +676,16 @@ Nmap done: 1 IP address (1 host up) scanned in 0.47 seconds
 </ul>
 <p>Then we see that the SMTP server on our target gave us more information than <code>Nmap</code> showed us. Because here, we see that it is the Linux distribution <code>Ubuntu</code>. It happens because, after a successful three-way handshake, the server often sends a banner for identification. This serves to let the client know which service it is working with. At the network level, this happens with a <code>PSH</code> flag in the TCP header. However, it can happen that some services do not immediately provide such information. It is also possible to remove or manipulate the banners from the respective services. If we <code>manually</code> connect to the SMTP server using <code>nc</code>, grab the banner, and intercept the network traffic using <code>tcpdump</code>, we can see what <code>Nmap</code> did not show us.</p>
 <h5>Tcpdump</h5>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo tcpdump -i eth0 host 10.10.14.2 and 10.129.2.28  tcpdump: verbose output suppressed, use -v or -vv for full protocol decode listening on eth0, link-type EN10MB (Ethernet), capture size 262144 bytes
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo tcpdump -i eth0 host 10.10.14.2 and 10.129.2.28  tcpdump: verbose output suppressed, use -v or -vv for full protocol decode listening on eth0, link-type EN10MB (Ethernet), capture size 262144 bytes</span>
+</code></pre></div>
 <h5>Nc</h5>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$  nc -nv 10.129.2.28 25  Connection to 10.129.2.28 port 25 [tcp/*] succeeded! 220 inlane ESMTP Postfix (Ubuntu)
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd">  nc -nv 10.129.2.28 25  Connection to 10.129.2.28 port 25 [tcp/*] succeeded! 220 inlane ESMTP Postfix (Ubuntu)</span>
+</code></pre></div>
 <h5>Tcpdump - Intercepted Traffic</h5>
-<pre><code class="language-shell">18:28:07.128564 IP 10.10.14.2.59618 &gt; 10.129.2.28.smtp: Flags [S], seq 1798872233, win 65535, options [mss 1460,nop,wscale 6,nop,nop,TS val 331260178 ecr 0,sackOK,eol], length 0 18:28:07.255151 IP 10.129.2.28.smtp &gt; 10.10.14.2.59618: Flags [S.], seq 1130574379, ack 1798872234, win 65160, options [mss 1460,sackOK,TS val 1800383922 ecr 331260178,nop,wscale 7], length 0 18:28:07.255281 IP 10.10.14.2.59618 &gt; 10.129.2.28.smtp: Flags [.], ack 1, win 2058, options [nop,nop,TS val 331260304 ecr 1800383922], length 0 18:28:07.319306 IP 10.129.2.28.smtp &gt; 10.10.14.2.59618: Flags [P.], seq 1:36, ack 1, win 510, options [nop,nop,TS val 1800383985 ecr 331260304], length 35: SMTP: 220 inlane ESMTP Postfix (Ubuntu) 18:28:07.319426 IP 10.10.14.2.59618 &gt; 10.129.2.28.smtp: Flags [.], ack 36, win 2058, options [nop,nop,TS val 331260368 ecr 1800383985], length 0
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">18:28:07.128564 IP 10.10.14.2.59618 &gt; 10.129.2.28.smtp: Flags [S], seq 1798872233, win 65535, options [mss 1460,nop,wscale 6,nop,nop,TS val 331260178 ecr 0,sackOK,eol], length 0 18:28:07.255151 IP 10.129.2.28.smtp &gt; 10.10.14.2.59618: Flags [S.], seq 1130574379, ack 1798872234, win 65160, options [mss 1460,sackOK,TS val 1800383922 ecr 331260178,nop,wscale 7], length 0 18:28:07.255281 IP 10.10.14.2.59618 &gt; 10.129.2.28.smtp: Flags [.], ack 1, win 2058, options [nop,nop,TS val 331260304 ecr 1800383922], length 0 18:28:07.319306 IP 10.129.2.28.smtp &gt; 10.10.14.2.59618: Flags [P.], seq 1:36, ack 1, win 510, options [nop,nop,TS val 1800383985 ecr 331260304], length 35: SMTP: 220 inlane ESMTP Postfix (Ubuntu) 18:28:07.319426 IP 10.10.14.2.59618 &gt; 10.129.2.28.smtp: Flags [.], ack 36, win 2058, options [nop,nop,TS val 331260368 ecr 1800383985], length 0
+</code></pre></div>
 <p>The first three lines show us the three-way handshake.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th></th>
@@ -682,9 +708,9 @@ Nmap done: 1 IP address (1 host up) scanned in 0.47 seconds
 <td><code>[ACK]</code></td>
 <td><code>18:28:07.255281 IP 10.10.14.2.59618 &gt; 10.129.2.28.smtp: Flags [.], &lt;SNIP&gt;</code></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>After that, the target SMTP server sends us a TCP packet with the <code>PSH</code> and <code>ACK</code> flags, where <code>PSH</code> states that the target server is sending data to us and with <code>ACK</code> simultaneously informs us that all required data has been sent.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th></th>
@@ -697,9 +723,9 @@ Nmap done: 1 IP address (1 host up) scanned in 0.47 seconds
 <td><code>[PSH-ACK]</code></td>
 <td><code>18:28:07.319306 IP 10.129.2.28.smtp &gt; 10.10.14.2.59618: Flags [P.], &lt;SNIP&gt;</code></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>The last TCP packet that we sent confirms the receipt of the data with an <code>ACK</code>.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th></th>
@@ -712,11 +738,11 @@ Nmap done: 1 IP address (1 host up) scanned in 0.47 seconds
 <td><code>[ACK]</code></td>
 <td><code>18:28:07.319426 IP 10.10.14.2.59618 &gt; 10.129.2.28.smtp: Flags [.], &lt;SNIP&gt;</code></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <hr>
-<h2 id="section-4">5. Nmap Scripting Engine (NSE)</h2>
+<h2 id="5-nmap-scripting-engine-nse">5. Nmap Scripting Engine (NSE)<a class="anchor" href="#5-nmap-scripting-engine-nse" aria-label="Link to this section">#</a></h2>
 <p>Nmap Scripting Engine (<code>NSE</code>) is another handy feature of <code>Nmap</code>. It provides us with the possibility to create scripts in Lua for interaction with certain services. There are a total of 14 categories into which these scripts can be divided:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Category</strong></th>
@@ -779,18 +805,18 @@ Nmap done: 1 IP address (1 host up) scanned in 0.47 seconds
 <td><code>vuln</code></td>
 <td>Identification of specific vulnerabilities.</td>
 </tr>
-</tbody></table>
-<h3>Default Scripts :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap &lt;target&gt; -sC
-</code></pre>
-<h3>Specific Scripts Category :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap &lt;target&gt; --script &lt;category&gt;
-</code></pre>
-<h3>Defined Scripts :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap &lt;target&gt; --script &lt;script-name&gt;,&lt;script-name&gt;,...
-</code></pre>
+</tbody></table></div>
+<h3 id="default-scripts">Default Scripts :<a class="anchor" href="#default-scripts" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap &lt;target&gt; -sC</span>
+</code></pre></div>
+<h3 id="specific-scripts-category">Specific Scripts Category :<a class="anchor" href="#specific-scripts-category" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap &lt;target&gt; --script &lt;category&gt;</span>
+</code></pre></div>
+<h3 id="defined-scripts">Defined Scripts :<a class="anchor" href="#defined-scripts" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap &lt;target&gt; --script &lt;script-name&gt;,&lt;script-name&gt;,...</span>
+</code></pre></div>
 <p>Example of an SMTP port Target (Nmap - Specifying Scripts):</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p 25 --script banner,smtp-commands
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p 25 --script banner,smtp-commands</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-16 23:21 CEST
 Nmap scan report for 10.129.2.28
@@ -801,11 +827,11 @@ PORT   STATE SERVICE
 |_banner: 220 inlane ESMTP Postfix (Ubuntu)
 |_smtp-commands: inlane, PIPELINING, SIZE 10240000, VRFY, ETRN, STARTTLS, ENHANCEDSTATUSCODES, 8BITMIME, DSN, SMTPUTF8,
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
-</code></pre>
+</code></pre></div>
 <p>--script banner,smtp-commands : Use specified NSE scripts .</p>
 <p>We see that we can recognize the <strong>Ubuntu</strong> distribution of Linux by using the&#39; banner&#39; script. The <code>smtp-commands</code> script shows us which commands we can use by interacting with the target SMTP server. In this example, such information may help us to find out existing users on the target. <code>Nmap</code> also gives us the ability to scan our target with the aggressive option (<code>-A</code>). This scans the target with multiple options as service detection (<code>-sV</code>), OS detection (<code>-O</code>), traceroute (<code>--traceroute</code>), and with the default NSE scripts (<code>-sC</code>).</p>
-<h3>Nmap - Aggressive Scan (<code>-A</code>) :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p 80 -A
+<h3 id="nmap-aggressive-scan-a">Nmap - Aggressive Scan (<code>-A</code>) :<a class="anchor" href="#nmap-aggressive-scan-a" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p 80 -A</span>
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-17 01:38 CEST
 Nmap scan report for 10.129.2.28
 Host is up (0.012s latency).
@@ -829,12 +855,12 @@ HOP RTT      ADDRESS
 
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 11.36 seconds
-</code></pre>
+</code></pre></div>
 <p>With the help of the used scan option (<code>-A</code>), we found out what kind of web server (<code>Apache 2.4.29</code>) is running on the system, which web application (<code>WordPress 5.3.4</code>) is used, and the title (<code>blog.inlanefreight.com</code>) of the web page. Also, <code>Nmap</code> shows that it is likely to be <code>Linux</code> (<code>96%</code>) operating system.</p>
-<h3>Vulnerability Assessment :</h3>
+<h3 id="vulnerability-assessment">Vulnerability Assessment :<a class="anchor" href="#vulnerability-assessment" aria-label="Link to this section">#</a></h3>
 <p>Now let us move on to HTTP port 80 and see what information and vulnerabilities we can find using the <code>vuln</code> category from <code>NSE</code>.</p>
-<h3>Nmap -Vuln Category (<code>--script vuln</code>) :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p 80 -sV --script vuln 
+<h3 id="nmap-vuln-category-script-vuln">Nmap -Vuln Category (<code>--script vuln</code>) :<a class="anchor" href="#nmap-vuln-category-script-vuln" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p 80 -sV --script vuln </span>
 
 Nmap scan report for 10.129.2.28
 Host is up (0.036s latency).
@@ -863,12 +889,12 @@ PORT   STATE SERVICE VERSION
 |       CVE-2018-1312   6.8 https://vulners.com/cve/CVE-2018-1312
 |       CVE-2017-15715  6.8 https://vulners.com/cve/CVE-2017-15715
 &lt;SNIP&gt;
-</code></pre>
+</code></pre></div>
 <p>--script vuln : Uses all related scripts from specified category .</p>
 <hr>
-<h2 id="section-5">6. Firewall and IDS/IPS Evasion</h2>
+<h2 id="6-firewall-and-ids-ips-evasion">6. Firewall and IDS/IPS Evasion<a class="anchor" href="#6-firewall-and-ids-ips-evasion" aria-label="Link to this section">#</a></h2>
 <p><code>Nmap</code> gives us many different ways to bypass firewalls rules and IDS/IPS. These methods include the fragmentation of packets, the use of decoys, and others that we will discuss in this section.</p>
-<h3>Determine Firewalls and Their Rules</h3>
+<h3 id="determine-firewalls-and-their-rules">Determine Firewalls and Their Rules<a class="anchor" href="#determine-firewalls-and-their-rules" aria-label="Link to this section">#</a></h3>
 <p>We already know that when a port is shown as filtered, it can have several reasons. In most cases, firewalls have certain rules set to handle specific connections. The packets can either be <code>dropped</code>, or <code>rejected</code>. The <code>dropped</code> packets are ignored, and no response is returned from the host.</p>
 <p>This is different for rejected packets, which elicit an explicit response. TCP packets are returned with an RST flag, while ICMP can contain different types of error codes.</p>
 <p>Such errors include:</p>
@@ -881,8 +907,8 @@ PORT   STATE SERVICE VERSION
 <li>Proto Unreachable</li>
 </ul>
 <p>Nmap&#39;s TCP ACK scan (<code>-sA</code>) method is much harder to filter for firewalls and IDS/IPS systems than regular SYN (<code>-sS</code>) or Connect scans (<code>sT</code>) because they only send a TCP packet with only the <code>ACK</code> flag. When a port is closed or open, the host must respond with an <code>RST</code> flag. Unlike outgoing connections, all connection attempts (with the <code>SYN</code> flag) from external networks are usually blocked by firewalls. However, the packets with the <code>ACK</code> flag are often passed by the firewall because the firewall cannot determine whether the connection was first established from the external network or the internal network.</p>
-<h3>SYN-Scan :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p 21,22,25 -sS -Pn -n --disable-arp-ping --packet-trace
+<h3 id="syn-scan">SYN-Scan :<a class="anchor" href="#syn-scan" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p 21,22,25 -sS -Pn -n --disable-arp-ping --packet-trace</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-21 14:56 CEST
 SENT (0.0278s) TCP 10.10.14.2:57347 &gt; 10.129.2.28:22 S ttl=53 id=22412 iplen=44  seq=4092255222 win=1024 &lt;mss 1460&gt;
@@ -902,10 +928,10 @@ PORT   STATE    SERVICE
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 0.07 seconds
-</code></pre>
+</code></pre></div>
 <p>-sS : Performs SYN scan on specified ports .</p>
-<h3>ACK-Scan :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p 21,22,25 -sA -Pn -n --disable-arp-ping --packet-trace
+<h3 id="ack-scan">ACK-Scan :<a class="anchor" href="#ack-scan" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p 21,22,25 -sA -Pn -n --disable-arp-ping --packet-trace</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-21 14:57 CEST
 SENT (0.0422s) TCP 10.10.14.2:49343 &gt; 10.129.2.28:21 A ttl=49 id=12381 iplen=40  seq=0 win=1024
@@ -924,13 +950,13 @@ PORT   STATE      SERVICE
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds
-</code></pre>
+</code></pre></div>
 <p>-sA : Performs ACK scan on specified ports .</p>
 <p>Please pay attention to the RCVD packets and its set flag we receive from our target. With the SYN scan (<code>-sS</code>) our target tries to establish the TCP connection by sending a packet back with the SYN-ACK (<code>SA</code>) flags set and with the ACK scan (<code>-sA</code>) we get the <code>RST</code> flag because TCP port 22 is open. For the TCP port 25, we do not receive any packets back, which indicates that the packets will be dropped.</p>
-<h3>Decoys :</h3>
+<h3 id="decoys">Decoys :<a class="anchor" href="#decoys" aria-label="Link to this section">#</a></h3>
 <p>There are cases in which administrators block specific subnets from different regions in principle. This prevents any access to the target network. Another example is when IPS should block us. For this reason, the Decoy scanning method (<code>-D</code>) is the right choice. With this method, Nmap generates various random IP addresses inserted into the IP header to disguise the origin of the packet sent. With this method, we can generate random (<code>RND</code>) a specific number (for example: <code>5</code>) of IP addresses separated by a colon (<code>:</code>). Our real IP address is then randomly placed between the generated IP addresses. In the next example, our real IP address is therefore placed in the second position. Another critical point is that the decoys must be alive. Otherwise, the service on the target may be unreachable due to SYN-flooding security mechanisms.</p>
-<h3>Scan by Using Decoys :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p 80 -sS -Pn -n --disable-arp-ping --packet-trace -D RND:5
+<h3 id="scan-by-using-decoys">Scan by Using Decoys :<a class="anchor" href="#scan-by-using-decoys" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p 80 -sS -Pn -n --disable-arp-ping --packet-trace -D RND:5</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-21 16:14 CEST
 SENT (0.0378s) TCP 102.52.161.59:59289 &gt; 10.129.2.28:80 S ttl=42 id=29822 iplen=44  seq=3687542010 win=1024 &lt;mss 1460&gt;
@@ -948,12 +974,12 @@ PORT   STATE SERVICE
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds
-</code></pre>
+</code></pre></div>
 <p>-D RND:5 : Generates five random IP addresses that indicates the source IP the connection comes from.</p>
 <p>The spoofed packets are often filtered out by ISPs and routers, even though they come from the same network range. Therefore, we can also specify our VPS servers&#39; IP addresses and use them in combination with &quot;<code>IP ID</code>&quot; manipulation in the IP headers to scan the target.</p>
 <p>Another scenario would be that only individual subnets would not have access to the server&#39;s specific services. So we can also manually specify the source IP address (<code>-S</code>) to test if we get better results with this one. Decoys can be used for SYN, ACK, ICMP scans, and OS detection scans. So let us look at such an example and determine which operating system it is most likely to be.</p>
-<h3>Testing Firewall Rule :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -n -Pn -p445 -O
+<h3 id="testing-firewall-rule">Testing Firewall Rule :<a class="anchor" href="#testing-firewall-rule" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -n -Pn -p445 -O</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-22 01:23 CEST
 Nmap scan report for 10.129.2.28
@@ -967,9 +993,9 @@ Network Distance: 1 hop
 
 OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 3.14 seconds
-</code></pre>
-<h3>Scan by Using Different Source IP :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -n -Pn -p 445 -O -S 10.129.2.200 -e tun0
+</code></pre></div>
+<h3 id="scan-by-using-different-source-ip">Scan by Using Different Source IP :<a class="anchor" href="#scan-by-using-different-source-ip" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -n -Pn -p 445 -O -S 10.129.2.200 -e tun0</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-22 01:16 CEST
 Nmap scan report for 10.129.2.28
@@ -985,16 +1011,16 @@ Network Distance: 1 hop
 
 OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 4.11 seconds
-</code></pre>
+</code></pre></div>
 <p>-S : Scans the target by using different source IP address.</p>
-<h3>DNS Proxying :</h3>
+<h3 id="dns-proxying">DNS Proxying :<a class="anchor" href="#dns-proxying" aria-label="Link to this section">#</a></h3>
 <p>By default, <code>Nmap</code> performs a reverse DNS resolution unless otherwise specified to find more important information about our target. These DNS queries are also passed in most cases because the given web server is supposed to be found and visited. The DNS queries are made over the <code>UDP port 53</code>. The <code>TCP port 53</code> was previously only used for the so-called &quot;<code>Zone transfers</code>&quot; between the DNS servers or data transfer larger than 512 bytes. More and more, this is changing due to IPv6 and DNSSEC expansions. These changes cause many DNS requests to be made via TCP port 53.</p>
 <ul>
 <li>Zone Transfers :<br>  A zone transfer is when one DNS server hands its entire set of records to another DNS server — normally a primary server copying everything to a backup/secondary server for redundancy.<br>  That’s a huge amount of data (potentially thousands of records at once), nowhere near fitting in 512 bytes — so zone transfers have always used TCP 53, because of the sheer volume.</li>
 </ul>
 <p>However, <code>Nmap</code> still gives us a way to specify DNS servers ourselves (<code>--dns-server &lt;ns&gt;,&lt;ns&gt;</code>). This method could be fundamental to us if we are in a demilitarized zone (<code>DMZ</code>). The company&#39;s DNS servers are usually more trusted than those from the Internet. So, for example, we could use them to interact with the hosts of the internal network. As another example, we can use <code>TCP port 53</code> as a source port (<code>--source-port</code>) for our scans. If the administrator uses the firewall to control this port and does not filter IDS/IPS properly, our TCP packets will be trusted and passed through.</p>
-<h3>SYN-Scan of a filtered Port :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace
+<h3 id="syn-scan-of-a-filtered-port">SYN-Scan of a filtered Port :<a class="anchor" href="#syn-scan-of-a-filtered-port" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-21 22:50 CEST
 SENT (0.0417s) TCP 10.10.14.2:33436 &gt; 10.129.2.28:50000 S ttl=41 id=21939 iplen=44  seq=736533153 win=1024 &lt;mss 1460&gt;
@@ -1006,9 +1032,9 @@ PORT      STATE    SERVICE
 50000/tcp filtered ibm-db2
 
 Nmap done: 1 IP address (1 host up) scanned in 2.06 seconds
-</code></pre>
-<h3>SYN-Scan from a DNS Port :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace --source-port 53
+</code></pre></div>
+<h3 id="syn-scan-from-a-dns-port">SYN-Scan from a DNS Port :<a class="anchor" href="#syn-scan-from-a-dns-port" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace --source-port 53</span>
 
 SENT (0.0482s) TCP 10.10.14.2:53 &gt; 10.129.2.28:50000 S ttl=58 id=27470 iplen=44  seq=4003923435 win=1024 &lt;mss 1460&gt;
 RCVD (0.0608s) TCP 10.129.2.28:50000 &gt; 10.10.14.2:53 SA ttl=64 id=0 iplen=44  seq=540635485 win=64240 &lt;mss 1460&gt;
@@ -1020,23 +1046,38 @@ PORT      STATE SERVICE
 MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 
 Nmap done: 1 IP address (1 host up) scanned in 0.08 seconds
-</code></pre>
+</code></pre></div>
 <p>--source-port 53 : Performs the scans from specified source port.</p>
 <p>Now that we have found out that the firewall accepts <code>TCP port 53</code>, it is very likely that IDS/IPS filters might also be configured much weaker than others. We can test this by trying to connect to this port by using <code>Netcat</code>.</p>
-<h3>Connect to the filtered Port :</h3>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ ncat -nv --source-port 53 10.129.2.28 50000
+<h3 id="connect-to-the-filtered-port">Connect to the filtered Port :<a class="anchor" href="#connect-to-the-filtered-port" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> ncat -nv --source-port 53 10.129.2.28 50000</span>
 
 Ncat: Version 7.80 ( https://nmap.org/ncat )
 Ncat: Connected to 10.129.2.28:50000.
 220 ProFTPd
-</code></pre>
+</code></pre></div>
 
-    </article>
-
-
-
-  </main>
-
-  <script src="/post.js?v=f8c0f41403"></script>
+        </article>
+      <footer class="doc-foot">
+        <p class="doc-tags">Topics: <span>htb</span><span>nmap</span><span>enumeration</span><span>pentest</span></p>
+      </footer>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
 </body>
 </html>

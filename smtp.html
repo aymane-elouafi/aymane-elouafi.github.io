@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/smtp.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -104,188 +106,198 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body>
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html">Footprinting DNS</a></li>
-            <li><a href="smtp.html" class="current">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html">Footprinting MySQL</a></li>
-            <li><a href="mssql.html">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects">
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk">
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
+  </header>
+  <div class="doc-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Notes">
+    <div class="sidebar-head">
+      <span>Notes</span>
+      <button class="sidebar-close" type="button" aria-label="Close the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="sidebar-inner" aria-label="All notes">
+      <details class="nav-group nav-live" open>
+        <summary><span class="nav-num"><span class="live-dot" aria-hidden="true"></span></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
+        <ul>
+          <li><a href="/enterprise-network.html">Enterprise Network Lab</a></li>
+          <li><a href="/recon-agent.html">AI Pentest Agent</a></li>
+          <li><a href="/api-attack-detection.html">Web API Attack Detection with AI</a></li>
+        </ul>
+      </details>
+      <p class="nav-title">Methodology</p>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">01</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
+        <p class="nav-sec">Host Discovery &amp; Port Scanning</p>
+        <ul>
+          <li><a href="/nmap.html">Network Enumeration with Nmap</a></li>
+        </ul>
+        <p class="nav-sec">Service Enumeration / Footprinting</p>
+        <ul>
+          <li><a href="/nfs.html">NFS</a></li>
+          <li><a href="/ftp.html">FTP</a></li>
+          <li><a href="/dns.html">DNS</a></li>
+          <li><a href="/smtp.html" aria-current="page">SMTP</a></li>
+          <li><a href="/imap-pop3.html">IMAP / POP3</a></li>
+          <li><a href="/snmp.html">SNMP</a></li>
+          <li><a href="/mysql.html">MySQL</a></li>
+          <li><a href="/mssql.html">MSSQL</a></li>
+          <li><a href="/oracle-tns.html">Oracle TNS</a></li>
+          <li><a href="/ipmi.html">IPMI</a></li>
+          <li><a href="/windows-remote-management.html">Windows Remote Management (RDP, WinRM, WMI)</a></li>
+          <li><a href="/linux-remote-management.html">Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">03</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
+        <p class="nav-sec">Web Exploitation</p>
+        <ul>
+          <li><a href="/wordpress.html">Hacking WordPress</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
+      <p class="nav-title">More</p>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Project write-ups</span><span class="nav-count">4</span></summary>
+        <ul>
+          <li><a href="/enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
+          <li><a href="/cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
+          <li><a href="/proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
+          <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
+        </ul>
+      </details>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Walkthroughs</span><span class="nav-count">1</span></summary>
+        <ul>
+          <li><a href="/cap.html">Cap - HTB Walkthrough</a></li>
+        </ul>
+      </details>
+    </nav>
   </aside>
-  <main class="container post">
-
-    <a class="back" href="/">← cd ..</a>
-
-    <span class="series-label">Footprinting Services</span>
-    <h1>Footprinting SMTP</h1>
-    <p class="post-meta">2026-10-20 · #htb #footprinting #smtp #email #open-relay #postfix #enumeration</p>
-
-    <input id="post-search" class="search post-search" type="text"
-           placeholder="search in this post...  (Enter = next, Shift+Enter = previous, Esc = clear)"
-           autocomplete="off">
-    <p id="post-search-count" class="search-count" hidden></p>
-
-  <details class="cheatsheet">
-    <summary><span class="arrow">&#9656;</span> Cheat sheet &mdash; useful commands</summary>
-    <div class="cheat-body">
-      <div class="cheat-row">
-        <code>telnet &lt;target&gt; 25</code>
-        <span>Connect to the SMTP server</span>
-      </div>
-      <div class="cheat-row">
-        <code>EHLO x   /   HELO x</code>
-        <span>Start session, list supported extensions</span>
-      </div>
-      <div class="cheat-row">
-        <code>VRFY &lt;user&gt;</code>
-        <span>Check if a user exists</span>
-      </div>
-      <div class="cheat-row">
-        <code>MAIL FROM: / RCPT TO: / DATA</code>
-        <span>Send a mail by hand</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap -sC -sV -p25 &lt;target&gt;</code>
-        <span>Footprint (smtp-commands script)</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap -p25 --script smtp-open-relay -v &lt;target&gt;</code>
-        <span>Test for an open relay</span>
-      </div>
-      <div class="cheat-row">
-        <code>smtp-user-enum -M RCPT -U &lt;wordlist&gt; -D &lt;domain&gt; -t &lt;target&gt; -p 25</code>
-        <span>Enumerate users (RCPT mode)</span>
-      </div>
-    </div>
-  </details>
-
-
-
-    <article id="content">
-<p><strong>What SMTP is</strong></p>
+  <div class="backdrop" id="backdrop" hidden></div>
+    <main id="main" class="doc">
+      <header class="doc-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#notes">Notes</a><span aria-hidden="true">/</span><span>Footprinting Services</span></nav>
+        <h1>Footprinting SMTP</h1>
+        <p class="doc-dek">How SMTP works and its mail server chain (MUA/MSA/MTA/MDA), clear-text weaknesses, open relays, talking to it over telnet, user enumeration and Nmap scripts.</p>
+        <p class="doc-meta"><time datetime="2026-10-20">20 Oct 2026</time><span>9 min read</span><span>Part 4 of 12 in Footprinting Services</span></p>
+      </header>
+      <aside class="doc-rail" aria-label="On this page">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <div class="toc-search">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="post-search" type="search" placeholder="Find in this note" aria-label="Find in this note" autocomplete="off">
+            <p id="post-search-count" class="search-count" aria-live="polite" hidden></p>
+          </div>
+          <ol class="toc-list">
+            <li class="toc-l3"><a href="#what-smtp-is">What SMTP is</a></li>
+            <li class="toc-l3"><a href="#ports">Ports</a></li>
+            <li class="toc-l3"><a href="#how-a-send-works-basic-flow">How a send works (basic flow)</a></li>
+            <li class="toc-l3"><a href="#the-security-problem">The security problem</a></li>
+            <li class="toc-l3"><a href="#the-mail-server-components-the-chain-this-is-the-important-p">The mail server components (the chain) — this is the important part</a></li>
+            <li class="toc-l3"><a href="#the-attack-to-remember-open-relay">The attack to remember: Open Relay</a></li>
+            <li class="toc-l3"><a href="#two-built-in-weaknesses-of-smtp">Two built-in weaknesses of SMTP</a></li>
+            <li class="toc-l3"><a href="#defenses-against-spoofing-spam">Defenses against spoofing/spam</a></li>
+            <li class="toc-l3"><a href="#esmtp-the-modern-version">ESMTP (the modern version)</a></li>
+            <li class="toc-l2"><a href="#default-configuration">Default Configuration :</a></li>
+            <li class="toc-l2"><a href="#telnet-helo-ehlo">Telnet - HELO/EHLO</a></li>
+            <li class="toc-l2"><a href="#telnet-vrfy">Telnet - VRFY</a></li>
+            <li class="toc-l2"><a href="#send-an-email">Send an Email</a></li>
+            <li class="toc-l2"><a href="#dangerous-settings">Dangerous Settings :</a></li>
+            <li class="toc-l2"><a href="#open-relay-configuration">Open Relay Configuration</a></li>
+            <li class="toc-l2"><a href="#footprinting-the-service">Footprinting the Service</a></li>
+            <li class="toc-l2"><a href="#nmap">Nmap</a></li>
+            <li class="toc-l2"><a href="#nmap-open-relay">Nmap - Open Relay</a></li>
+            <li class="toc-l2"><a href="#automated-enumeration-with-smtp-user-enum">Automated Enumeration with smtp-user-enum</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="doc-body">
+      <details class="cheatsheet" open>
+        <summary><h2>Quick reference</h2><span class="cheat-count">7 commands</span></summary>
+        <div class="cheat-body">
+          <div class="cheat-row">
+            <code>telnet &lt;target&gt; 25</code>
+            <span class="cheat-desc">Connect to the SMTP server</span>
+            <button class="copy-btn" type="button" data-copy="telnet &lt;target&gt; 25" aria-label="Copy: telnet &lt;target&gt; 25">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>EHLO x   /   HELO x</code>
+            <span class="cheat-desc">Start session, list supported extensions</span>
+            <button class="copy-btn" type="button" data-copy="EHLO x   /   HELO x" aria-label="Copy: EHLO x   /   HELO x">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>VRFY &lt;user&gt;</code>
+            <span class="cheat-desc">Check if a user exists</span>
+            <button class="copy-btn" type="button" data-copy="VRFY &lt;user&gt;" aria-label="Copy: VRFY &lt;user&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>MAIL FROM: / RCPT TO: / DATA</code>
+            <span class="cheat-desc">Send a mail by hand</span>
+            <button class="copy-btn" type="button" data-copy="MAIL FROM: / RCPT TO: / DATA" aria-label="Copy: MAIL FROM: / RCPT TO: / DATA">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap -sC -sV -p25 &lt;target&gt;</code>
+            <span class="cheat-desc">Footprint (smtp-commands script)</span>
+            <button class="copy-btn" type="button" data-copy="nmap -sC -sV -p25 &lt;target&gt;" aria-label="Copy: nmap -sC -sV -p25 &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap -p25 --script smtp-open-relay -v &lt;target&gt;</code>
+            <span class="cheat-desc">Test for an open relay</span>
+            <button class="copy-btn" type="button" data-copy="nmap -p25 --script smtp-open-relay -v &lt;target&gt;" aria-label="Copy: nmap -p25 --script smtp-open-relay -v &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>smtp-user-enum -M RCPT -U &lt;wordlist&gt; -D &lt;domain&gt; -t &lt;target&gt; -p 25</code>
+            <span class="cheat-desc">Enumerate users (RCPT mode)</span>
+            <button class="copy-btn" type="button" data-copy="smtp-user-enum -M RCPT -U &lt;wordlist&gt; -D &lt;domain&gt; -t &lt;target&gt; -p 25" aria-label="Copy: smtp-user-enum -M RCPT -U &lt;wordlist&gt; -D &lt;domain&gt; -t &lt;target&gt; -p 25">Copy</button>
+          </div>
+        </div>
+      </details>
+        <article id="content" class="prose">
+<h3 id="what-smtp-is">What SMTP is<a class="anchor" href="#what-smtp-is" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>SMTP (Simple Mail Transfer Protocol)</strong> = the protocol for <strong>sending</strong> emails across an IP network.</li>
 <li>Used in two places: between an <strong>email client → outgoing mail server</strong>, and between <strong>two mail servers</strong>.</li>
 <li>It only <em>sends</em>. To <strong>fetch/read</strong> emails you use <strong>IMAP or POP3</strong> — SMTP is usually paired with one of those.</li>
 <li>Client-server based, but note: when two servers talk, one server acts as the &quot;client.&quot;</li>
 </ul>
-<p><strong>Ports</strong></p>
+<h3 id="ports">Ports<a class="anchor" href="#ports" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Port 25</strong> — the default, classic SMTP port (server-to-server).</li>
 <li><strong>Port 587</strong> — modern port for mail from <strong>authenticated</strong> users; uses <strong>STARTTLS</strong> to upgrade a plaintext connection to encrypted mid-session.</li>
 <li><strong>Port 465</strong> — SMTP over SSL/TLS (encrypted from the start).</li>
 </ul>
-<p><strong>How a send works (basic flow)</strong></p>
+<h3 id="how-a-send-works-basic-flow">How a send works (basic flow)<a class="anchor" href="#how-a-send-works-basic-flow" aria-label="Link to this section">#</a></h3>
 <ol>
 <li>Client authenticates (username + password).</li>
 <li>Client sends the server: sender address, recipient address, email content, etc.</li>
 <li>Connection closes.</li>
 <li>The server then forwards the email on toward the next SMTP server.</li>
 </ol>
-<p><strong>The security problem</strong></p>
+<h3 id="the-security-problem">The security problem<a class="anchor" href="#the-security-problem" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Plain SMTP is clear-text</strong> — commands, data, and login credentials all travel readable over the network unless SSL/TLS is added.</li>
 <li><strong>No sender verification by default</strong> — nobody checks that the sender address is real, so senders can be <strong>faked (mail spoofing)</strong>.</li>
 </ul>
-<p><strong>The mail server components (the chain) — this is the important part</strong></p>
+<h3 id="the-mail-server-components-the-chain-this-is-the-important-p">The mail server components (the chain) — this is the important part<a class="anchor" href="#the-mail-server-components-the-chain-this-is-the-important-p" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>MUA (Mail User Agent)</strong> = the email client (e.g. Outlook). Splits the mail into a <strong>header</strong> + <strong>body</strong> and uploads it.</li>
 <li><strong>MSA (Mail Submission Agent)</strong> = checks the email&#39;s <strong>validity/origin</strong> before it&#39;s sent on. Also called a <strong>Relay server</strong>.</li>
@@ -293,28 +305,28 @@
 <li><strong>MDA (Mail Delivery Agent)</strong> = drops the final email into the <strong>recipient&#39;s mailbox</strong> (where POP3/IMAP then reads it).</li>
 <li><strong>Full chain:</strong> <code>MUA → MSA → MTA → MDA → Mailbox (POP3/IMAP)</code></li>
 </ul>
-<p><strong>The attack to remember: Open Relay</strong></p>
+<h3 id="the-attack-to-remember-open-relay">The attack to remember: Open Relay<a class="anchor" href="#the-attack-to-remember-open-relay" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>A misconfigured MSA/MTA that forwards mail for <strong>anyone</strong>, not just its own authorized users, is an <strong>open relay</strong>.</li>
 <li>Attackers abuse open relays to <strong>send mass spam with fake sender addresses</strong> and stay untraceable.</li>
 </ul>
-<p><strong>Two built-in weaknesses of SMTP</strong></p>
+<h3 id="two-built-in-weaknesses-of-smtp">Two built-in weaknesses of SMTP<a class="anchor" href="#two-built-in-weaknesses-of-smtp" aria-label="Link to this section">#</a></h3>
 <ol>
 <li><strong>No reliable delivery confirmation</strong> — the protocol technically allows it but doesn&#39;t standardize it, so you usually just get a plain English error message if it fails.</li>
 <li><strong>No sender authentication</strong> — makes spoofing and open-relay spam abuse easy.</li>
 </ol>
-<p><strong>Defenses against spoofing/spam</strong></p>
+<h3 id="defenses-against-spoofing-spam">Defenses against spoofing/spam<a class="anchor" href="#defenses-against-spoofing-spam" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>SPF (Sender Policy Framework)</strong> and <strong>DKIM (DomainKeys)</strong> — verify that mail genuinely came from who it claims. Suspicious mail gets rejected or sent to <strong>quarantine/spam</strong>.</li>
 </ul>
-<p><strong>ESMTP (the modern version)</strong></p>
+<h3 id="esmtp-the-modern-version">ESMTP (the modern version)<a class="anchor" href="#esmtp-the-modern-version" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>ESMTP (Extended SMTP)</strong> = the upgraded SMTP everyone actually uses today (when people say &quot;SMTP&quot; they usually mean ESMTP).</li>
 <li>Starts with the <strong><code>EHLO</code></strong> command (instead of old <code>HELO</code>), then <strong><code>STARTTLS</code></strong> to turn on TLS encryption.</li>
 <li>Once encrypted, authentication (e.g. <code>AUTH PLAIN</code>) can be sent safely.</li>
 </ul>
-<h2>Default Configuration :</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ cat /etc/postfix/main.cf | grep -v &quot;#&quot; | sed -r &quot;/^\s*$/d&quot;
+<h2 id="default-configuration">Default Configuration :<a class="anchor" href="#default-configuration" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> cat /etc/postfix/main.cf | grep -v &quot;#&quot; | sed -r &quot;/^\s*$/d&quot;</span>
 
 smtpd_banner = ESMTP Server 
 biff = no
@@ -335,9 +347,9 @@ smtp_bind_address = 0.0.0.0
 inet_protocols = ipv4
 smtpd_helo_restrictions = reject_invalid_hostname
 home_mailbox = /home/postfix
-</code></pre>
+</code></pre></div>
 <p>The sending and communication are also done by special commands that cause the SMTP server to do what the user requires.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Command</strong></th>
@@ -384,10 +396,10 @@ home_mailbox = /home/postfix
 <td><code>QUIT</code></td>
 <td>The client terminates the session.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>To interact with the SMTP server, we can use the <code>telnet</code> tool to initialize a TCP connection with the SMTP server. The actual initialization of the session is done with the command mentioned above, <code>HELO</code> or <code>EHLO</code>.</p>
-<h2>Telnet - HELO/EHLO</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ telnet 10.129.14.128 25
+<h2 id="telnet-helo-ehlo">Telnet - HELO/EHLO<a class="anchor" href="#telnet-helo-ehlo" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> telnet 10.129.14.128 25</span>
 
 Trying 10.129.14.128...
 Connected to 10.129.14.128.
@@ -411,10 +423,10 @@ EHLO mail1
 250-DSN
 250-SMTPUTF8
 250 CHUNKING
-</code></pre>
+</code></pre></div>
 <p>The command <code>VRFY</code> can be used to enumerate existing users on the system. However, this does not always work. Depending on how the SMTP server is configured, the SMTP server may issue <code>code 252</code> and confirm the existence of a user that does not exist on the system. A list of all SMTP response codes can be found <a href="https://serversmtp.com/smtp-error/">here</a>.</p>
-<h2>Telnet - VRFY</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ telnet 10.129.14.128 25
+<h2 id="telnet-vrfy">Telnet - VRFY<a class="anchor" href="#telnet-vrfy" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> telnet 10.129.14.128 25</span>
 
 Trying 10.129.14.128...
 Connected to 10.129.14.128.
@@ -439,12 +451,12 @@ VRFY testuser
 VRFY aaaaaaaaaaaaaaaaaaaaaaaaaaaa
 
 252 2.0.0 aaaaaaaaaaaaaaaaaaaaaaaaaaaa
-</code></pre>
+</code></pre></div>
 <p>Therefore, one should never entirely rely on the results of automatic tools. After all, they execute pre-configured commands, but none of the functions explicitly state how the administrator configures the tested server.</p>
 <p>Sometimes we may have to work through a web proxy. We can also make this web proxy connect to the SMTP server. The command that we would send would then look something like this: <code>CONNECT 10.129.14.128:25 HTTP/1.0</code></p>
 <p>All the commands we enter in the command line to send an email we know from every email client program like Thunderbird, Gmail, Outlook, and many others. We specify the <code>subject</code>, to whom the email should go, CC, BCC, and the information we want to share with others. Of course, the same works from the command line.</p>
-<h2>Send an Email</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ telnet 10.129.14.128 25
+<h2 id="send-an-email">Send an Email<a class="anchor" href="#send-an-email" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> telnet 10.129.14.128 25</span>
 
 Trying 10.129.14.128...
 Connected to 10.129.14.128.
@@ -494,20 +506,20 @@ QUIT
 
 221 2.0.0 Bye
 Connection closed by foreign host.
-</code></pre>
+</code></pre></div>
 <p>The mail header is the carrier of a large amount of interesting information in an email. Among other things, it provides information about the sender and recipient, the time of sending and arrival, the stations the email passed on its way, the content and format of the message, and the sender and recipient.</p>
 <p>Some of this information is mandatory, such as sender information and when the email was created. Other information is optional. However, the email header does not contain any information necessary for technical delivery. It is transmitted as part of the transmission protocol. Both sender and recipient can access the header of an email, although it is not visible at first glance. The structure of an email header is defined by <a href="https://datatracker.ietf.org/doc/html/rfc5322">RFC 5322</a>.</p>
-<h2>Dangerous Settings :</h2>
+<h2 id="dangerous-settings">Dangerous Settings :<a class="anchor" href="#dangerous-settings" aria-label="Link to this section">#</a></h2>
 <p>To prevent the sent emails from being filtered by spam filters and not reaching the recipient, the sender can use a relay server that the recipient trusts. It is an SMTP server that is known and verified by all others. As a rule, the sender must authenticate himself to the relay server before using it.</p>
 <p>Often, administrators have no overview of which IP ranges they have to allow. This results in a misconfiguration of the SMTP server that we will still often find in external and internal penetration tests. Therefore, they allow all IP addresses not to cause errors in the email traffic and thus not to disturb or unintentionally interrupt the communication with potential and current customers.</p>
-<h2>Open Relay Configuration</h2>
-<pre><code>mynetworks = 0.0.0.0/0
-</code></pre>
+<h2 id="open-relay-configuration">Open Relay Configuration<a class="anchor" href="#open-relay-configuration" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Output</span><button class="copy-btn" type="button">Copy</button></div><pre><code>mynetworks = 0.0.0.0/0
+</code></pre></div>
 <p>With this setting, this SMTP server can send fake emails and thus initialize communication between multiple parties. Another attack possibility would be to spoof the email and read it.</p>
-<h2>Footprinting the Service</h2>
+<h2 id="footprinting-the-service">Footprinting the Service<a class="anchor" href="#footprinting-the-service" aria-label="Link to this section">#</a></h2>
 <p>The default Nmap scripts include <code>smtp-commands</code>, which uses the <code>EHLO</code> command to list all possible commands that can be executed on the target SMTP server.</p>
-<h2>Nmap</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.14.128 -sC -sV -p25
+<h2 id="nmap">Nmap<a class="anchor" href="#nmap" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.14.128 -sC -sV -p25</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2021-09-27 17:56 CEST
 Nmap scan report for 10.129.14.128
@@ -520,10 +532,10 @@ MAC Address: 00:00:00:00:00:00 (VMware)
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 14.09 seconds
-</code></pre>
+</code></pre></div>
 <p>However, we can also use the <a href="https://nmap.org/nsedoc/scripts/smtp-open-relay.html">smtp-open-relay</a> NSE script to identify the target SMTP server as an open relay using 16 different tests. If we also print out the output of the scan in detail, we will also be able to see which tests the script is running.</p>
-<h2>Nmap - Open Relay</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.14.128 -p25 --script smtp-open-relay -v
+<h2 id="nmap-open-relay">Nmap - Open Relay<a class="anchor" href="#nmap-open-relay" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.14.128 -p25 --script smtp-open-relay -v</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2021-09-30 02:29 CEST
 NSE: Loaded 1 scripts for scanning.
@@ -572,47 +584,67 @@ Completed NSE at 02:29, 0.00s elapsed
 Read data files from: /usr/bin/../share/nmap
 Nmap done: 1 IP address (1 host up) scanned in 0.48 seconds
            Raw packets sent: 2 (72B) | Rcvd: 2 (72B)
-</code></pre>
+</code></pre></div>
 <hr>
-<h2>Automated Enumeration with smtp-user-enum</h2>
+<h2 id="automated-enumeration-with-smtp-user-enum">Automated Enumeration with smtp-user-enum<a class="anchor" href="#automated-enumeration-with-smtp-user-enum" aria-label="Link to this section">#</a></h2>
 <p>Use RCPT mode first. It is the most reliable across different server configurations. Provide the domain with -D to append it to usernames from the wordlist:</p>
-<pre><code class="language-shell">┌──(kali㉿kali)-[~]
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">┌──(kali㉿kali)-[~]
 └─$smtp-user-enum -M RCPT -U /usr/share/seclists/Usernames/top-usernames-shortlist.txt -D $DOMAIN -t $TARGET_IP -p 25
 
 [*] Trying RCPT method...
 [+] admin@company.com exists
 [+] postmaster@company.com exists
 [+] info@company.com exists
-</code></pre>
-<pre><code class="language-shell">┌──(kali㉿kali)-[~]
+</code></pre></div>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">┌──(kali㉿kali)-[~]
 └─$smtp-user-enum -M VRFY -U /usr/share/seclists/Usernames/top-usernames-shortlist.txt -t $TARGET_IP -p 25
-</code></pre>
-<pre><code class="language-shell">┌──(kali㉿kali)-[~]
+</code></pre></div>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">┌──(kali㉿kali)-[~]
 └─$smtp-user-enum -M EXPN -U /usr/share/seclists/Usernames/top-usernames-shortlist.txt -t $TARGET_IP -p 25
-</code></pre>
+</code></pre></div>
 
-    </article>
-
-  <nav class="series">
-    <p class="prompt">$ ls ~/series/footprinting-services</p>
-    <ul>
-      <li><a href="nfs.html">Footprinting NFS</a></li>
-      <li><a href="ftp.html">Footprinting FTP</a></li>
-      <li><a href="dns.html">Footprinting DNS</a></li>
-      <li class="current">Footprinting SMTP &lt;- you are here</li>
-      <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-      <li><a href="snmp.html">Footprinting SNMP</a></li>
-      <li><a href="mysql.html">Footprinting MySQL</a></li>
-      <li><a href="mssql.html">Footprinting MSSQL</a></li>
-      <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-      <li><a href="ipmi.html">Footprinting IPMI</a></li>
-      <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-      <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-    </ul>
-  </nav>
-
-  </main>
-
-  <script src="/post.js?v=f8c0f41403"></script>
+        </article>
+      <footer class="doc-foot">
+        <p class="doc-tags">Topics: <span>htb</span><span>footprinting</span><span>smtp</span><span>email</span><span>open-relay</span><span>postfix</span><span>enumeration</span></p>
+        <nav class="pager" aria-label="Footprinting Services">
+          <a class="pager-prev" href="/dns.html" rel="prev"><small>← Previous</small><span>Footprinting DNS</span></a>
+          <a class="pager-next" href="/imap-pop3.html" rel="next"><small>Next →</small><span>Footprinting IMAP / POP3</span></a>
+        </nav>
+        <details class="series-list">
+          <summary>All 12 posts in Footprinting Services</summary>
+          <ol>
+            <li><a href="/nfs.html">Footprinting NFS</a></li>
+            <li><a href="/ftp.html">Footprinting FTP</a></li>
+            <li><a href="/dns.html">Footprinting DNS</a></li>
+            <li><span aria-current="page">Footprinting SMTP</span></li>
+            <li><a href="/imap-pop3.html">Footprinting IMAP / POP3</a></li>
+            <li><a href="/snmp.html">Footprinting SNMP</a></li>
+            <li><a href="/mysql.html">Footprinting MySQL</a></li>
+            <li><a href="/mssql.html">Footprinting MSSQL</a></li>
+            <li><a href="/oracle-tns.html">Footprinting Oracle TNS</a></li>
+            <li><a href="/ipmi.html">Footprinting IPMI</a></li>
+            <li><a href="/windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
+            <li><a href="/linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+          </ol>
+        </details>
+      </footer>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
 </body>
 </html>

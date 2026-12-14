@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/api-attack-detection.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -102,189 +104,93 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body class="live-body">
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html" class="current">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html">Footprinting DNS</a></li>
-            <li><a href="smtp.html">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html">Footprinting MySQL</a></li>
-            <li><a href="mssql.html">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects">
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk">
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-live">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
-  </aside>
-  <main class="container live-page" data-live="api-attack-detection" data-repo="aymane-elouafi/Web-API-Attack-Detection-With-AI" data-visual="stream" data-ver="2026-11-21T23:56:57.671Z">
+  </header>
+  <main id="main" class="live-page" data-live="api-attack-detection" data-repo="aymane-elouafi/Web-API-Attack-Detection-With-AI" data-visual="stream" data-ver="2026-11-21T23:56:57.671Z">
 
-    <a class="back" href="/">← cd ..</a>
-
-    <header class="live-hero wide">
-      <div class="live-pill"><span class="live-dot" aria-hidden="true"></span> LIVE <span class="pill-sep"></span> synced from GitHub</div>
-      <h1 class="scramble">Web API Attack Detection with AI</h1>
-      <p class="lead">Rules, Coraza + OWASP CRS and two machine-learning models, fused into one risk score. The stream below replays real requests from the project's dataset.</p>
-      <div class="hero-stats">
-        <div class="ring" style="--p:86" role="img" aria-label="86% of the roadmap done">
-          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="ring-bg"/><circle cx="40" cy="40" r="34" class="ring-fg" stroke-dasharray="213.6" stroke-dashoffset="29.9"/></svg>
-          <b data-count="86">86</b><small>%</small>
-        </div>
-        <dl class="stat-grid">
-          <div><dt>last push</dt><dd data-ago="2026-11-21T20:41:49Z" data-push="aymane-elouafi/Web-API-Attack-Detection-With-AI">2026-11-21</dd></div>
-          <div><dt>commits</dt><dd data-count="18">18</dd></div>
-          <div><dt>files</dt><dd data-count="109">109</dd></div>
-          <div><dt>repo size</dt><dd>1.7 MB</dd></div>
-          <div><dt>milestones</dt><dd>6<span class="muted">/7</span></dd></div>
-          <div><dt>activity</dt><dd><svg class="spark" viewBox="0 0 160 34" width="160" height="34" aria-label="commits per day, last 21 days" role="img">
-  <polyline points="0,34 0.0,31.0 8.0,31.0 16.0,31.0 24.0,31.0 32.0,31.0 40.0,31.0 48.0,31.0 56.0,31.0 64.0,31.0 72.0,31.0 80.0,26.7 88.0,31.0 96.0,31.0 104.0,31.0 112.0,31.0 120.0,31.0 128.0,31.0 136.0,31.0 144.0,31.0 152.0,22.3 160.0,5.0 160,34" class="spark-fill"/><polyline points="0.0,31.0 8.0,31.0 16.0,31.0 24.0,31.0 32.0,31.0 40.0,31.0 48.0,31.0 56.0,31.0 64.0,31.0 72.0,31.0 80.0,26.7 88.0,31.0 96.0,31.0 104.0,31.0 112.0,31.0 120.0,31.0 128.0,31.0 136.0,31.0 144.0,31.0 152.0,22.3 160.0,5.0" class="spark-line"/></svg></dd></div>
-        </dl>
-      </div>
-      <div class="langbar" role="img" aria-label="languages"><i style="width:85.0%;background:#3572A5"></i><i style="width:7.1%;background:#663399"></i><i style="width:6.0%;background:#f1e05a"></i><i style="width:1.1%;background:#00ADD8"></i><i style="width:0.7%;background:#e34c26"></i></div>
-      <div class="langs"><span><b style="background:#3572A5"></b>Python 85%</span><span><b style="background:#663399"></b>CSS 7%</span><span><b style="background:#f1e05a"></b>JavaScript 6%</span><span><b style="background:#00ADD8"></b>Go 1%</span><span><b style="background:#e34c26"></b>HTML 1%</span></div>
-      <p class="repo-line"><a href="https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI" target="_blank" rel="noopener">⎇ aymane-elouafi/Web-API-Attack-Detection-With-AI</a></p>
+    <header class="live-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#projects">Projects</a></nav>
+      <p class="live-kicker"><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span><span>Synced from <a href="https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI" target="_blank" rel="noopener">aymane-elouafi/Web-API-Attack-Detection-With-AI</a></span></p>
+      <h1>Web API Attack Detection with AI</h1>
+      <p class="lede">Rules, Coraza + OWASP CRS and two machine-learning models, fused into one risk score. The stream below replays real requests from the project's dataset.</p>
+      <dl class="live-stats">
+        <div class="stat stat-wide"><dt>Roadmap</dt><dd>6 of 7 done</dd><dd class="stat-meter"><span class="meter" role="img" aria-label="6 of 7 milestones done"><i class="m-done" style="width:85.7%"></i><i class="m-wip" style="width:0.0%"></i></span></dd></div>
+        <div class="stat"><dt>Last push</dt><dd data-ago="2026-11-21T20:41:49Z" data-push="aymane-elouafi/Web-API-Attack-Detection-With-AI">21 Nov 2026</dd></div>
+        <div class="stat"><dt>Commits</dt><dd>18</dd></div>
+        <div class="stat"><dt>Files</dt><dd>109</dd></div>
+        <div class="stat"><dt>Activity, 21 days</dt><dd><svg class="spark" viewBox="0 0 120 28" width="120" height="28" role="img" aria-label="commits per day over the last 21 days"><rect x="1.0" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="6.7" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="12.4" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="18.1" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="23.9" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="29.6" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="35.3" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="41.0" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="46.7" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="52.4" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="58.1" y="23.3" width="3.7" height="4.7" rx="1"/><rect x="63.9" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="69.6" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="75.3" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="81.0" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="86.7" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="92.4" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="98.1" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="103.9" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="109.6" y="18.7" width="3.7" height="9.3" rx="1"/><rect x="115.3" y="0.0" width="3.7" height="28.0" rx="1"/></svg></dd></div>
+      </dl>
+      <div class="langs-row"><div class="langbar" role="img" aria-label="languages"><i style="width:85.0%;background:#3572A5"></i><i style="width:7.1%;background:#663399"></i><i style="width:6.0%;background:#d4b106"></i><i style="width:1.1%;background:#00ADD8"></i><i style="width:0.7%;background:#e34c26"></i></div>
+        <div class="langs"><span><b style="background:#3572A5"></b>Python 85%</span><span><b style="background:#663399"></b>CSS 7%</span><span><b style="background:#d4b106"></b>JavaScript 6%</span><span><b style="background:#00ADD8"></b>Go 1%</span><span><b style="background:#e34c26"></b>HTML 1%</span></div></div>
     </header>
 
-    <section class="viz wide viz-stream" id="viz" aria-label="Web API Attack Detection with AI live visualisation"></section>
+    <figure class="viz-frame">
+      <div class="viz viz-stream" id="viz" aria-label="Web API Attack Detection with AI live visualisation"></div>
+      
+    </figure>
 
 
-    <section class="milestones wide reveal">
-      <h2 class="section-title">Roadmap <span class="muted">· parsed live from the repo</span></h2>
+    <section class="live-section milestones" aria-labelledby="roadmap">
+      <header class="live-section-head"><h2 id="roadmap">Roadmap</h2><p>Parsed from the repo on every push.</p></header>
       <ol class="ms-track">
-        <li class="ms ms-done" style="--i:0">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">1</span>
           <span class="ms-label">Foundation</span>
           <span class="ms-detail">vulnerable demo API + labeled traffic generator</span>
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-done" style="--i:1">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">2</span>
           <span class="ms-label">Rules-based detector and the Coraza + OWASP CRS baseline</span>
           
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-done" style="--i:2">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">3</span>
           <span class="ms-label">AI</span>
           <span class="ms-detail">supervised payload classifier and unsupervised behavior model (done)</span>
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-done" style="--i:3">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">4</span>
           <span class="ms-label">Score fusion + evaluation</span>
           
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-done" style="--i:4">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">5</span>
           <span class="ms-label">Management console</span>
           
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-done" style="--i:5">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">6</span>
           <span class="ms-label">Reverse-proxy WAF gateway, training on real datasets, API schema detection</span>
           
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-todo" style="--i:6">
+        <li class="ms ms-todo">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">7</span>
           <span class="ms-label">Next</span>
@@ -294,9 +200,10 @@
       </ol>
     </section>
 
-    <section class="feed wide reveal">
+    <section class="live-section feed" aria-labelledby="commits-title">
+      <header class="live-section-head"><h2 id="commits-title">Latest commits</h2><p>Straight from GitHub, checked again every two minutes while this page is open.</p></header>
       <div class="term">
-        <div class="term-bar"><i></i><i></i><i></i><span>git log --live aymane-elouafi/Web-API-Attack-Detection-With-AI</span><span class="feed-state" id="feed-state">snapshot</span></div>
+        <div class="term-bar"><span>git log · aymane-elouafi/Web-API-Attack-Detection-With-AI</span><span class="feed-state" id="feed-state">snapshot</span></div>
         <ol class="commits" id="commits">
           <li><a href="https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/commit/d56a34ddf212babc1b44d000150e9a7b56891680" target="_blank" rel="noopener"><span class="sha">d56a34d</span><span class="msg">Create the response/honeypot settings object in the main process when running several workers (fixes the Honeypots &amp; Lea</span><time datetime="2026-11-21T20:39:43Z" data-ago="2026-11-21T20:39:43Z">2026-11-21</time></a></li>
           <li><a href="https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/commit/6303c4365da3bf36e573fb9026b41a5d99f14f3e" target="_blank" rel="noopener"><span class="sha">6303c43</span><span class="msg">Add SIEM export: JSON-lines file and CEF over UDP syslog</span><time datetime="2026-11-21T16:49:10Z" data-ago="2026-11-21T16:49:10Z">2026-11-21</time></a></li>
@@ -313,18 +220,19 @@
         </ol>
       </div>
     </section>
-    <article id="content" class="readme reveal">
-      <p class="prompt">$ cat README.md <span class="muted">(synced from aymane-elouafi/Web-API-Attack-Detection-With-AI)</span></p>
+    <section class="live-section readme-section" aria-labelledby="readme-title">
+      <header class="live-section-head"><h2 id="readme-title">README</h2><p>Synced from <a href="https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI" target="_blank" rel="noopener">aymane-elouafi/Web-API-Attack-Detection-With-AI</a>.</p></header>
+      <article id="content" class="prose readme">
 <p>A web application firewall (WAF) you can put in front of a web API, built around one idea: <strong>no single<br>detector is enough, so several are fused into one explainable risk score.</strong> Own signature rules and<br>OWASP CRS (via Coraza) catch known payloads, a payload classifier and a behavior model (both machine<br>learning) catch disguised and behavioral attacks, and an API schema detector catches structural<br>anomalies. The result runs as a reverse proxy (<code>wafgw/</code>) with a management console (<code>dashboard/</code>).<br>(AI module project.)</p>
 <h2>Architecture</h2>
-<pre><code>client -&gt; wafgw proxy -&gt; [lists, rate limit] -&gt; 5 detectors -&gt; noisy-OR fusion -&gt; allow / 403 -&gt; your app
+<div class="codeblock"><div class="code-head"><span>Output</span><button class="copy-btn" type="button">Copy</button></div><pre><code>client -&gt; wafgw proxy -&gt; [lists, rate limit] -&gt; 5 detectors -&gt; noisy-OR fusion -&gt; allow / 403 -&gt; your app
                                                     |                |
                                   rules, payload ML, behavior ML,    +--&gt; SQLite event log -&gt; admin API -&gt; console
                                   schema, exemptions
-</code></pre>
+</code></pre></div>
 <p>Diagram and a table of what each detector catches: <a href="https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener"><code>docs/ARCHITECTURE.md</code></a>.<br>Gateway API and event schema: <a href="https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/blob/main/wafgw/README.md" target="_blank" rel="noopener"><code>wafgw/README.md</code></a>.</p>
 <h2>Quick start</h2>
-<pre><code class="language-bash">python3 -m venv .venv                       # Python 3.11+
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">python3 -m venv .venv                       # Python 3.11+
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests -t .      # needs no models and no downloaded data
 
@@ -335,11 +243,11 @@ WAF_ADMIN_TOKEN=change-me .venv/bin/python -m wafgw       # proxy :8080 -&gt; :8
 
 # 2) the console (second terminal)
 WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # http://127.0.0.1:8100
-</code></pre>
+</code></pre></div>
 <p>Docker: <code>WAF_ADMIN_TOKEN=change-me docker compose up --build</code> (not built or tested yet). Without<br><code>data/external/</code> the models are trained on the synthetic demo dataset only; with it, on real data<br>(see &quot;Training on real datasets&quot;). Details of each piece are below.</p>
 <h2>Results at a glance</h2>
 <p>All numbers come from the sections below, with their caveats. Detection quality depends heavily on<br>the data: the demo dataset is synthetic, CSIC 2010 is one synthetic shop, the novel sets are small.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Test</th>
@@ -387,31 +295,31 @@ WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # http://127.0.0.1:810
 <td>-</td>
 <td>-</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h2>The detectors</h2>
 <h3>Rules detector (own WAF-style rules)</h3>
-<pre><code class="language-bash">.venv/bin/python -m detection.run_rules          # report on data/dataset.csv
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/python -m detection.run_rules          # report on data/dataset.csv
 .venv/bin/python -m unittest discover -s tests -t .   # unit tests
-</code></pre>
+</code></pre></div>
 <p>Each request gets an anomaly score (every matching rule adds points); a score of<br>5 or more is flagged. Baseline result on the default dataset (seed 42):<br>precision 100%, recall 64.7%, false-positive rate 0%. It catches injection, XSS, most<br>path traversal and most brute force, but misses every BOLA and mass-assignment request --<br>the cases that need context or behavior, which is what the AI phases target.</p>
 <p>Caveat: the rules were written by the same author as the payload generator, so<br>their recall on injection attacks is optimistic (see the held-out tests below).</p>
 <h3>Coraza + OWASP CRS baseline</h3>
 <p><a href="https://coraza.io" target="_blank" rel="noopener">Coraza</a> is an open-source, ModSecurity-compatible WAF written in Go. <code>waf/</code><br>is a small reverse proxy that runs every request through Coraza with the real OWASP Core Rule<br>Set (CRS v4, paranoia level 1, anomaly threshold 5). It runs in <strong>monitor mode</strong>: every request<br>is still forwarded to the API, and the verdict comes back as response headers<br>(<code>X-WAF-Score</code>, <code>X-WAF-Rules</code>, <code>X-WAF-Block</code>), which the generator saves as <code>waf_*</code> columns.<br>Go is not needed on the host -- it is compiled inside Docker.</p>
-<pre><code class="language-bash">docker build -t web-api-coraza:local waf/
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">docker build -t web-api-coraza:local waf/
+</code></pre></div>
 <p>Start the API (terminal 1), then the proxy (terminal 2):</p>
-<pre><code class="language-bash">.venv/bin/uvicorn target_api.app:app --host 127.0.0.1 --port 8000
-</code></pre>
-<pre><code class="language-bash">docker run -d --rm --name coraza-proxy --network host --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges -e LISTEN=127.0.0.1:8080 -e UPSTREAM=http://127.0.0.1:8000 web-api-coraza:local
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/uvicorn target_api.app:app --host 127.0.0.1 --port 8000
+</code></pre></div>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">docker run -d --rm --name coraza-proxy --network host --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges -e LISTEN=127.0.0.1:8080 -e UPSTREAM=http://127.0.0.1:8000 web-api-coraza:local
+</code></pre></div>
 <p>Generate traffic THROUGH the proxy and evaluate (stop it afterwards with <code>docker stop coraza-proxy</code>):</p>
-<pre><code class="language-bash">.venv/bin/python -m traffic.generate --seed 42 --url http://127.0.0.1:8080
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/python -m traffic.generate --seed 42 --url http://127.0.0.1:8080
 .venv/bin/python -m detection.run_rules
 .venv/bin/python -m detection.run_waf
-</code></pre>
+</code></pre></div>
 <p>Tuning that was needed (normal when putting CRS in front of a REST API): <code>PUT/PATCH/DELETE</code><br>are allowed (CRS only allows GET/HEAD/POST/OPTIONS by default), and the generator sends a<br>real <code>Host</code> name (CRS flags bare-IP Host headers). Only request rules are evaluated;<br>CRS response rules (e.g. SQL-error leakage) are not.</p>
 <p>Results on the default dataset (seed 42, 3,732 requests, 1,092 attacks):</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th></th>
@@ -438,17 +346,17 @@ WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # http://127.0.0.1:810
 <td>65.9%</td>
 <td>0</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>Coraza detects 100% of SQL injection, XSS and path traversal (including double-encoded<br>payloads, where our rules miss some) but nothing behavioral: BOLA, mass assignment and<br>brute force are invisible to CRS (our rate / failed-login rules catch 92% of brute force).<br>Both detectors miss every BOLA and mass-assignment request -- the target for the AI phase.</p>
 <p>User agents: only ~12% of injection / traversal / brute-force sessions use a noisy tool&#39;s<br>default agent (sqlmap, Nikto, Hydra), and every request in those sessions is labeled an<br>attack; other attackers use ordinary-looking agents. (With seed 42 only 9 requests, 1% of the<br>attacks, ended up with a tool agent.) The report also shows each detector without its<br>user-agent rule (it changes almost nothing). An earlier generator where most<br>attackers used sqlmap/Nikto agents let that one rule inflate Coraza&#39;s brute-force score and<br>created fake &quot;false alarms&quot;, so it was changed. The user agent must not be an ML feature.</p>
 <h3>Payload classifier (AI model #1)</h3>
 <p>Learns from labeled requests instead of hand-written rules: character n-grams of the request<br>(method, path shape with ids masked, parameter names, decoded values) plus a few numeric<br>features (length, entropy, odd-character share) into a logistic regression. It never sees the<br>client IP, user agent, attack type or variant, and it is trained only on payload attacks<br>(SQLi, XSS, traversal, mass assignment) -- BOLA and brute force are behavior, not text.</p>
-<pre><code class="language-bash">.venv/bin/python -m detection.run_ml      # 5-fold cross-validation grouped by client IP + comparison
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/python -m detection.run_ml      # 5-fold cross-validation grouped by client IP + comparison
 .venv/bin/python -m detection.run_novel   # held-out test on novel payloads
-</code></pre>
+</code></pre></div>
 <p>Same dataset: 100% recall on SQLi, XSS, traversal and mass assignment, 0 false alarms, but that<br>number is <strong>memorisation</strong>: the generator re-uses ~30 attack strings for training and testing.<br>The honest number is the held-out test (30 novel attacks, 15 harmless look-alikes; small, so<br>indicative only): payload ML catches 28/30 (93%) with 0 false alarms; own rules catch 22/30 (73%)<br>with 0. A first version learned <code>--</code> as &quot;attack&quot; and flagged &quot;a -- b&quot; and &quot;great -- would buy<br>again&quot;; adding ~45 varied harmless sentences (<code>BENIGN_TEXT</code> in <code>traffic/payloads.py</code>, different<br>from the test sentences, but written by the same author) to the training data fixed it.</p>
 <p><strong>Hard negatives, second round (real-data model).</strong> Once trained on real data (FWAF, payload lists,<br>CRS tests) the model flagged about half of punctuation-heavy harmless text, because the benign side<br>of those datasets has almost no punctuation. <code>detection/benign_text.py</code> now generates 12,000 harmless<br>texts from 38 template families (apostrophes, dashes, quotes, <code>&lt; &gt;</code>, <code>%</code>, SQL/HTML words in natural<br>use, code snippets, URLs, e-mails, accents and non-Latin scripts) as extra training rows, split by<br>template family for validation. Sample weights (x2, x4) did not help and were dropped. Blind test:<br><code>detection/harmless_set.py</code> holds 200 harmless sentences written by hand after this design was<br>frozen (no shared templates), each sent in three request shapes (<code>.venv/bin/python -m detection.run_external</code>):</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>model</th>
@@ -481,11 +389,11 @@ WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # http://127.0.0.1:810
 <td><strong>1.0%</strong></td>
 <td><strong>2/200</strong></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>The price: on held-out CSIC 2010 the classifier&#39;s recall is 19.8% (was 20.7% before any hard negatives) with 0.2% false<br>alarms, its recall on the SQLi-looking CSIC requests fell from 94.6% to 78.7%, and the<br>novel-attack set is unchanged (29/30 caught, 1/15 look-alikes flagged). The second round (prose templates, and rules<br>SQLI-1/SQLI-6 now needing the shape of a real injection: no more hits on <code>&quot;a&quot; or &quot;b&quot;</code> or <code>&#39;x&#39; -- some words</code>)<br>was written after seeing which blind sentences failed, so the 5.5% / 1.0% figures are optimistic: the blind set<br>is spent. Through the whole gateway (rules + model + schema) the same 600 requests gave 101 false alarms before and 34 after.<br>Write a fresh blind set before trusting a further improvement; keep monitor mode and exemptions for free-text routes.</p>
 <h3>Parser-style token model (added to the payload classifier)</h3>
 <p>The payload classifier is now two linear models whose probabilities are averaged: character n-grams (what the text<br>looks like) and token-class n-grams (what it is built from: <code>&#39; or 1=1 --</code> becomes <code>q K:or n = n c</code> whatever the numbers<br>or spacing, see <code>detection/tokens.py</code>). Same training data, held-out CSIC 2010, 30 novel attacks, 200-sentence harmless set:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>model</th>
@@ -528,11 +436,11 @@ WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # http://127.0.0.1:810
 <td><strong>0/15</strong></td>
 <td>4.7%</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>Putting both feature sets into ONE model was worse than either alone (SQLi 67%): the token columns pulled weight away<br>from the n-grams. The first tokenizer also had a bug the CSIC misses exposed (a balanced-string rule let one stray<br>quote swallow the injection after it). The harmless set was already spent when this was measured. Overall CSIC recall<br>stays low because most CSIC attacks are structural (no attack text): that is the schema detector&#39;s job.</p>
 <h3>Head-to-head with Coraza + CRS (the BunkerWeb / ModSecurity engine)</h3>
 <p>Held-out CSIC 2010, same requests for everyone (full table, caveats and how to reproduce: <a href="https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/blob/main/docs/BENCHMARK.md" target="_blank" rel="noopener">docs/BENCHMARK.md</a>):</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>detector</th>
@@ -565,28 +473,28 @@ WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # http://127.0.0.1:810
 <td><strong>87.4%</strong></td>
 <td><strong>0.3%</strong></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>The schema detector learns the application, which CRS cannot; without it we are only slightly ahead of CRS level 1. SQLi/XSS/traversal: ours 100%, CRS level 1 86% on SQLi.</p>
 <p>First load test (single gateway process, shared laptop): about 330 req/s and +6 ms at low load; far below enterprise WAFs. Numbers, caveats and next steps: <a href="https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener">docs/PERFORMANCE.md</a>.</p>
 <h3>Behavior model (AI model #2)</h3>
 <p>Unsupervised, no labels: for each request it summarises what that client did in the last 60 s<br>(distinct order ids, share of order requests, errors, error ratio, 404s, failed logins) and an<br>Isolation Forest scores how unusual that is. It targets what text-based detectors cannot see.</p>
-<pre><code class="language-bash">.venv/bin/python -m detection.run_behavior   # report + comparison with every other detector
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/python -m detection.run_behavior   # report + comparison with every other detector
+</code></pre></div>
 <p>Ranking quality (AUC, normal vs attack): BOLA 0.99, brute force 0.995. Flagging the 5% most<br>unusual requests (a policy choice, not tuned on labels): BOLA 50%, brute force 13%, 1 false<br>alarm. A &quot;shared object&quot; feature (another user already requested this order) raised BOLA from<br>45%. The alert budget is the only knob; trade-off (BOLA / brute force / false alarms): 5%<br>50/13/0.0%, 10% 77/42/0.5%, 15% 92/80/1.2%, 20% 97/100/4.7%. Everything together (&quot;any of<br>them&quot; at 5%): 84.5% recall, 1 false alarm. The first requests of a burst are missed (the<br>window is still empty).</p>
 <p>Improvement history: the first version used 7 generic features (BOLA AUC 0.94, brute force<br>0.98). Keeping only features that describe the attacks gave 0.99 / 0.995; adding more generic<br>ones (request count, speed, session age, distinct paths) made it worse. I compared about ten<br>feature sets using the labels, so these AUCs are slightly optimistic. Caveats: only 8 BOLA and<br>6 brute-force clients in the data, and the model is fit on the same traffic it scores (normal<br>for anomaly detection; a live system would train on earlier traffic).</p>
 <h3>API schema detection (5th detector)</h3>
 <p>Positive security: learn what a normal request to each endpoint looks like (allowed methods,<br>parameters, required fields, types, lengths, character classes) from clean traffic, or import an<br>OpenAPI file, and flag what does not fit: unknown endpoint/method/parameter, missing required<br>field, wrong type, length or charset outlier, privileged fields (<code>role</code>, <code>is_admin</code>, ...). A<br>parameter counts as normal only if seen &gt;= 5 times and in &gt;= 0.5% of that endpoint&#39;s traffic, so a<br>few attacks in the learning window do not poison it.</p>
-<pre><code class="language-bash">.venv/bin/python -m wafgw.schema_learn --openapi http://127.0.0.1:8000/openapi.json   # or --dataset / --events
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/python -m wafgw.schema_learn --openapi http://127.0.0.1:8000/openapi.json   # or --dataset / --events
 .venv/bin/python -m detection.run_schema --openapi http://127.0.0.1:8000/openapi.json
-</code></pre>
+</code></pre></div>
 <p>Held-out CSIC 2010 (learned on 4.8k normal requests, tested on 4.8k unseen normal + all 15.4k<br>anomalies): schema alone 82.5% recall / 0.1% false alarms; rules + payload ML + schema 86.7% /<br>0.3% (before: 23.9% / 0.1%). The 13.5k anomalies with no attack text: 80.5% (payload ML 9.9%). If<br>the learning window has 5% anomalies mixed in, recall drops to 76.6%; at 20%, 53.7%. Demo API<br>dataset: mass assignment 100%, 0 false alarms on 1.5k normal requests; the OpenAPI spec alone<br>flags mass assignment and unknown fields with no learning. BOLA and brute force are not claimed.<br>Caveats: CSIC is one synthetic shop (schema learning is unusually easy there); rarely visited<br>pages false-alarm as unknown endpoints; the learning window must be clean. Not done: hot reload of<br><code>schema.json</code>, repeated-parameter check, exemptions per finding kind.</p>
 <h3>Fusion and final evaluation</h3>
 <p><code>detection/fusion.py</code> turns each detector into an &quot;alert strength&quot; (0.5 = this detector alone<br>would alert: rules / Coraza score 5 of 10, payload ML p = 0.5, behavior = its alert-budget cutoff)<br>and combines them with a noisy-OR, <code>1 - prod(1 - s)</code>; risk &gt;= 0.5 is flagged. One confident<br>detector is enough, several half-convinced ones add up. The mappings are a stated policy, not<br>tuned on labels.</p>
-<pre><code class="language-bash">.venv/bin/python -m detection.run_fusion                                   # needs the four predictions_*.csv
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/python -m detection.run_fusion                                   # needs the four predictions_*.csv
 .venv/bin/python -m detection.run_fusion --waf-url http://127.0.0.1:8080   # + Coraza on the novel payloads
-</code></pre>
+</code></pre></div>
 <p>Default dataset (3,732 requests, 1,092 attacks):</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th></th>
@@ -619,15 +527,15 @@ WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # http://127.0.0.1:810
 <td><strong>84.5%</strong></td>
 <td>1 (0.0%)</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>Each detector covers a different gap: Coraza/rules/payload ML the injections, rules the<br>brute force, payload ML mass assignment, behavior ML the only BOLA hits (50%). The hybrid still<br>misses 145 BOLA and 24 brute-force requests (the start of each burst). On this data fusion<br>equals the plain union of the four flags; the noisy-OR only matters when detectors are<br>half-convinced, which the dataset rarely produces.</p>
 <p>Novel-payload test (30 unseen attacks, 15 harmless look-alikes; single requests, so no behavior<br>model; small, indicative only): own rules 22/30, 0 false alarms; payload ML 28/30, 0; Coraza+CRS<br>30/30, 1 (Coraza measured earlier, not re-run since the payload fix). Coraza is strongest on unseen injections, the hybrid&#39;s value is coverage of<br>behavior attacks, not payloads.</p>
 <h2>Reverse-proxy WAF gateway (<code>wafgw/</code>)</h2>
 <p>The detectors, packaged as a real WAF: it sits in front of your server, inspects every request<br>(own rules + stateful rate/login rules, payload ML, online behavior model, noisy-OR fusion) and<br>either forwards it or answers with a clean 403.</p>
-<pre><code class="language-bash">.venv/bin/python -m wafgw.train                      # trains models/payload.joblib + behavior.joblib
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/python -m wafgw.train                      # trains models/payload.joblib + behavior.joblib
 WAF_ADMIN_TOKEN=change-me .venv/bin/python -m wafgw  # proxy :8080 -&gt; upstream in waf.toml, admin 127.0.0.1:9000
 # or: WAF_ADMIN_TOKEN=... docker compose up --build   (gateway + demo API; image not built/tested yet)
-</code></pre>
+</code></pre></div>
 <p>Modes: <strong>monitor</strong> (forward everything, log &quot;would block&quot;) and <strong>block</strong>; IP allow/deny lists,<br>per-route overrides, token-bucket rate limit, fail-open/closed policy, scoped exemptions for false<br>positives, SQLite event log (WAL, background writer, passwords redacted), token-protected admin<br>API (documented in <code>wafgw/README.md</code>, which also holds the event schema). Measured overhead:<br>about +0.3 ms for repeated requests, +5 ms for new text (the payload model runs).<br>Not done: TLS termination (put it behind Caddy/nginx or add certs), Coraza chained in,<br>sharing state between several gateway copies, WebSockets, log rotation.</p>
 <h3>Gateway layers beyond the five detectors</h3>
 <ul>
@@ -641,23 +549,23 @@ WAF_ADMIN_TOKEN=change-me .venv/bin/python -m wafgw  # proxy :8080 -&gt; upstrea
 <p>Caveats: the demo data is all attacks against a deliberately vulnerable app, so incident<br>severities cluster high; models in the Docker image are trained on the synthetic data only<br>(copy your stronger local ones in, see the deployment guide); a fast benchmark loop from one IP<br>without cookies can itself trip the bot rhythm rules.</p>
 <h2>Management console</h2>
 <p><code>python -m dashboard</code> serves a vanilla-JS single page (no CDN, light/dark, phone width, designed<br>with the apple-design skill). The gateway token stays on the server.</p>
-<pre><code class="language-bash">WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard                    # http://127.0.0.1:8100, no login, localhost only
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard                    # http://127.0.0.1:8100, no login, localhost only
 CONSOLE_PASSWORD=... WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # with a login
-</code></pre>
+</code></pre></div>
 <p>Pages: <strong>Overview</strong> (trend, top reasons, live feed, monitor/block switch), <strong>Events</strong> (explain<br>panel: per-detector strengths, rule evidence, the n-grams that drove the ML score, offending text<br>highlighted; mark benign/attack, exempt, ban), <strong>Learning Inbox</strong> (suggested scoped exemptions with<br>simulated impact; unsafe ones cannot be approved), <strong>Policies</strong> (mode, threshold, routes, lists,<br>live preview), <strong>Simulator</strong> (replays stored events + a known-attack corpus; the server refuses a<br>change that would lose a known attack), <strong>Threats</strong> (per-client timelines), <strong>Alerts</strong><br>(Slack/Discord/webhook with dedup), <strong>Settings</strong> (policy export/import as JSON, audit log),<br><strong>Evaluation</strong> (the dataset comparison of all detectors), plus <strong>Incidents</strong>, <strong>Reports</strong>, <strong>Honeypots &amp; Leaks</strong> and bot/reputation panels on <strong>Threats</strong>. Known issue: the demo generator sends<br>requests in seconds, so the behavior detector flags ~55% of the demo traffic; a paced replay<br>would fix the demo, not the detectors.</p>
 <h2>Training on real datasets</h2>
 <p>Downloaded to <code>data/external/</code> (git-ignored; sources, sizes and licence notes in<br><code>data/external/SOURCES.md</code>): FWAF, CSIC 2010 (held out, never trained on), PayloadsAllTheThings,<br>SecLists Fuzzing, OWASP CRS regression tests. <code>detection/external_data.py</code> normalises, dedupes<br>across sources before any split and makes attack and benign text the same shape; headers are<br>never used. <code>.venv/bin/python -m detection.run_external</code> evaluates.</p>
 <p>Held-out CSIC 2010 (25k requests, threshold 0.5): old model AUC 0.64 / recall 19% / false alarms<br>0.2%; trained on everything AUC 0.63 / recall 20% / 0.2% (with the 12k hard negatives; 21% / 0.1% without); own rules recall 15%. Recall is low for<br>every detector because ~13.5k of the 15.4k CSIC anomalies are structural (renamed parameters,<br>extra path segments), not payload text. On the ~3k classifiable payload requests the models catch<br>95-100%. Catching the structural ones needs a schema / unknown-parameter check (API security), the<br>next feature. Leakage: a shape-only model (lengths, slashes, character shares) scored AUC 0.91 inside training<br>but 0.38 on CSIC, so the in-training leave-family-out cross-validation (AUC 0.99, recall 95.4%, 3.4% false alarms; harmless FWAF lines 0.6%, the 94 hand-made sentences 6.4%, CRS &quot;negative&quot; tests 50.8%) is inflated; quote CSIC only. Weak spot: held-out<br>harmless text with heavy punctuation is still flagged too often (5.5% on the 200-sentence blind set after two rounds of fixes, now spent; see<br>the payload classifier section).</p>
 <h2>Generate a dataset</h2>
 <p>Terminal 1 -- start the vulnerable API (restart it between runs for a clean state):</p>
-<pre><code class="language-bash">.venv/bin/uvicorn target_api.app:app --host 127.0.0.1 --port 8000
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/uvicorn target_api.app:app --host 127.0.0.1 --port 8000
+</code></pre></div>
 <p>Terminal 2 -- generate traffic:</p>
-<pre><code class="language-bash">.venv/bin/python -m traffic.generate --seed 42
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">.venv/bin/python -m traffic.generate --seed 42
+</code></pre></div>
 <p>Output: <code>data/dataset.csv</code> with one row per request: what the server saw<br>(method, path, query, body, user agent, status, size, time) plus the ground-truth<br><code>label</code> (0 normal / 1 attack), <code>attack_type</code> and evasion <code>variant</code>.</p>
 <h2>Layout</h2>
-<pre><code>common/seed.py          shared seed data (users, products, orders)
+<div class="codeblock"><div class="code-head"><span>Output</span><button class="copy-btn" type="button">Copy</button></div><pre><code>common/seed.py          shared seed data (users, products, orders)
 target_api/app.py       intentionally vulnerable FastAPI app (local only, fake data)
 traffic/payloads.py     attack payload catalogue (with evasion variants) + harmless text for training
 traffic/generate.py     simulates users + attackers, writes data/dataset.csv
@@ -678,7 +586,7 @@ docs/ARCHITECTURE.md    request-flow diagram and detector coverage table
 tests/                  unit tests (no models or downloaded data needed)
 data/                   demo dataset and predictions; data/external/ (git-ignored) holds real datasets
 .github/workflows/ci.yml  runs the tests on Python 3.11 and 3.12
-</code></pre>
+</code></pre></div>
 <h2>Roadmap</h2>
 <ol>
 <li>Foundation (done): vulnerable demo API + labeled traffic generator</li>
@@ -699,12 +607,26 @@ data/                   demo dataset and predictions; data/external/ (git-ignore
 <li>Claude (Anthropic) -- AI pair programmer; co-author of the commits</li>
 </ul>
 
-    </article>
+      </article>
+    </section>
 
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-  <script src="/post.js?v=f8c0f41403"></script>
-  <script src="/live.js?v=f8c0f41403"></script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
+  <script src="/live.js?v=62364b4f85"></script>
 </body>
 </html>

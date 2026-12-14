@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/recon-agent.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -101,189 +103,93 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body class="live-body">
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html" class="current">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html">Footprinting DNS</a></li>
-            <li><a href="smtp.html">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html">Footprinting MySQL</a></li>
-            <li><a href="mssql.html">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects">
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk">
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-live">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
-  </aside>
-  <main class="container live-page" data-live="recon-agent" data-repo="aymane-elouafi/AI-powered-penetration-testing-agent" data-visual="pipeline" data-ver="2026-11-11T22:34:16.005Z">
+  </header>
+  <main id="main" class="live-page" data-live="recon-agent" data-repo="aymane-elouafi/AI-powered-penetration-testing-agent" data-visual="pipeline" data-ver="2026-11-11T22:34:16.005Z">
 
-    <a class="back" href="/">← cd ..</a>
-
-    <header class="live-hero wide">
-      <div class="live-pill"><span class="live-dot" aria-hidden="true"></span> LIVE <span class="pill-sep"></span> synced from GitHub</div>
-      <h1 class="scramble">AI Pentest Agent</h1>
-      <p class="lead">An agentic recon &amp; footprinting assistant for authorized labs. A local LLM advises, rules decide, and every command runs in a locked-down Kali container. Below: a replay of a real run from the repo's test fixtures.</p>
-      <div class="hero-stats">
-        <div class="ring" style="--p:57" role="img" aria-label="57% of the roadmap done">
-          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="ring-bg"/><circle cx="40" cy="40" r="34" class="ring-fg" stroke-dasharray="213.6" stroke-dashoffset="91.9"/></svg>
-          <b data-count="57">57</b><small>%</small>
-        </div>
-        <dl class="stat-grid">
-          <div><dt>last push</dt><dd data-ago="2026-11-11T21:59:28Z" data-push="aymane-elouafi/AI-powered-penetration-testing-agent">2026-11-11</dd></div>
-          <div><dt>commits</dt><dd data-count="47">47</dd></div>
-          <div><dt>files</dt><dd data-count="61">61</dd></div>
-          <div><dt>repo size</dt><dd>424 KB</dd></div>
-          <div><dt>milestones</dt><dd>4<span class="muted">/7</span></dd></div>
-          <div><dt>activity</dt><dd><svg class="spark" viewBox="0 0 160 34" width="160" height="34" aria-label="commits per day, last 21 days" role="img">
-  <polyline points="0,34 0.0,31.0 8.0,31.0 16.0,31.0 24.0,31.0 32.0,31.0 40.0,31.0 48.0,31.0 56.0,25.4 64.0,27.3 72.0,21.7 80.0,12.4 88.0,23.6 96.0,31.0 104.0,31.0 112.0,31.0 120.0,31.0 128.0,31.0 136.0,31.0 144.0,31.0 152.0,14.3 160.0,5.0 160,34" class="spark-fill"/><polyline points="0.0,31.0 8.0,31.0 16.0,31.0 24.0,31.0 32.0,31.0 40.0,31.0 48.0,31.0 56.0,25.4 64.0,27.3 72.0,21.7 80.0,12.4 88.0,23.6 96.0,31.0 104.0,31.0 112.0,31.0 120.0,31.0 128.0,31.0 136.0,31.0 144.0,31.0 152.0,14.3 160.0,5.0" class="spark-line"/></svg></dd></div>
-        </dl>
-      </div>
-      <div class="langbar" role="img" aria-label="languages"><i style="width:86.9%;background:#3572A5"></i><i style="width:4.4%;background:#f1e05a"></i><i style="width:3.7%;background:#663399"></i><i style="width:2.3%;background:#89e051"></i><i style="width:2.1%;background:#e34c26"></i><i style="width:0.5%;background:#384d54"></i></div>
-      <div class="langs"><span><b style="background:#3572A5"></b>Python 87%</span><span><b style="background:#f1e05a"></b>JavaScript 4%</span><span><b style="background:#663399"></b>CSS 4%</span><span><b style="background:#89e051"></b>Shell 2%</span><span><b style="background:#e34c26"></b>HTML 2%</span><span><b style="background:#384d54"></b>Dockerfile 1%</span></div>
-      <p class="repo-line"><a href="https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent" target="_blank" rel="noopener">⎇ aymane-elouafi/AI-powered-penetration-testing-agent</a></p>
+    <header class="live-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#projects">Projects</a></nav>
+      <p class="live-kicker"><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span><span>Synced from <a href="https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent" target="_blank" rel="noopener">aymane-elouafi/AI-powered-penetration-testing-agent</a></span></p>
+      <h1>AI Pentest Agent</h1>
+      <p class="lede">An agentic recon &amp; footprinting assistant for authorized labs. A local LLM advises, rules decide, and every command runs in a locked-down Kali container. Below: a replay of a real run from the repo's test fixtures.</p>
+      <dl class="live-stats">
+        <div class="stat stat-wide"><dt>Roadmap</dt><dd>4 of 7 done</dd><dd class="stat-meter"><span class="meter" role="img" aria-label="4 of 7 milestones done"><i class="m-done" style="width:57.1%"></i><i class="m-wip" style="width:0.0%"></i></span></dd></div>
+        <div class="stat"><dt>Last push</dt><dd data-ago="2026-11-11T21:59:28Z" data-push="aymane-elouafi/AI-powered-penetration-testing-agent">11 Nov 2026</dd></div>
+        <div class="stat"><dt>Commits</dt><dd>47</dd></div>
+        <div class="stat"><dt>Files</dt><dd>61</dd></div>
+        <div class="stat"><dt>Activity, 21 days</dt><dd><svg class="spark" viewBox="0 0 120 28" width="120" height="28" role="img" aria-label="commits per day over the last 21 days"><rect x="1.0" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="6.7" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="12.4" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="18.1" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="23.9" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="29.6" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="35.3" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="41.0" y="22.0" width="3.7" height="6.0" rx="1"/><rect x="46.7" y="24.0" width="3.7" height="4.0" rx="1"/><rect x="52.4" y="18.0" width="3.7" height="10.0" rx="1"/><rect x="58.1" y="8.0" width="3.7" height="20.0" rx="1"/><rect x="63.9" y="20.0" width="3.7" height="8.0" rx="1"/><rect x="69.6" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="75.3" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="81.0" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="86.7" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="92.4" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="98.1" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="103.9" y="26.0" width="3.7" height="2.0" rx="1" class="zero"/><rect x="109.6" y="10.0" width="3.7" height="18.0" rx="1"/><rect x="115.3" y="0.0" width="3.7" height="28.0" rx="1"/></svg></dd></div>
+      </dl>
+      <div class="langs-row"><div class="langbar" role="img" aria-label="languages"><i style="width:86.9%;background:#3572A5"></i><i style="width:4.4%;background:#d4b106"></i><i style="width:3.7%;background:#663399"></i><i style="width:2.3%;background:#5a9e2f"></i><i style="width:2.1%;background:#e34c26"></i><i style="width:0.5%;background:#384d54"></i></div>
+        <div class="langs"><span><b style="background:#3572A5"></b>Python 87%</span><span><b style="background:#d4b106"></b>JavaScript 4%</span><span><b style="background:#663399"></b>CSS 4%</span><span><b style="background:#5a9e2f"></b>Shell 2%</span><span><b style="background:#e34c26"></b>HTML 2%</span><span><b style="background:#384d54"></b>Dockerfile 1%</span></div></div>
     </header>
 
-    <section class="viz wide viz-pipeline" id="viz" aria-label="AI Pentest Agent live visualisation"></section>
+    <figure class="viz-frame">
+      <div class="viz viz-pipeline" id="viz" aria-label="AI Pentest Agent live visualisation"></div>
+      <figcaption>How a tool call moves through the agent, then a replay of a real run from the repo's test fixtures.</figcaption>
+    </figure>
 
 
-    <section class="milestones wide reveal">
-      <h2 class="section-title">Roadmap <span class="muted">· parsed live from the repo</span></h2>
+    <section class="live-section milestones" aria-labelledby="roadmap">
+      <header class="live-section-head"><h2 id="roadmap">Roadmap</h2><p>Parsed from the repo on every push.</p></header>
       <ol class="ms-track">
-        <li class="ms ms-done" style="--i:0">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">1</span>
           <span class="ms-label">v1</span>
           <span class="ms-detail">rule-based flow, typed tools, container sandbox, CLI + web UI, Markdown report.</span>
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-done" style="--i:1">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">2</span>
           <span class="ms-label">v2</span>
           <span class="ms-detail">persistent knowledge base + web research (agent/research.py).</span>
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-done" style="--i:2">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">3</span>
           <span class="ms-label">v3</span>
           <span class="ms-detail">restricted shell (run_command) with the approval queue.</span>
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-done" style="--i:3">
+        <li class="ms ms-done">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">4</span>
           <span class="ms-label">v4</span>
           <span class="ms-detail">styled HTML reports + history page; deep per-service footprinting; host-network mode for local VMs; Metasploit exploit validation (msf_exploit, approval-gated).</span>
           <span class="ms-status">done</span>
         </li>
-        <li class="ms ms-todo" style="--i:4">
+        <li class="ms ms-todo">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">5</span>
           <span class="ms-label">cross-run experience weighting</span>
           
           <span class="ms-status">planned</span>
         </li>
-        <li class="ms ms-todo" style="--i:5">
+        <li class="ms ms-todo">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">6</span>
           <span class="ms-label">multi-host internal sweeps</span>
           
           <span class="ms-status">planned</span>
         </li>
-        <li class="ms ms-todo" style="--i:6">
+        <li class="ms ms-todo">
           <span class="ms-dot" aria-hidden="true"></span>
           <span class="ms-id">7</span>
           <span class="ms-label">benchmark scoring</span>
@@ -293,9 +199,10 @@
       </ol>
     </section>
 
-    <section class="feed wide reveal">
+    <section class="live-section feed" aria-labelledby="commits-title">
+      <header class="live-section-head"><h2 id="commits-title">Latest commits</h2><p>Straight from GitHub, checked again every two minutes while this page is open.</p></header>
       <div class="term">
-        <div class="term-bar"><i></i><i></i><i></i><span>git log --live aymane-elouafi/AI-powered-penetration-testing-agent</span><span class="feed-state" id="feed-state">snapshot</span></div>
+        <div class="term-bar"><span>git log · aymane-elouafi/AI-powered-penetration-testing-agent</span><span class="feed-state" id="feed-state">snapshot</span></div>
         <ol class="commits" id="commits">
           <li><a href="https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/992b219732b7aa20a0e270d43fcd5c8e5b95146f" target="_blank" rel="noopener"><span class="sha">992b219</span><span class="msg">docs: fix plan all done — stage 1+2 + live root shell</span><time datetime="2026-11-11T20:54:33Z" data-ago="2026-11-11T20:54:33Z">2026-11-11</time></a></li>
           <li><a href="https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/553a35ca8049959bd98d7ccc2a4914591fea73fb" target="_blank" rel="noopener"><span class="sha">553a35c</span><span class="msg">fix 13: the reasoning step questions the picture before acting</span><time datetime="2026-11-11T20:54:17Z" data-ago="2026-11-11T20:54:17Z">2026-11-11</time></a></li>
@@ -312,20 +219,21 @@
         </ol>
       </div>
     </section>
-    <article id="content" class="readme reveal">
-      <p class="prompt">$ cat README.md <span class="muted">(synced from aymane-elouafi/AI-powered-penetration-testing-agent)</span></p>
+    <section class="live-section readme-section" aria-labelledby="readme-title">
+      <header class="live-section-head"><h2 id="readme-title">README</h2><p>Synced from <a href="https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent" target="_blank" rel="noopener">aymane-elouafi/AI-powered-penetration-testing-agent</a>.</p></header>
+      <article id="content" class="prose readme">
 <p>An agentic recon &amp; footprinting assistant for <strong>authorized</strong> network pentesting<br>(HTB labs, internal/external engagements). You give it a scope; it scans in-scope<br>hosts, enumerates each service, looks up public exploits for the versions it finds,<br>and writes a report. It runs its tools inside a locked-down Kali container and uses<br>a <strong>local</strong> LLM.</p>
 <blockquote>
 <p><strong>Authorized use only.</strong> The agent refuses any target not in <code>scope.yaml</code>, and the<br>container firewall physically drops traffic to anything out of scope. It performs<br>recon and enumeration only — it does <strong>not</strong> run exploits. Exploit matches in the<br>report are leads for your own manual, authorized follow-up.</p>
 </blockquote>
 <h2>How it works</h2>
-<pre><code>Planner (rules + optional LLM advice)
+<div class="codeblock"><div class="code-head"><span>Output</span><button class="copy-btn" type="button">Copy</button></div><pre><code>Planner (rules + optional LLM advice)
   → approval gate (autonomy tier)
     → Sandbox: validate binary + scope + no shell metachars
       → Kali container (firewall = scope only)
         → parse output → state map (SQLite) → findings
           → Markdown report
-</code></pre>
+</code></pre></div>
 <p>The design is deliberately <strong>not</strong> &quot;let the model run commands&quot;. A small local model<br>(tested: a 9B on an 8 GB GPU) is not reliable enough to decide what is vulnerable, so:</p>
 <ul>
 <li><strong>Discovery, per-service enumeration and exploit lookup are rule-based</strong> — they always run.</li>
@@ -333,25 +241,25 @@
 <li><strong>Safety is structural, not prompt-based:</strong> an allowlist of binaries, scope checks on<br>every IP in every command, no shell (argv only), and a container that can&#39;t route off-scope.</li>
 </ul>
 <h2>Setup</h2>
-<pre><code class="language-bash">cd recon-agent
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">cd recon-agent
 python3 -m venv .venv &amp;&amp; . .venv/bin/activate
 pip install -r requirements.txt
 docker build -t recon-agent-kali:latest kali/      # one-time (large)
 python -m agent.cli doctor                          # check prerequisites
-</code></pre>
+</code></pre></div>
 <p>Point an OpenAI-compatible local LLM at the defaults (LM Studio on :1234), or set<br><code>RECON_LLM_URL</code> / <code>RECON_LLM_MODEL</code>. The agent runs without an LLM too (rule-based only).</p>
 <h2>Run</h2>
-<pre><code class="language-bash">cp config/scope.example.yaml config/scope.yaml      # then edit targets + authorized_by
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">cp config/scope.example.yaml config/scope.yaml      # then edit targets + authorized_by
 python -m agent.cli run --scope config/scope.yaml   # CLI, asks before gated steps
-</code></pre>
+</code></pre></div>
 <p>Web UI (start runs, watch live, approve steps, read the report):</p>
-<pre><code class="language-bash">uvicorn web.app:app --host 127.0.0.1 --port 8700
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">uvicorn web.app:app --host 127.0.0.1 --port 8700
 # open http://127.0.0.1:8700
-</code></pre>
+</code></pre></div>
 <h2>Scope file</h2>
 <p>See <a href="https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/blob/main/config/scope.example.yaml" target="_blank" rel="noopener"><code>config/scope.example.yaml</code></a>. Key fields: <code>targets</code><br>(CIDRs/IPs), <code>exclude</code>, <code>autonomy</code> (<code>low</code>/<code>medium</code>/<code>high</code> — how much runs without<br>asking; exploitation is never auto), and <code>limits</code>.</p>
 <h2>Autonomy tiers</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Tier</th>
@@ -379,7 +287,7 @@ python -m agent.cli run --scope config/scope.yaml   # CLI, asks before gated ste
 <td><code>msf_exploit</code> (validate a known vuln with Metasploit, confirm RCE)</td>
 <td><strong>always</strong> asks (approval button) — never auto</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h2>Knowledge base + web research (the &quot;brain&quot;)</h2>
 <p>Before enumerating a service the planner consults a persistent knowledge base<br>(<code>knowledge</code> table). On a miss, if research is enabled it looks the service up on the<br>web (<code>agent/research.py</code>: SearXNG → page extraction → local-embedding ranking) and<br>saves what it learns as <strong>unverified</strong>, promoting entries that actually produce<br>findings and demoting ones that don&#39;t — so the agent improves across runs. Web text is<br>untrusted: it can only <em>select</em> from a fixed technique vocabulary and is mapped to the<br>tool allow-list; it is never turned into a command. Set <code>research.offline_only: true</code><br>to disable all web access (and for reproducible benchmarks).</p>
 <h2>Restricted shell</h2>
@@ -391,14 +299,14 @@ python -m agent.cli run --scope config/scope.yaml   # CLI, asks before gated ste
 </ul>
 <p><strong>This is for authorized labs only.</strong> Exploit validation is tier <code>exploit</code>, which<br><strong>never</strong> runs automatically: every attempt waits in the approval queue (a red card in<br>the web UI) until you approve it, and only ever targets an in-scope host. The scope<br>firewall + command-level scope check still apply, so the exploit can only reach the<br>authorized target. <code>host_network: true</code> in a scope lets the container reach a VM on your<br>own machine&#39;s networks directly (firewall skipped there; scope still enforced in-tool).</p>
 <h2>Layout</h2>
-<pre><code>agent/        scope, sandbox, container, store, tools, parsers, planner, research, llm, engine, cli
+<div class="codeblock"><div class="code-head"><span>Output</span><button class="copy-btn" type="button">Copy</button></div><pre><code>agent/        scope, sandbox, container, store, tools, parsers, planner, research, llm, engine, cli
 kali/         Dockerfile + firewall.sh + entrypoint.sh (the locked-down toolbox)
 web/          FastAPI app + single-page UI
 config/       scope files
 data/         SQLite DB (state + audit log + knowledge base) + per-run raw tool output
 reports/      generated Markdown reports
 tests/        logic tests (no Docker/LLM/network): python tests/test_core.py (also test_research, test_kb, test_shell)
-</code></pre>
+</code></pre></div>
 <h2>Status</h2>
 <ul>
 <li><strong>v1</strong> — rule-based flow, typed tools, container sandbox, CLI + web UI, Markdown report.</li>
@@ -408,12 +316,26 @@ tests/        logic tests (no Docker/LLM/network): python tests/test_core.py (al
 </ul>
 <p>Planned: cross-run experience weighting, multi-host internal sweeps, benchmark scoring<br>on retired HTB boxes.</p>
 
-    </article>
+      </article>
+    </section>
 
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-  <script src="/post.js?v=f8c0f41403"></script>
-  <script src="/live.js?v=f8c0f41403"></script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
+  <script src="/live.js?v=62364b4f85"></script>
 </body>
 </html>

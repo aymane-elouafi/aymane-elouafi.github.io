@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/cloud-soc-aws.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -104,136 +106,127 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body>
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html">Footprinting DNS</a></li>
-            <li><a href="smtp.html">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html">Footprinting MySQL</a></li>
-            <li><a href="mssql.html">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects" open>
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html" class="current">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk">
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
+  </header>
+  <div class="doc-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Notes">
+    <div class="sidebar-head">
+      <span>Notes</span>
+      <button class="sidebar-close" type="button" aria-label="Close the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="sidebar-inner" aria-label="All notes">
+      <details class="nav-group nav-live" open>
+        <summary><span class="nav-num"><span class="live-dot" aria-hidden="true"></span></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
+        <ul>
+          <li><a href="/enterprise-network.html">Enterprise Network Lab</a></li>
+          <li><a href="/recon-agent.html">AI Pentest Agent</a></li>
+          <li><a href="/api-attack-detection.html">Web API Attack Detection with AI</a></li>
+        </ul>
+      </details>
+      <p class="nav-title">Methodology</p>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">01</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
+        <p class="nav-sec">Host Discovery &amp; Port Scanning</p>
+        <ul>
+          <li><a href="/nmap.html">Network Enumeration with Nmap</a></li>
+        </ul>
+        <p class="nav-sec">Service Enumeration / Footprinting</p>
+        <ul>
+          <li><a href="/nfs.html">NFS</a></li>
+          <li><a href="/ftp.html">FTP</a></li>
+          <li><a href="/dns.html">DNS</a></li>
+          <li><a href="/smtp.html">SMTP</a></li>
+          <li><a href="/imap-pop3.html">IMAP / POP3</a></li>
+          <li><a href="/snmp.html">SNMP</a></li>
+          <li><a href="/mysql.html">MySQL</a></li>
+          <li><a href="/mssql.html">MSSQL</a></li>
+          <li><a href="/oracle-tns.html">Oracle TNS</a></li>
+          <li><a href="/ipmi.html">IPMI</a></li>
+          <li><a href="/windows-remote-management.html">Windows Remote Management (RDP, WinRM, WMI)</a></li>
+          <li><a href="/linux-remote-management.html">Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">03</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
+        <p class="nav-sec">Web Exploitation</p>
+        <ul>
+          <li><a href="/wordpress.html">Hacking WordPress</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
+      <p class="nav-title">More</p>
+      <details class="nav-group" open>
+        <summary><span class="nav-num"></span><span class="nav-label">Project write-ups</span><span class="nav-count">4</span></summary>
+        <ul>
+          <li><a href="/enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
+          <li><a href="/cloud-soc-aws.html" aria-current="page">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
+          <li><a href="/proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
+          <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
+        </ul>
+      </details>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Walkthroughs</span><span class="nav-count">1</span></summary>
+        <ul>
+          <li><a href="/cap.html">Cap - HTB Walkthrough</a></li>
+        </ul>
+      </details>
+    </nav>
   </aside>
-  <main class="container post">
+  <div class="backdrop" id="backdrop" hidden></div>
+    <main id="main" class="doc">
+      <header class="doc-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#projects">Projects</a></nav>
+        <h1>Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</h1>
+        <p class="doc-dek">My end-of-year internship project at Devoteam CyberTrust: a cloud-native SOC on AWS — four attack scenarios across the cloud stack, a Wazuh detection engineered for every stage mapped to MITRE ATT&amp;CK, and an experimental AI-augmented triage layer.</p>
+        <p class="doc-meta"><time datetime="2026-06-20">20 Jun 2026</time><span>3 min read</span><span>Part 3 of 3 in Projects</span></p>
+      </header>
+      <aside class="doc-rail" aria-label="On this page">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <div class="toc-search">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="post-search" type="search" placeholder="Find in this note" aria-label="Find in this note" autocomplete="off">
+            <p id="post-search-count" class="search-count" aria-live="polite" hidden></p>
+          </div>
+          <ol class="toc-list">
+            <li class="toc-l2"><a href="#the-idea">The idea</a></li>
+            <li class="toc-l2"><a href="#the-lab">The lab</a></li>
+            <li class="toc-l2"><a href="#the-four-attack-scenarios">The four attack scenarios</a></li>
+            <li class="toc-l2"><a href="#detection-engineering">Detection engineering</a></li>
+            <li class="toc-l2"><a href="#ai-augmented-triage-experiment">AI-augmented triage (experiment)</a></li>
+            <li class="toc-l2"><a href="#tech-stack">Tech stack</a></li>
+            <li class="toc-l3"><a href="#read-the-full-report">Read the full report</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="doc-body">
 
-    <a class="back" href="/">← cd ..</a>
-
-    <span class="series-label">Projects</span>
-    <h1>Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</h1>
-    <p class="post-meta">2026-06-20 · #project #cloud-security #aws #soc #detection-engineering #purple-team #wazuh #mitre-attack</p>
-
-    <input id="post-search" class="search post-search" type="text"
-           placeholder="search in this post...  (Enter = next, Shift+Enter = previous, Esc = clear)"
-           autocomplete="off">
-    <p id="post-search-count" class="search-count" hidden></p>
-
-
-
-
-
-    <article id="content">
+        <article id="content" class="prose">
 <p>My end-of-year engineering project (IRIC, ENSA Khouribga), carried out during a two-month internship at <strong>Devoteam CyberTrust</strong>. I built a small but realistic <strong>cloud-native Security Operations Center (SOC)</strong> on AWS and took a <strong>purple-teaming</strong> approach to it: realistic attacks are simulated across the cloud stack and, in the same motion, the detections that catch them are engineered — offence and defence developed together.</p>
 <p class="pdf-actions"><a class="pdf-button" href="/files/cloud-native-soc-aws.pdf" target="_blank" rel="noopener">⬇ Download the full report — PDF, 99 pages</a></p>
 
-<h2>The idea</h2>
+<h2 id="the-idea">The idea<a class="anchor" href="#the-idea" aria-label="Link to this section">#</a></h2>
 <p>Cloud environments dissolve the single network perimeter into many trust boundaries, and the attacks that matter most abuse <strong>identity and trust</strong> rather than breach a firewall. So instead of a classic &quot;scan and patch&quot; lab, I built a deliberately vulnerable AWS environment, attacked it end to end, and engineered a detection in <strong>Wazuh</strong> for every stage — each rule mapped to <strong>MITRE ATT&amp;CK</strong>.</p>
-<h2>The lab</h2>
+<h2 id="the-lab">The lab<a class="anchor" href="#the-lab" aria-label="Link to this section">#</a></h2>
 <p>A single VPC with three subnets models three actors (a public web tier, a private workload tier, and an isolated SOC tier). The deliberately vulnerable surface includes:</p>
 <ul>
 <li>A web app (<strong>OWASP Juice Shop</strong>) behind <strong>Nginx + the ModSecurity WAF</strong> on EC2 + Docker.</li>
@@ -243,7 +236,7 @@
 <li><strong>API Gateway</strong> and <strong>SQS</strong> for application integration.</li>
 <li>Full telemetry from <strong>CloudTrail</strong> and <strong>CloudWatch Logs</strong>, shipped into a <strong>Wazuh</strong> SIEM alongside a Shuffle / Cortex / DFIR-IRIS analyst toolchain.</li>
 </ul>
-<h2>The four attack scenarios</h2>
+<h2 id="the-four-attack-scenarios">The four attack scenarios<a class="anchor" href="#the-four-attack-scenarios" aria-label="Link to this section">#</a></h2>
 <p>Each scenario is attacked step by step, and every step is caught by a detection:</p>
 <ol>
 <li><strong>Web exploitation &amp; brute force</strong> against OWASP Juice Shop — SQLi, NoSQL injection, LFI, SSRF, XSS and XXE, all surfaced through ModSecurity audit logs decoded into Wazuh.</li>
@@ -251,7 +244,7 @@
 <li><strong>Container escape → full cloud compromise</strong> — a misconfigured Docker container escapes to the host, reaches IMDS through host networking (showing that <strong>IMDSv2 alone doesn&#39;t stop a host-level attacker</strong>), and pivots into the cloud account.</li>
 <li><strong>Serverless confused-deputy identity pivot</strong> — one Lambda is tricked into using its privileged identity on behalf of the attacker; the decision is made in one function and executed in another.</li>
 </ol>
-<h2>Detection engineering</h2>
+<h2 id="detection-engineering">Detection engineering<a class="anchor" href="#detection-engineering" aria-label="Link to this section">#</a></h2>
 <p>The defensive core is the real contribution: for every attack stage, a Wazuh rule and a dedicated <strong>decoder</strong> that extracts fields from ModSecurity and AWS JSON telemetry, each mapped to the matching <strong>MITRE ATT&amp;CK</strong> technique. A few lessons that recurred:</p>
 <ul>
 <li><strong>In the cloud, identity is the perimeter</strong>, and <strong>CloudTrail</strong> is the single most valuable detection source.</li>
@@ -259,29 +252,49 @@
 <li>CloudTrail writes <strong>global-service events (IAM, STS) to <code>us-east-1</code></strong> regardless of the account&#39;s Region — ignore that Region and your detection sees nothing.</li>
 <li><strong>IMDSv2</strong> is a real improvement but does <strong>not</strong> stop a host-level attacker who reaches the metadata service through a host-networked container.</li>
 </ul>
-<h2>AI-augmented triage (experiment)</h2>
+<h2 id="ai-augmented-triage-experiment">AI-augmented triage (experiment)<a class="anchor" href="#ai-augmented-triage-experiment" aria-label="Link to this section">#</a></h2>
 <p>On top of the detections, I built an experimental triage layer: Wazuh alerts flow through <strong>Shuffle</strong> orchestration and <strong>Cortex</strong> enrichment to a <strong>local language model</strong> acting as a Tier-1 analyst, which drafts a correlated, colour-coded <strong>DFIR-IRIS</strong> case for a human — one living case per multi-stage campaign, with a grounded assessment and ATT&amp;CK mapping. It works as a proof of concept, but I deliberately present it as <strong>early work</strong>: the model isn&#39;t security-trained, uses no retrieval grounding, and reasons only over the single alert it&#39;s handed. Making it query Wazuh and investigate hosts itself would need an agentic system — with the human firmly in the loop — and is left to future work.</p>
-<h2>Tech stack</h2>
+<h2 id="tech-stack">Tech stack<a class="anchor" href="#tech-stack" aria-label="Link to this section">#</a></h2>
 <p><code>AWS</code> · <code>Wazuh</code> · <code>ModSecurity</code> · <code>CloudTrail</code> / <code>CloudWatch</code> · <code>Docker</code> · <code>OWASP Juice Shop</code> · <code>MITRE ATT&amp;CK</code> · <code>Shuffle</code> · <code>Cortex</code> · <code>DFIR-IRIS</code> · local LLM</p>
 <hr>
-<h3>Read the full report</h3>
+<h3 id="read-the-full-report">Read the full report<a class="anchor" href="#read-the-full-report" aria-label="Link to this section">#</a></h3>
 <object class="pdf-view" data="/files/cloud-native-soc-aws.pdf" type="application/pdf">
   <p>Your browser can't display the embedded PDF. <a href="/files/cloud-native-soc-aws.pdf">Download the report here</a>.</p>
 </object>
 
-    </article>
-
-  <nav class="series">
-    <p class="prompt">$ ls ~/series/projects</p>
-    <ul>
-      <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-      <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-      <li class="current">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering &lt;- you are here</li>
-    </ul>
-  </nav>
-
-  </main>
-
-  <script src="/post.js?v=f8c0f41403"></script>
+        </article>
+      <footer class="doc-foot">
+        <p class="doc-tags">Topics: <span>cloud-security</span><span>aws</span><span>soc</span><span>detection-engineering</span><span>purple-team</span><span>wazuh</span><span>mitre-attack</span></p>
+        <nav class="pager" aria-label="Projects">
+          <a class="pager-prev" href="/proxmox-ceph-vxlan.html" rel="prev"><small>← Previous</small><span>Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</span></a>
+          
+        </nav>
+        <details class="series-list">
+          <summary>All 3 posts in Projects</summary>
+          <ol>
+            <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
+            <li><a href="/proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
+            <li><span aria-current="page">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</span></li>
+          </ol>
+        </details>
+      </footer>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
 </body>
 </html>

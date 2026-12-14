@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/nfs.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -104,161 +106,168 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body>
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html" class="current">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html">Footprinting DNS</a></li>
-            <li><a href="smtp.html">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html">Footprinting MySQL</a></li>
-            <li><a href="mssql.html">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects">
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk">
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
+  </header>
+  <div class="doc-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Notes">
+    <div class="sidebar-head">
+      <span>Notes</span>
+      <button class="sidebar-close" type="button" aria-label="Close the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="sidebar-inner" aria-label="All notes">
+      <details class="nav-group nav-live" open>
+        <summary><span class="nav-num"><span class="live-dot" aria-hidden="true"></span></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
+        <ul>
+          <li><a href="/enterprise-network.html">Enterprise Network Lab</a></li>
+          <li><a href="/recon-agent.html">AI Pentest Agent</a></li>
+          <li><a href="/api-attack-detection.html">Web API Attack Detection with AI</a></li>
+        </ul>
+      </details>
+      <p class="nav-title">Methodology</p>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">01</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
+        <p class="nav-sec">Host Discovery &amp; Port Scanning</p>
+        <ul>
+          <li><a href="/nmap.html">Network Enumeration with Nmap</a></li>
+        </ul>
+        <p class="nav-sec">Service Enumeration / Footprinting</p>
+        <ul>
+          <li><a href="/nfs.html" aria-current="page">NFS</a></li>
+          <li><a href="/ftp.html">FTP</a></li>
+          <li><a href="/dns.html">DNS</a></li>
+          <li><a href="/smtp.html">SMTP</a></li>
+          <li><a href="/imap-pop3.html">IMAP / POP3</a></li>
+          <li><a href="/snmp.html">SNMP</a></li>
+          <li><a href="/mysql.html">MySQL</a></li>
+          <li><a href="/mssql.html">MSSQL</a></li>
+          <li><a href="/oracle-tns.html">Oracle TNS</a></li>
+          <li><a href="/ipmi.html">IPMI</a></li>
+          <li><a href="/windows-remote-management.html">Windows Remote Management (RDP, WinRM, WMI)</a></li>
+          <li><a href="/linux-remote-management.html">Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">03</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
+        <p class="nav-sec">Web Exploitation</p>
+        <ul>
+          <li><a href="/wordpress.html">Hacking WordPress</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
+      <p class="nav-title">More</p>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Project write-ups</span><span class="nav-count">4</span></summary>
+        <ul>
+          <li><a href="/enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
+          <li><a href="/cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
+          <li><a href="/proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
+          <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
+        </ul>
+      </details>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Walkthroughs</span><span class="nav-count">1</span></summary>
+        <ul>
+          <li><a href="/cap.html">Cap - HTB Walkthrough</a></li>
+        </ul>
+      </details>
+    </nav>
   </aside>
-  <main class="container post">
-
-    <a class="back" href="/">← cd ..</a>
-
-    <span class="series-label">Footprinting Services</span>
-    <h1>Footprinting NFS</h1>
-    <p class="post-meta">2026-10-14 · #htb #footprinting #nfs #enumeration #privesc</p>
-
-    <input id="post-search" class="search post-search" type="text"
-           placeholder="search in this post...  (Enter = next, Shift+Enter = previous, Esc = clear)"
-           autocomplete="off">
-    <p id="post-search-count" class="search-count" hidden></p>
-
-  <details class="cheatsheet">
-    <summary><span class="arrow">&#9656;</span> Cheat sheet &mdash; useful commands</summary>
-    <div class="cheat-body">
-      <div class="cheat-row">
-        <code>nmap -p111,2049 -sV -sC &lt;target&gt;</code>
-        <span>Footprint NFS / RPC</span>
-      </div>
-      <div class="cheat-row">
-        <code>nmap --script nfs* -p111,2049 &lt;target&gt;</code>
-        <span>NFS NSE scripts (ls, showmount, statfs)</span>
-      </div>
-      <div class="cheat-row">
-        <code>showmount -e &lt;target&gt;</code>
-        <span>List the exported shares</span>
-      </div>
-      <div class="cheat-row">
-        <code>mkdir t &amp;&amp; sudo mount -t nfs &lt;target&gt;:/ ./t/ -o nolock</code>
-        <span>Mount a share</span>
-      </div>
-      <div class="cheat-row">
-        <code>ls -l t/   /   ls -n t/</code>
-        <span>View owners / raw UIDs &amp; GIDs</span>
-      </div>
-      <div class="cheat-row">
-        <code>sudo umount ./t</code>
-        <span>Unmount when done</span>
-      </div>
-    </div>
-  </details>
-
-
-
-    <article id="content">
+  <div class="backdrop" id="backdrop" hidden></div>
+    <main id="main" class="doc">
+      <header class="doc-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#notes">Notes</a><span aria-hidden="true">/</span><span>Footprinting Services</span></nav>
+        <h1>Footprinting NFS</h1>
+        <p class="doc-dek">How NFS works, its dangerous settings, how to enumerate and mount shares, and abusing UID trust with a SUID shell.</p>
+        <p class="doc-meta"><time datetime="2026-10-14">14 Oct 2026</time><span>11 min read</span><span>Part 1 of 12 in Footprinting Services</span></p>
+      </header>
+      <aside class="doc-rail" aria-label="On this page">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <div class="toc-search">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="post-search" type="search" placeholder="Find in this note" aria-label="Find in this note" autocomplete="off">
+            <p id="post-search-count" class="search-count" aria-live="polite" hidden></p>
+          </div>
+          <ol class="toc-list">
+            <li class="toc-l2"><a href="#versions">Versions :</a></li>
+            <li class="toc-l3"><a href="#how-it-s-built">How it's built</a></li>
+            <li class="toc-l2"><a href="#default-configuration">Default Configuration :</a></li>
+            <li class="toc-l2"><a href="#exports-file">Exports File :</a></li>
+            <li class="toc-l2"><a href="#exportsfs">ExportsFS :</a></li>
+            <li class="toc-l2"><a href="#dangerous-settings">Dangerous Settings :</a></li>
+            <li class="toc-l2"><a href="#footprinting-the-service">Footprinting the Service :</a></li>
+            <li class="toc-l2"><a href="#show-available-nfs-shares">Show Available NFS Shares :</a></li>
+            <li class="toc-l2"><a href="#mounting-nfs-share">Mounting NFS Share :</a></li>
+            <li class="toc-l2"><a href="#list-contents-with-usernames-group-names">List Contents with Usernames &amp; Group Names :</a></li>
+            <li class="toc-l2"><a href="#list-contents-with-uids-guid">List Contents with UIDs &amp; GUID :</a></li>
+            <li class="toc-l2"><a href="#the-suid-bit">The SUID bit</a></li>
+            <li class="toc-l2"><a href="#the-goal-of-the-attack">The goal of the attack :</a></li>
+            <li class="toc-l2"><a href="#why-you-can-t-just-do-this-normally">Why you can’t just do this normally :</a></li>
+            <li class="toc-l3"><a href="#this-is-exactly-what-nfs-hands-you">This is exactly what NFS hands you :</a></li>
+            <li class="toc-l3"><a href="#so-from-your-attacker-box">So from your attacker box:</a></li>
+            <li class="toc-l2"><a href="#unmounting">Unmounting :</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="doc-body">
+      <details class="cheatsheet" open>
+        <summary><h2>Quick reference</h2><span class="cheat-count">6 commands</span></summary>
+        <div class="cheat-body">
+          <div class="cheat-row">
+            <code>nmap -p111,2049 -sV -sC &lt;target&gt;</code>
+            <span class="cheat-desc">Footprint NFS / RPC</span>
+            <button class="copy-btn" type="button" data-copy="nmap -p111,2049 -sV -sC &lt;target&gt;" aria-label="Copy: nmap -p111,2049 -sV -sC &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>nmap --script nfs* -p111,2049 &lt;target&gt;</code>
+            <span class="cheat-desc">NFS NSE scripts (ls, showmount, statfs)</span>
+            <button class="copy-btn" type="button" data-copy="nmap --script nfs* -p111,2049 &lt;target&gt;" aria-label="Copy: nmap --script nfs* -p111,2049 &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>showmount -e &lt;target&gt;</code>
+            <span class="cheat-desc">List the exported shares</span>
+            <button class="copy-btn" type="button" data-copy="showmount -e &lt;target&gt;" aria-label="Copy: showmount -e &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>mkdir t &amp;&amp; sudo mount -t nfs &lt;target&gt;:/ ./t/ -o nolock</code>
+            <span class="cheat-desc">Mount a share</span>
+            <button class="copy-btn" type="button" data-copy="mkdir t &amp;&amp; sudo mount -t nfs &lt;target&gt;:/ ./t/ -o nolock" aria-label="Copy: mkdir t &amp;&amp; sudo mount -t nfs &lt;target&gt;:/ ./t/ -o nolock">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>ls -l t/   /   ls -n t/</code>
+            <span class="cheat-desc">View owners / raw UIDs &amp; GIDs</span>
+            <button class="copy-btn" type="button" data-copy="ls -l t/   /   ls -n t/" aria-label="Copy: ls -l t/   /   ls -n t/">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>sudo umount ./t</code>
+            <span class="cheat-desc">Unmount when done</span>
+            <button class="copy-btn" type="button" data-copy="sudo umount ./t" aria-label="Copy: sudo umount ./t">Copy</button>
+          </div>
+        </div>
+      </details>
+        <article id="content" class="prose">
 <p>NFS -&gt; Network File System : is a network file system and has the same purpose as SMB.</p>
 <p>Its purpose is to access file systems over a network as if they were local. However, it uses an entirely different protocol. <a href="https://en.wikipedia.org/wiki/Network_File_System">NFS</a> is used between Linux and Unix systems. This means that NFS clients cannot communicate directly with SMB servers. NFS is an Internet standard that governs the procedures in a distributed file system. While NFS protocol version 3.0 (<code>NFSv3</code>), which has been in use for many years, authenticates the client computer, this changes with <code>NFSv4</code>. Here, as with the Windows SMB protocol, the user must authenticate.</p>
-<h2>Versions :</h2>
+<h2 id="versions">Versions :<a class="anchor" href="#versions" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>NFSv2 : old , supported by many systems and was intially operated entirely over UDP.</li>
 <li>NFSv3 : more features , variable file size , better error reporting , not fully compatible with NFSv2 clients.</li>
@@ -269,7 +278,7 @@
 <li><strong>NFSv4+ uses just one port: 2049</strong> (TCP or UDP). One port = easy to allow through firewalls.</li>
 <li>Older NFS also relies on <strong>port 111</strong> (RPC), which is the helper service that tells clients where to connect.</li>
 </ul>
-<p><strong>How it&#39;s built</strong></p>
+<h3 id="how-it-s-built">How it&#39;s built<a class="anchor" href="#how-it-s-built" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Runs on top of <strong>RPC</strong> (Remote Procedure Call) — a system for calling functions on a remote machine.</li>
 <li>Uses <strong>XDR</strong> to format data so it works the same regardless of the OS on either side.</li>
@@ -283,10 +292,10 @@
 <li><strong>Bottom line:</strong> because you can impersonate any user just by matching their UID locally, NFS (with this default auth) should only ever run inside a <strong>trusted network</strong>. For a pentester, a misconfigured NFS share is an easy way to read or write files you shouldn&#39;t.</li>
 </ul>
 <hr>
-<h2>Default Configuration :</h2>
+<h2 id="default-configuration">Default Configuration :<a class="anchor" href="#default-configuration" aria-label="Link to this section">#</a></h2>
 <p>The <code>/etc/exports</code> file contains a table of physical filesystems on an NFS server accessible by the clients. The <a href="http://manpages.ubuntu.com/manpages/trusty/man5/exports.5.html">NFS Exports Table</a> shows which options it accepts and thus indicates which options are available to us.</p>
-<h2>Exports File :</h2>
-<pre><code class="language-bash">aymane0x90@htb[/htb]$ cat /etc/exports 
+<h2 id="exports-file">Exports File :<a class="anchor" href="#exports-file" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-bash"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> cat /etc/exports </span>
 
 # /etc/exports: the access control list for filesystems which may be exported
 #               to NFS clients.  See exports(5).
@@ -297,9 +306,9 @@
 # Example for NFSv4:
 # /srv/nfs4        gss/krb5i(rw,sync,fsid=0,crossmnt,no_subtree_check)
 # /srv/nfs4/homes  gss/krb5i(rw,sync,no_subtree_check)
-</code></pre>
+</code></pre></div>
 <p>-&gt; The folder is specified and made available to others, and then the rights they will have on this NFS share are connected to a host or a subnet. Finally, additional options can be added to the hosts or subnets.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Option</strong></th>
@@ -338,18 +347,18 @@
 <td><code>root_squash</code></td>
 <td>Assigns all permissions to files of root UID/GID 0 to the UID/GID of anonymous, which prevents <code>root</code> from accessing files on an NFS mount.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>Let us create such an entry for test purposes and play around with the settings.</p>
-<h2>ExportsFS :</h2>
-<pre><code class="language-bash">root@nfs:~# echo &#39;/mnt/nfs  10.129.14.0/24(sync,no_subtree_check)&#39; &gt;&gt; /etc/exports
-root@nfs:~# systemctl restart nfs-kernel-server 
-root@nfs:~# exportfs
+<h2 id="exportsfs">ExportsFS :<a class="anchor" href="#exportsfs" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-bash"><span class="tok-prompt">root@nfs:~#</span><span class="tok-cmd"> echo &#39;/mnt/nfs  10.129.14.0/24(sync,no_subtree_check)&#39; &gt;&gt; /etc/exports</span>
+<span class="tok-prompt">root@nfs:~#</span><span class="tok-cmd"> systemctl restart nfs-kernel-server </span>
+<span class="tok-prompt">root@nfs:~#</span><span class="tok-cmd"> exportfs</span>
 
 /mnt/nfs        10.129.14.0/24
-</code></pre>
+</code></pre></div>
 <p>We have shared the folder <code>/mnt/nfs</code> to the subnet <code>10.129.14.0/24</code> with the setting shown above.<br>All hosts on the netwok can mount the NFS share and inspect the contents of the folder .</p>
-<h2>Dangerous Settings :</h2>
-<table>
+<h2 id="dangerous-settings">Dangerous Settings :<a class="anchor" href="#dangerous-settings" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Option</strong></th>
@@ -372,10 +381,10 @@ root@nfs:~# exportfs
 <td><code>no_root_squash</code></td>
 <td>All files created by root are kept with the UID/GID 0.</td>
 </tr>
-</tbody></table>
-<h2>Footprinting the Service :</h2>
+</tbody></table></div>
+<h2 id="footprinting-the-service">Footprinting the Service :<a class="anchor" href="#footprinting-the-service" aria-label="Link to this section">#</a></h2>
 <p>When footprinting NFS, the TCP ports <code>111</code> and <code>2049</code> are essential. We can also get information about the NFS service and the host via RPC.</p>
-<pre><code class="language-bash">aymane0x90@htb[/htb]$ sudo nmap 10.129.14.128 -p111,2049 -sV -sC
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-bash"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.14.128 -p111,2049 -sV -sC</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2021-09-19 17:12 CEST
 Nmap scan report for 10.129.14.128
@@ -410,12 +419,12 @@ MAC Address: 00:00:00:00:00:00 (VMware)
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 6.58 seconds
-</code></pre>
+</code></pre></div>
 <p>The <code>rpcinfo</code> NSE script retrieves a list of all currently running RPC services, their names and descriptions, and the ports they use.</p>
 <ul>
 <li>Nmap has some NSE scripts that can be used for the scans :</li>
 </ul>
-<pre><code class="language-bash">aymane0x90@htb[/htb]$ sudo nmap --script nfs* 10.129.14.128 -sV -p111,2049
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-bash"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap --script nfs* 10.129.14.128 -sV -p111,2049</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2021-09-19 17:37 CEST
 Nmap scan report for 10.129.14.128
@@ -464,19 +473,19 @@ MAC Address: 00:00:00:00:00:00 (VMware)
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 0.45 seconds
-</code></pre>
+</code></pre></div>
 <p>We can create a new empty folder to which the NFS share will be mounted. Once mounted, we can navigate it and view the contents just like our local system.</p>
-<h2>Show Available NFS Shares :</h2>
-<pre><code class="language-bash">aymane0x90@htb[/htb]$ showmount -e 10.129.14.128
+<h2 id="show-available-nfs-shares">Show Available NFS Shares :<a class="anchor" href="#show-available-nfs-shares" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-bash"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> showmount -e 10.129.14.128</span>
 
 Export list for 10.129.14.128:
 /mnt/nfs 10.129.14.0/24
-</code></pre>
-<h2>Mounting NFS Share :</h2>
-<pre><code class="language-bash">aymane0x90@htb[/htb]$ mkdir target-NFS
-aymane0x90@htb[/htb]$ sudo mount -t nfs 10.129.14.128:/ ./target-NFS/ -o nolock
-aymane0x90@htb[/htb]$ cd target-NFS
-aymane0x90@htb[/htb]$ tree .
+</code></pre></div>
+<h2 id="mounting-nfs-share">Mounting NFS Share :<a class="anchor" href="#mounting-nfs-share" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-bash"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> mkdir target-NFS</span>
+<span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo mount -t nfs 10.129.14.128:/ ./target-NFS/ -o nolock</span>
+<span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> cd target-NFS</span>
+<span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> tree .</span>
 
 .
 └── mnt
@@ -486,13 +495,13 @@ aymane0x90@htb[/htb]$ tree .
         └── nfs.share
 
 2 directories, 3 files
-</code></pre>
+</code></pre></div>
 <ul>
 <li>We will have the opportunity to access the rights and the usernames and groups to whom the shown and viewable files belong.</li>
 <li>Once we have the usernames, group names, UIDs, and GUIDs, we can create them on our system and adapt them to the NFS share to view and modify the files.</li>
 </ul>
-<h2>List Contents with Usernames &amp; Group Names :</h2>
-<pre><code class="language-bash">aymane0x90@htb[/htb]$ ls -l mnt/nfs/
+<h2 id="list-contents-with-usernames-group-names">List Contents with Usernames &amp; Group Names :<a class="anchor" href="#list-contents-with-usernames-group-names" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-bash"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> ls -l mnt/nfs/</span>
 
 total 16
 -rw-r--r-- 1 cry0l1t3 cry0l1t3 1872 Sep 25 00:55 cry0l1t3.priv
@@ -500,9 +509,9 @@ total 16
 -rw-r--r-- 1 root     root     1872 Sep 19 17:27 id_rsa
 -rw-r--r-- 1 root     root      348 Sep 19 17:28 id_rsa.pub
 -rw-r--r-- 1 root     root        0 Sep 19 17:22 nfs.share
-</code></pre>
-<h2>List Contents with UIDs &amp; GUID :</h2>
-<pre><code class="language-bash">aymane0x90@htb[/htb]$ ls -n mnt/nfs/
+</code></pre></div>
+<h2 id="list-contents-with-uids-guid">List Contents with UIDs &amp; GUID :<a class="anchor" href="#list-contents-with-uids-guid" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-bash"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> ls -n mnt/nfs/</span>
 
 total 16
 -rw-r--r-- 1 1000 1000 1872 Sep 25 00:55 cry0l1t3.priv
@@ -511,69 +520,89 @@ total 16
 -rw-r--r-- 1    0    0 1872 Sep 19 17:27 id_rsa
 -rw-r--r-- 1    0    0  348 Sep 19 17:28 id_rsa.pub
 -rw-r--r-- 1    0    0    0 Sep 19 17:22 nfs.share
-</code></pre>
+</code></pre></div>
 <ul>
 <li>if the <code>root_squash</code> option is set, we cannot edit the <code>backup.sh</code> file even as <code>root</code>.</li>
 </ul>
-<h2>The SUID bit</h2>
+<h2 id="the-suid-bit">The SUID bit<a class="anchor" href="#the-suid-bit" aria-label="Link to this section">#</a></h2>
 <p>Normally, when you run a program, it runs as you — with your user’s privileges.</p>
 <p>But a file can have a special flag called the SUID bit (Set User ID). When a program has SUID set, it runs as the file’s owner, not as the person who launched it.</p>
 <p>The classic real example is /usr/bin/passwd. Changing your password means writing to /etc/shadow, a file only root can touch. Yet a normal user can run passwd and change their password. How? passwd is SUID root — so even when you run it, it executes with root’s powers for the moment it runs. You can spot it in ls -l by the s where the owner’s x normally is:</p>
-<pre><code class="language-shell">-rwsr-xr-x 1 root root ... /usr/bin/passwd
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">-rwsr-xr-x 1 root root ... /usr/bin/passwd
    ^ that &#39;s&#39; is the SUID bit
-</code></pre>
+</code></pre></div>
 <p>So the one-line takeaway: a SUID binary owned by bob = “anyone who runs this becomes bob while it runs.”</p>
 <p>If that binary happens to be a shell, then running it drops you into a shell as bob. That’s the whole weapon.</p>
-<h2>The goal of the attack :</h2>
+<h2 id="the-goal-of-the-attack">The goal of the attack :<a class="anchor" href="#the-goal-of-the-attack" aria-label="Link to this section">#</a></h2>
 <p>You have SSH access to a target as a low-privilege user — call them user1 (you).<br>There’s another user, user2, who can read files you can’t (or it’s root — same idea).<br>You want user2’s access.</p>
 <p>Your plan: get a shell binary that is SUID user2 sitting on the target. Then you run it from your SSH session as user1, and because of the SUID bit, the shell runs as user2. Now you can read user2’s files.</p>
-<h2>Why you can’t just do this normally :</h2>
+<h2 id="why-you-can-t-just-do-this-normally">Why you can’t just do this normally :<a class="anchor" href="#why-you-can-t-just-do-this-normally" aria-label="Link to this section">#</a></h2>
 <p>As user1 on the target, you’re stuck:</p>
 <p>You can’t chown a file to user2 — only root is allowed to give files away to another user.<br>You can’t create a SUID binary owned by user2 — same reason.</p>
 <p>So locally, the attack is impossible. You need some way to plant a file on the target’s disk that’s already owned by user2 and already has SUID set.</p>
-<h3>This is exactly what NFS hands you :</h3>
+<h3 id="this-is-exactly-what-nfs-hands-you">This is exactly what NFS hands you :<a class="anchor" href="#this-is-exactly-what-nfs-hands-you" aria-label="Link to this section">#</a></h3>
 <p>Here’s where the UID/GID trust gap you just learned about pays off. The NFS share is a folder that physically lives on the target’s disk — but you’re writing to it from your own attacker machine, where you are root. And NFS just trusts whatever ownership and permissions you set from the client side.</p>
-<h3>So from your attacker box:</h3>
+<h3 id="so-from-your-attacker-box">So from your attacker box:<a class="anchor" href="#so-from-your-attacker-box" aria-label="Link to this section">#</a></h3>
 <p><strong>On the attacker machine, as root, with the NFS share mounted :</strong></p>
-<pre><code class="language-shell">cp /bin/bash /mnt/nfs/rootshell     # drop a copy of a shell onto the share
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-shell">cp /bin/bash /mnt/nfs/rootshell     # drop a copy of a shell onto the share
 chown user2 /mnt/nfs/rootshell      # make user2 the owner
 chmod u+s /mnt/nfs/rootshell        # set the SUID bit
-</code></pre>
+</code></pre></div>
 <p>Because NFS didn’t stop you, that file now sits on the target’s disk, owned by user2, with SUID set — something you could never have created from inside your SSH session.</p>
 <p>Then, back in your SSH session as user1, you run it:</p>
-<pre><code class="language-bash">/path/to/share/rootshell -p
-</code></pre>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">/path/to/share/rootshell -p
+</code></pre></div>
 <p>(-p tells bash to keep the elevated privileges instead of dropping them.) The SUID bit makes that shell run as user2, and you’ve escalated.</p>
 <blockquote>
 <p><strong>The chain in one view :</strong><br>1- SSH into the target as low-priv user1.<br>2- From your attacker box (where you’re root), write a shell to the NFS share.<br>3- chown it to user2 and set SUID — NFS lets you because it trusts your client-side identity.<br>4- The file lands on the target’s disk with those exact properties.<br>5- Back in the SSH session, user1 runs it → the shell runs as user2 → access gained.</p>
 </blockquote>
-<h2>Unmounting :</h2>
-<pre><code class="language-bash">aymane0x90@htb[/htb]$ cd ..
-aymane0x90@htb[/htb]$ sudo umount ./target-NFS
-</code></pre>
+<h2 id="unmounting">Unmounting :<a class="anchor" href="#unmounting" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-bash"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> cd ..</span>
+<span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo umount ./target-NFS</span>
+</code></pre></div>
 
-    </article>
-
-  <nav class="series">
-    <p class="prompt">$ ls ~/series/footprinting-services</p>
-    <ul>
-      <li class="current">Footprinting NFS &lt;- you are here</li>
-      <li><a href="ftp.html">Footprinting FTP</a></li>
-      <li><a href="dns.html">Footprinting DNS</a></li>
-      <li><a href="smtp.html">Footprinting SMTP</a></li>
-      <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-      <li><a href="snmp.html">Footprinting SNMP</a></li>
-      <li><a href="mysql.html">Footprinting MySQL</a></li>
-      <li><a href="mssql.html">Footprinting MSSQL</a></li>
-      <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-      <li><a href="ipmi.html">Footprinting IPMI</a></li>
-      <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-      <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-    </ul>
-  </nav>
-
-  </main>
-
-  <script src="/post.js?v=f8c0f41403"></script>
+        </article>
+      <footer class="doc-foot">
+        <p class="doc-tags">Topics: <span>htb</span><span>footprinting</span><span>nfs</span><span>enumeration</span><span>privesc</span></p>
+        <nav class="pager" aria-label="Footprinting Services">
+          <span></span>
+          <a class="pager-next" href="/ftp.html" rel="next"><small>Next →</small><span>Footprinting FTP</span></a>
+        </nav>
+        <details class="series-list">
+          <summary>All 12 posts in Footprinting Services</summary>
+          <ol>
+            <li><span aria-current="page">Footprinting NFS</span></li>
+            <li><a href="/ftp.html">Footprinting FTP</a></li>
+            <li><a href="/dns.html">Footprinting DNS</a></li>
+            <li><a href="/smtp.html">Footprinting SMTP</a></li>
+            <li><a href="/imap-pop3.html">Footprinting IMAP / POP3</a></li>
+            <li><a href="/snmp.html">Footprinting SNMP</a></li>
+            <li><a href="/mysql.html">Footprinting MySQL</a></li>
+            <li><a href="/mssql.html">Footprinting MSSQL</a></li>
+            <li><a href="/oracle-tns.html">Footprinting Oracle TNS</a></li>
+            <li><a href="/ipmi.html">Footprinting IPMI</a></li>
+            <li><a href="/windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
+            <li><a href="/linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+          </ol>
+        </details>
+      </footer>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
 </body>
 </html>

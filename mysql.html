@@ -25,6 +25,8 @@
   <meta name="author" content="Aymane Elouafi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="P6WC3YGSehH9r2o-Lon_-tKZGpFiOWJjHD41vtJqLsk">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://aymaneelouafi.me/mysql.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -104,169 +106,168 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=f8c0f41403">
-  <script defer src="/menu.js?v=f8c0f41403"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=62364b4f85">
+  <script defer src="/menu.js?v=62364b4f85"></script>
 </head>
-<body>
-  <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="topbar">
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰ menu</button>
-    <a class="topbar-home" href="/">~/aymane</a>
-  </div>
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-inner">
-      <p class="sidebar-title">// methodology &amp; notes</p>
-    <details class="nav-phase nav-live" open>
-      <summary><span class="nav-num"><i class="live-dot" aria-hidden="true"></i></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-network.html">Enterprise Network Lab</a></li>
-          <li><a href="recon-agent.html">AI Pentest Agent</a></li>
-          <li><a href="api-attack-detection.html">Web API Attack Detection with AI</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">1</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
-        <div class="nav-section">
-          <span class="nav-sec-title">Host Discovery &amp; Port Scanning</span>
-          <ul>
-            <li><a href="nmap.html">Network Enumeration with Nmap</a></li>
-          </ul>
-        </div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Service Enumeration / Footprinting</span>
-          <ul>
-            <li><a href="nfs.html">Footprinting NFS</a></li>
-            <li><a href="ftp.html">Footprinting FTP</a></li>
-            <li><a href="dns.html">Footprinting DNS</a></li>
-            <li><a href="smtp.html">Footprinting SMTP</a></li>
-            <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-            <li><a href="snmp.html">Footprinting SNMP</a></li>
-            <li><a href="mysql.html" class="current">Footprinting MySQL</a></li>
-            <li><a href="mssql.html">Footprinting MSSQL</a></li>
-            <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-            <li><a href="ipmi.html">Footprinting IPMI</a></li>
-            <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-            <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Recon<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">2</span><span class="nav-label">Vulnerability Assessment</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Known Vulnerabilities (version → CVE)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Web Vulnerabilities<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Misconfigurations &amp; Default Credentials<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase" open>
-      <summary><span class="nav-num">3</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Service / Network Exploitation<em>soon</em></span></div>
-        <div class="nav-section">
-          <span class="nav-sec-title">Web Exploitation</span>
-          <ul>
-            <li><a href="wordpress.html">Hacking WordPress</a></li>
-          </ul>
-        </div>
-        <div class="nav-section empty"><span class="nav-sec-title">Password Attacks<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">4</span><span class="nav-label">Post-Exploitation</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Local Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Privilege Escalation (Linux / Windows)<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Looting &amp; Credential Hunting<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">5</span><span class="nav-label">Lateral Movement</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">Pivoting &amp; Tunneling<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Credential Reuse &amp; Pass-the-Hash<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase">
-      <summary><span class="nav-num">6</span><span class="nav-label">Active Directory</span></summary>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Enumeration<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">AD Attacks<em>soon</em></span></div>
-        <div class="nav-section empty"><span class="nav-sec-title">Domain Dominance &amp; Lateral Movement<em>soon</em></span></div>
-    </details>
-    <details class="nav-phase nav-projects">
-      <summary><span class="nav-num">▣</span><span class="nav-label">Projects</span><span class="nav-count">4</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
-          <li><a href="cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
-          <li><a href="proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
-          <li><a href="proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="nav-phase nav-walk">
-      <summary><span class="nav-num">★</span><span class="nav-label">HTB Walkthroughs</span><span class="nav-count">1</span></summary>
-      <div class="nav-section">
-        <ul>
-          <li><a href="cap.html">Cap - HTB Walkthrough</a></li>
-        </ul>
-      </div>
-    </details>
+<body class="page-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg><span>Aymane Elouafi</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#notes">Notes</a>
+        <a class="ext" href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
+  </header>
+  <div class="doc-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Notes">
+    <div class="sidebar-head">
+      <span>Notes</span>
+      <button class="sidebar-close" type="button" aria-label="Close the notes menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="sidebar-inner" aria-label="All notes">
+      <details class="nav-group nav-live" open>
+        <summary><span class="nav-num"><span class="live-dot" aria-hidden="true"></span></span><span class="nav-label">Live projects</span><span class="nav-count">3</span></summary>
+        <ul>
+          <li><a href="/enterprise-network.html">Enterprise Network Lab</a></li>
+          <li><a href="/recon-agent.html">AI Pentest Agent</a></li>
+          <li><a href="/api-attack-detection.html">Web API Attack Detection with AI</a></li>
+        </ul>
+      </details>
+      <p class="nav-title">Methodology</p>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">01</span><span class="nav-label">Information Gathering</span><span class="nav-count">13</span></summary>
+        <p class="nav-sec">Host Discovery &amp; Port Scanning</p>
+        <ul>
+          <li><a href="/nmap.html">Network Enumeration with Nmap</a></li>
+        </ul>
+        <p class="nav-sec">Service Enumeration / Footprinting</p>
+        <ul>
+          <li><a href="/nfs.html">NFS</a></li>
+          <li><a href="/ftp.html">FTP</a></li>
+          <li><a href="/dns.html">DNS</a></li>
+          <li><a href="/smtp.html">SMTP</a></li>
+          <li><a href="/imap-pop3.html">IMAP / POP3</a></li>
+          <li><a href="/snmp.html">SNMP</a></li>
+          <li><a href="/mysql.html" aria-current="page">MySQL</a></li>
+          <li><a href="/mssql.html">MSSQL</a></li>
+          <li><a href="/oracle-tns.html">Oracle TNS</a></li>
+          <li><a href="/ipmi.html">IPMI</a></li>
+          <li><a href="/windows-remote-management.html">Windows Remote Management (RDP, WinRM, WMI)</a></li>
+          <li><a href="/linux-remote-management.html">Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">02</span><span class="nav-label">Vulnerability Assessment</span><span class="nav-soon">soon</span></div>
+      <details class="nav-group" open>
+        <summary><span class="nav-num">03</span><span class="nav-label">Exploitation</span><span class="nav-count">1</span></summary>
+        <p class="nav-sec">Web Exploitation</p>
+        <ul>
+          <li><a href="/wordpress.html">Hacking WordPress</a></li>
+        </ul>
+      </details>
+      <div class="nav-group nav-empty"><span class="nav-num">04</span><span class="nav-label">Post-Exploitation</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">05</span><span class="nav-label">Lateral Movement</span><span class="nav-soon">soon</span></div>
+      <div class="nav-group nav-empty"><span class="nav-num">06</span><span class="nav-label">Active Directory</span><span class="nav-soon">soon</span></div>
+      <p class="nav-title">More</p>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Project write-ups</span><span class="nav-count">4</span></summary>
+        <ul>
+          <li><a href="/enterprise-lab-part1.html">Enterprise Lab, Part 1 — pfSense, VLANs, a DMZ and a Suricata IDS</a></li>
+          <li><a href="/cloud-soc-aws.html">Cloud-Native SOC on AWS — Purple Teaming &amp; Detection Engineering</a></li>
+          <li><a href="/proxmox-ceph-vxlan.html">Hyper-Converged Proxmox Cluster — Ceph, VXLAN &amp; Grafana</a></li>
+          <li><a href="/proxmox-ha-cluster.html">High-Availability Proxmox VE Cluster with Shared NAS</a></li>
+        </ul>
+      </details>
+      <details class="nav-group">
+        <summary><span class="nav-num"></span><span class="nav-label">Walkthroughs</span><span class="nav-count">1</span></summary>
+        <ul>
+          <li><a href="/cap.html">Cap - HTB Walkthrough</a></li>
+        </ul>
+      </details>
+    </nav>
   </aside>
-  <main class="container post">
-
-    <a class="back" href="/">← cd ..</a>
-
-    <span class="series-label">Footprinting Services</span>
-    <h1>Footprinting MySQL</h1>
-    <p class="post-meta">2026-10-24 · #htb #footprinting #mysql #mariadb #database #sql #enumeration</p>
-
-    <input id="post-search" class="search post-search" type="text"
-           placeholder="search in this post...  (Enter = next, Shift+Enter = previous, Esc = clear)"
-           autocomplete="off">
-    <p id="post-search-count" class="search-count" hidden></p>
-
-  <details class="cheatsheet">
-    <summary><span class="arrow">&#9656;</span> Cheat sheet &mdash; useful commands</summary>
-    <div class="cheat-body">
-      <div class="cheat-row">
-        <code>nmap -sV -sC -p3306 --script mysql* &lt;target&gt;</code>
-        <span>Footprint MySQL (info, users, empty password)</span>
-      </div>
-      <div class="cheat-row">
-        <code>mysql -u root -h &lt;target&gt;</code>
-        <span>Try connecting with no password</span>
-      </div>
-      <div class="cheat-row">
-        <code>mysql -u &lt;user&gt; -p&lt;password&gt; -h &lt;target&gt;</code>
-        <span>Connect (no space after -p)</span>
-      </div>
-      <div class="cheat-row">
-        <code>show databases;</code>
-        <span>List all databases</span>
-      </div>
-      <div class="cheat-row">
-        <code>use &lt;db&gt;;  show tables;</code>
-        <span>Pick a database, list its tables</span>
-      </div>
-      <div class="cheat-row">
-        <code>show columns from &lt;table&gt;;</code>
-        <span>List a table's columns</span>
-      </div>
-      <div class="cheat-row">
-        <code>select * from &lt;table&gt;;</code>
-        <span>Dump a table</span>
-      </div>
-    </div>
-  </details>
-
-
-
-    <article id="content">
+  <div class="backdrop" id="backdrop" hidden></div>
+    <main id="main" class="doc">
+      <header class="doc-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#notes">Notes</a><span aria-hidden="true">/</span><span>Footprinting Services</span></nav>
+        <h1>Footprinting MySQL</h1>
+        <p class="doc-dek">MySQL/MariaDB basics, default config and dangerous settings, scanning port 3306 with Nmap scripts, logging in and navigating databases and tables.</p>
+        <p class="doc-meta"><time datetime="2026-10-24">24 Oct 2026</time><span>9 min read</span><span>Part 7 of 12 in Footprinting Services</span></p>
+      </header>
+      <aside class="doc-rail" aria-label="On this page">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <div class="toc-search">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="post-search" type="search" placeholder="Find in this note" aria-label="Find in this note" autocomplete="off">
+            <p id="post-search-count" class="search-count" aria-live="polite" hidden></p>
+          </div>
+          <ol class="toc-list">
+            <li class="toc-l2"><a href="#mysql-clients">MySQL Clients</a></li>
+            <li class="toc-l2"><a href="#mysql-databases">MySQL Databases</a></li>
+            <li class="toc-l2"><a href="#mysql-commands">MySQL Commands</a></li>
+            <li class="toc-l2"><a href="#default-configuration">Default Configuration</a></li>
+            <li class="toc-l2"><a href="#dangerous-settings">Dangerous Settings</a></li>
+            <li class="toc-l2"><a href="#footprinting-the-service">Footprinting the Service</a></li>
+            <li class="toc-l2"><a href="#scanning-mysql-server">Scanning MySQL Server</a></li>
+            <li class="toc-l2"><a href="#interaction-with-the-mysql-server">Interaction with the MySQL Server</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="doc-body">
+      <details class="cheatsheet" open>
+        <summary><h2>Quick reference</h2><span class="cheat-count">7 commands</span></summary>
+        <div class="cheat-body">
+          <div class="cheat-row">
+            <code>nmap -sV -sC -p3306 --script mysql* &lt;target&gt;</code>
+            <span class="cheat-desc">Footprint MySQL (info, users, empty password)</span>
+            <button class="copy-btn" type="button" data-copy="nmap -sV -sC -p3306 --script mysql* &lt;target&gt;" aria-label="Copy: nmap -sV -sC -p3306 --script mysql* &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>mysql -u root -h &lt;target&gt;</code>
+            <span class="cheat-desc">Try connecting with no password</span>
+            <button class="copy-btn" type="button" data-copy="mysql -u root -h &lt;target&gt;" aria-label="Copy: mysql -u root -h &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>mysql -u &lt;user&gt; -p&lt;password&gt; -h &lt;target&gt;</code>
+            <span class="cheat-desc">Connect (no space after -p)</span>
+            <button class="copy-btn" type="button" data-copy="mysql -u &lt;user&gt; -p&lt;password&gt; -h &lt;target&gt;" aria-label="Copy: mysql -u &lt;user&gt; -p&lt;password&gt; -h &lt;target&gt;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>show databases;</code>
+            <span class="cheat-desc">List all databases</span>
+            <button class="copy-btn" type="button" data-copy="show databases;" aria-label="Copy: show databases;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>use &lt;db&gt;;  show tables;</code>
+            <span class="cheat-desc">Pick a database, list its tables</span>
+            <button class="copy-btn" type="button" data-copy="use &lt;db&gt;;  show tables;" aria-label="Copy: use &lt;db&gt;;  show tables;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>show columns from &lt;table&gt;;</code>
+            <span class="cheat-desc">List a table's columns</span>
+            <button class="copy-btn" type="button" data-copy="show columns from &lt;table&gt;;" aria-label="Copy: show columns from &lt;table&gt;;">Copy</button>
+          </div>
+          <div class="cheat-row">
+            <code>select * from &lt;table&gt;;</code>
+            <span class="cheat-desc">Dump a table</span>
+            <button class="copy-btn" type="button" data-copy="select * from &lt;table&gt;;" aria-label="Copy: select * from &lt;table&gt;;">Copy</button>
+          </div>
+        </div>
+      </details>
+        <article id="content" class="prose">
 <p><code>MySQL</code> is an open-source SQL relational database management system developed and supported by Oracle. A database is simply a structured collection of data organized for easy use and retrieval. The database system can quickly process large amounts of data with high performance. Within the database, data storage is done in a manner to take up as little space as possible. The database is controlled using the <a href="https://www.w3schools.com/sql/sql_intro.asp">SQL database language</a>. MySQL works according to the <code>client-server principle</code> and consists of a MySQL server and one or more MySQL clients. The MySQL server is the actual database management system. It takes care of data storage and distribution. The data is stored in tables with different columns, rows, and data types. These databases are often exported or backed up as a single <code>.sql</code> file, for example <code>wordpress.sql</code>.</p>
-<h2>MySQL Clients</h2>
+<h2 id="mysql-clients">MySQL Clients<a class="anchor" href="#mysql-clients" aria-label="Link to this section">#</a></h2>
 <p>The MySQL clients can retrieve and edit the data using structured queries to the database engine. Inserting, deleting, modifying, and retrieving data, is done using the SQL database language. Therefore, MySQL is suitable for managing many different databases to which clients can send multiple queries simultaneously. Depending on the use of the database, access is possible via an internal network or the public Internet.</p>
 <p>One of the best examples of database usage is the CMS WordPress. WordPress stores all created posts, usernames, and passwords in their own database, which is only accessible from the localhost. However, there are database structures that are distributed across multiple servers also.</p>
-<h2>MySQL Databases</h2>
+<h2 id="mysql-databases">MySQL Databases<a class="anchor" href="#mysql-databases" aria-label="Link to this section">#</a></h2>
 <p>MySQL is ideally suited for applications such as <code>dynamic websites</code>, where efficient syntax and high response speed are essential. It is often combined with a Linux OS, PHP, and an Apache web server and is also known in this combination as <a href="https://en.wikipedia.org/wiki/LAMP_(software_bundle)">LAMP</a> (Linux, Apache, MySQL, PHP), or when using Nginx, as <a href="https://lemp.io/">LEMP</a>. In a web hosting with MySQL database, this serves as a central instance in which content required by PHP scripts is stored. Among these are:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th></th>
@@ -299,16 +300,16 @@
 <td>Specific contents</td>
 <td>Values</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>Sensitive data such as passwords can be stored in their plain-text form by MySQL; however, they are generally encrypted beforehand by the PHP scripts using secure methods such as <a href="https://en.citizendium.org/wiki/One-way_encryption">One-Way-Encryption</a>.</p>
-<h2>MySQL Commands</h2>
+<h2 id="mysql-commands">MySQL Commands<a class="anchor" href="#mysql-commands" aria-label="Link to this section">#</a></h2>
 <p>A MySQL database translates the commands internally into executable code and performs the requested actions. The web application informs the user if an error occurs during processing, which various <code>SQL injections</code> can provoke. Often, these error descriptions contain important information and confirm, among other things, that the web application interacts with the database in a different way than the developers intended.</p>
 <p>The web application sends the generated information back to the client if the data is processed correctly. This information can be the data extracts from a table or records needed for further processing with logins, search functions, etc. SQL commands can display, modify, add or delete rows in tables. In addition, SQL can also change the structure of tables, create or delete relationships and indexes, and manage users.</p>
 <p><code>MariaDB</code>, which is often connected with MySQL, is a fork of the original MySQL code. This is because the chief developer of MySQL left the company <code>MySQL AB</code> after it was acquired by <code>Oracle</code> and developed another open-source SQL database management system based on the source code of MySQL and called it MariaDB.</p>
-<h2>Default Configuration</h2>
+<h2 id="default-configuration">Default Configuration<a class="anchor" href="#default-configuration" aria-label="Link to this section">#</a></h2>
 <p>The management of SQL databases and their configurations is a vast topic. It is so large that entire professions, such as <code>database administrator</code>, deal with almost nothing but databases. These structures become very large quickly, and their planning can become complicated. Among other things, DB management is a core competency for <code>software developers</code> but also <code>information security analysts</code>.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo apt install mysql-server -y
-aymane0x90@htb[/htb]$ cat /etc/mysql/mysql.conf.d/mysqld.cnf | grep -v &quot;#&quot; | sed -r &#39;/^\s*$/d&#39;
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo apt install mysql-server -y</span>
+<span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> cat /etc/mysql/mysql.conf.d/mysqld.cnf | grep -v &quot;#&quot; | sed -r &#39;/^\s*$/d&#39;</span>
 
 [client]
 port        = 3306
@@ -335,10 +336,10 @@ explicit_defaults_for_timestamp
 symbolic-links=0
 
 !includedir /etc/mysql/conf.d/
-</code></pre>
-<h2>Dangerous Settings</h2>
+</code></pre></div>
+<h2 id="dangerous-settings">Dangerous Settings<a class="anchor" href="#dangerous-settings" aria-label="Link to this section">#</a></h2>
 <p>The main options that are security-relevant are:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Settings</strong></th>
@@ -369,13 +370,13 @@ symbolic-links=0
 <td><code>secure_file_priv</code></td>
 <td>This variable is used to limit the effect of data import and export operations.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>The settings <code>user</code>, <code>password</code>, and <code>admin_address</code> are security-relevant because the entries are made in plain text. Often, the rights for the configuration file of the MySQL server are not assigned correctly. If we get another way to read files or even a shell, we can see the file and the username and password for the MySQL server. Suppose there are no other security measures to prevent unauthorized access. In that case, the entire database and all the existing customers&#39; information, email addresses, passwords, and personal data can be viewed and even edited.</p>
 <p>The <code>debug</code> and <code>sql_warnings</code> settings provide verbose information output in case of errors, which are essential for the administrator but should not be seen by others. This information often contains sensitive content, which could be detected by trial and error to identify further attack possibilities. These error messages are often displayed directly on web applications. Accordingly, the SQL injections could be manipulated even to have the MySQL server execute system commands.</p>
-<h2>Footprinting the Service</h2>
+<h2 id="footprinting-the-service">Footprinting the Service<a class="anchor" href="#footprinting-the-service" aria-label="Link to this section">#</a></h2>
 <p>There are many reasons why a MySQL server could be accessed from an external network. Nevertheless, it is far from being one of the best practices, and we can always find databases that we can reach. Often, these settings were only meant to be temporary but were forgotten by the administrators. This server setup could also be used as a workaround due to a technical problem. Usually, the MySQL server runs on <code>TCP port 3306</code>, and we can scan this port with <code>Nmap</code> to get more detailed information.</p>
-<h2>Scanning MySQL Server</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ sudo nmap 10.129.14.128 -sV -sC -p3306 --script mysql*
+<h2 id="scanning-mysql-server">Scanning MySQL Server<a class="anchor" href="#scanning-mysql-server" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> sudo nmap 10.129.14.128 -sV -sC -p3306 --script mysql*</span>
 
 Starting Nmap 7.80 ( https://nmap.org ) at 2021-09-21 00:53 CEST
 Nmap scan report for 10.129.14.128
@@ -419,15 +420,15 @@ MAC Address: 00:00:00:00:00:00 (VMware)
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 11.21 seconds
-</code></pre>
+</code></pre></div>
 <p>As with all our scans, we must be careful with the results and manually confirm the information obtained because some of the information might turn out to be a false-positive. This scan above is an excellent example of this, as we know for a fact that the target MySQL server does not use an empty password for the user <code>root</code>, but a fixed password. We can test this with the following command:</p>
-<h2>Interaction with the MySQL Server</h2>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ mysql -u root -h 10.129.14.132
+<h2 id="interaction-with-the-mysql-server">Interaction with the MySQL Server<a class="anchor" href="#interaction-with-the-mysql-server" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> mysql -u root -h 10.129.14.132</span>
 
 ERROR 1045 (28000): Access denied for user &#39;root&#39;@&#39;10.129.14.1&#39; (using password: NO)
-</code></pre>
+</code></pre></div>
 <p>For example, if we use a password that we have guessed or found through our research, we will be able to log in to the MySQL server and execute some commands.</p>
-<pre><code class="language-shell">aymane0x90@htb[/htb]$ mysql -u root -pP4SSw0rd -h 10.129.14.128
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">aymane0x90@htb[/htb]$</span><span class="tok-cmd"> mysql -u root -pP4SSw0rd -h 10.129.14.128</span>
 
 Welcome to the MariaDB monitor.  Commands end with ; or \g.
 Your MySQL connection id is 150165
@@ -470,10 +471,10 @@ MySQL [mysql]&gt; show tables;
 | user                                                 |
 +------------------------------------------------------+
 37 rows in set (0.002 sec)
-</code></pre>
+</code></pre></div>
 <p>If we look at the existing databases, we will see several already exist. The most important databases for the MySQL server are the <code>system schema</code> (<code>sys</code>) and <code>information schema</code> (<code>information_schema</code>). The system schema contains tables, information, and metadata necessary for management.</p>
-<pre><code class="language-shell">mysql&gt; use sys;
-mysql&gt; show tables;  
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre class="has-prompt"><code class="language-shell"><span class="tok-prompt">mysql&gt;</span><span class="tok-cmd"> use sys;</span>
+<span class="tok-prompt">mysql&gt;</span><span class="tok-cmd"> show tables;  </span>
 
 +-----------------------------------------------+
 | Tables_in_sys                                 |
@@ -490,7 +491,7 @@ mysql&gt; show tables;
 +-----------------------------------------------+
 
 
-mysql&gt; select host, unique_users from host_summary;
+<span class="tok-prompt">mysql&gt;</span><span class="tok-cmd"> select host, unique_users from host_summary;</span>
 
 +-------------+--------------+                   
 | host        | unique_users |                   
@@ -499,10 +500,10 @@ mysql&gt; select host, unique_users from host_summary;
 | localhost   |            2 |                   
 +-------------+--------------+                   
 2 rows in set (0,01 sec)
-</code></pre>
+</code></pre></div>
 <p>The <code>information schema</code> is also a database that contains metadata. However, this metadata is mainly retrieved from the <code>system schema</code> database. The reason for the existence of these two is the ANSI/ISO standard that has been established. <code>System schema</code> is a Microsoft system catalog for SQL servers and contains much more information than the <code>information schema</code>.</p>
 <p>Some of the commands we should remember and write down for working with MySQL databases are described below in the table.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th><strong>Command</strong></th>
@@ -537,30 +538,50 @@ mysql&gt; select host, unique_users from host_summary;
 <td><code>select * from &lt;table&gt; where &lt;column&gt; = &quot;&lt;string&gt;&quot;;</code></td>
 <td>Search for needed <code>string</code> in the desired table.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 
-    </article>
-
-  <nav class="series">
-    <p class="prompt">$ ls ~/series/footprinting-services</p>
-    <ul>
-      <li><a href="nfs.html">Footprinting NFS</a></li>
-      <li><a href="ftp.html">Footprinting FTP</a></li>
-      <li><a href="dns.html">Footprinting DNS</a></li>
-      <li><a href="smtp.html">Footprinting SMTP</a></li>
-      <li><a href="imap-pop3.html">Footprinting IMAP / POP3</a></li>
-      <li><a href="snmp.html">Footprinting SNMP</a></li>
-      <li class="current">Footprinting MySQL &lt;- you are here</li>
-      <li><a href="mssql.html">Footprinting MSSQL</a></li>
-      <li><a href="oracle-tns.html">Footprinting Oracle TNS</a></li>
-      <li><a href="ipmi.html">Footprinting IPMI</a></li>
-      <li><a href="windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
-      <li><a href="linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
-    </ul>
-  </nav>
-
-  </main>
-
-  <script src="/post.js?v=f8c0f41403"></script>
+        </article>
+      <footer class="doc-foot">
+        <p class="doc-tags">Topics: <span>htb</span><span>footprinting</span><span>mysql</span><span>mariadb</span><span>database</span><span>sql</span><span>enumeration</span></p>
+        <nav class="pager" aria-label="Footprinting Services">
+          <a class="pager-prev" href="/snmp.html" rel="prev"><small>← Previous</small><span>Footprinting SNMP</span></a>
+          <a class="pager-next" href="/mssql.html" rel="next"><small>Next →</small><span>Footprinting MSSQL</span></a>
+        </nav>
+        <details class="series-list">
+          <summary>All 12 posts in Footprinting Services</summary>
+          <ol>
+            <li><a href="/nfs.html">Footprinting NFS</a></li>
+            <li><a href="/ftp.html">Footprinting FTP</a></li>
+            <li><a href="/dns.html">Footprinting DNS</a></li>
+            <li><a href="/smtp.html">Footprinting SMTP</a></li>
+            <li><a href="/imap-pop3.html">Footprinting IMAP / POP3</a></li>
+            <li><a href="/snmp.html">Footprinting SNMP</a></li>
+            <li><span aria-current="page">Footprinting MySQL</span></li>
+            <li><a href="/mssql.html">Footprinting MSSQL</a></li>
+            <li><a href="/oracle-tns.html">Footprinting Oracle TNS</a></li>
+            <li><a href="/ipmi.html">Footprinting IPMI</a></li>
+            <li><a href="/windows-remote-management.html">Footprinting Windows Remote Management (RDP, WinRM, WMI)</a></li>
+            <li><a href="/linux-remote-management.html">Footprinting Linux Remote Management (SSH, Rsync, R-Services)</a></li>
+          </ol>
+        </details>
+      </footer>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-id">
+        <strong>Aymane Elouafi</strong>
+        <p>Cybersecurity Engineer. Notes, write-ups and live projects on offensive and defensive security.</p>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/aymane-elouafi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aymane-elouafi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://profile.hackthebox.com/profile/019fc7ef-cecd-73b9-839f-3b4b881896dc" target="_blank" rel="noopener">Hack The Box</a>
+      </nav>
+      <p class="footer-fine">© 2026 Aymane Elouafi. Written in Markdown, built with a small Node script, synced from GitHub.</p>
+    </div>
+  </footer>
+  <script src="/post.js?v=62364b4f85"></script>
 </body>
 </html>

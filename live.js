@@ -1,7 +1,7 @@
 // ============================================================
 //  live.js: makes the project pages (and the home cards) alive
 //  ----------------------------------------------------------
-//  - ticking "last push" clocks, count-ups, scramble titles, typed commits
+//  - ticking "last push" clocks
 //  - polls GitHub from the visitor's browser for brand-new commits
 //    (falls back to the CI snapshot in /live/<id>.json when rate-limited)
 //  - three visualisations: network (enterprise lab), pipeline (AI agent),
@@ -52,8 +52,9 @@
   function ago(iso) {
     var s = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 1000));
     var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
-    if (d > 0) return d + "d " + h + "h " + pad(m) + "m ago";
-    if (h > 0) return h + "h " + pad(m) + "m " + pad(sec) + "s ago";
+    if (d > 1) return d + " days ago";
+    if (d === 1) return "1 day " + h + "h ago";
+    if (h > 0) return h + "h " + pad(m) + "m ago";
     if (m > 0) return m + "m " + pad(sec) + "s ago";
     return sec + "s ago";
   }
@@ -62,55 +63,6 @@
   }
   tick();
   setInterval(tick, 1000);
-
-  // ---------- count-ups ----------
-  $$("[data-count]").forEach(function (n) {
-    var to = +n.getAttribute("data-count");
-    if (REDUCE || !to) return;
-    n.textContent = "0";
-    onVisible(n, function () {
-      var t0 = performance.now(), dur = 1100;
-      (function step(t) {
-        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        n.textContent = Math.round(to * e);
-        if (k < 1) requestAnimationFrame(step);
-      })(t0);
-    });
-  });
-
-  // ---------- scramble title ----------
-  $$(".scramble").forEach(function (h) {
-    if (REDUCE) return;
-    var final = h.textContent, chars = "!<>-_\\/[]{}=+*^?#01";
-    var t0 = performance.now(), dur = 900;
-    h.setAttribute("aria-label", final);
-    (function step(t) {
-      var k = (t - t0) / dur, out = "";
-      for (var i = 0; i < final.length; i++) {
-        out += final[i] === " " || k > i / final.length + 0.15 ? final[i] : chars[Math.floor(Math.random() * chars.length)];
-      }
-      h.textContent = out;
-      if (k < 1.2) requestAnimationFrame(step); else h.textContent = final;
-    })(t0);
-  });
-
-  // ---------- typed commit messages ----------
-  function typeInto(n, text, speed) {
-    if (REDUCE) { n.textContent = text; return; }
-    n.textContent = "";
-    n.classList.add("typing");
-    var i = 0;
-    (function next() {
-      n.textContent = text.slice(0, ++i);
-      if (i < text.length) setTimeout(next, speed || 22);
-      else n.classList.remove("typing");
-    })();
-  }
-  $$("[data-type]").forEach(function (n) {
-    var text = n.textContent;
-    n.textContent = "";
-    onVisible(n, function () { typeInto(n, text); });
-  });
 
   // ---------- toast ----------
   var toastTimer;
@@ -325,7 +277,7 @@
     [["passed", cPass, "ok"], ["blocked", cBlock, "bad"], ["IDS alerts", cAlert, "warn"]].forEach(function (x) {
       var s = el("span", "hud-" + x[2]); s.appendChild(x[1]); s.appendChild(document.createTextNode(" " + x[0])); hud.appendChild(s);
     });
-    if (!mini) hud.appendChild(el("span", "hud-note", "simulated traffic · follows the lab's real firewall policy · click a machine"));
+    if (!mini) hud.appendChild(el("span", "hud-note", "click a machine for details"));
     host.appendChild(hud);
 
     var banner = el("div", "net-banner");
@@ -691,7 +643,6 @@
     // terminal replay of the real fixture run
     term = el("div", "term replay");
     var bar = el("div", "term-bar");
-    bar.innerHTML = "<i></i><i></i><i></i>";
     bar.appendChild(el("span", null, mini ? "recon-agent · replay" : "replay · tests/fixtures/run25 (a real run against a Kioptrix lab VM)"));
     term.appendChild(bar);
     var screen = el("pre", "term-screen");
@@ -884,7 +835,4 @@
     });
   });
 
-  // ---------- home ticker: duplicate the track so the marquee loops seamlessly ----------
-  var tk = $("#ticker");
-  if (tk && !REDUCE) tk.innerHTML += tk.innerHTML;
 })();
