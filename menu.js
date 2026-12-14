@@ -21,6 +21,28 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  // ---------- home: the header marks the section you are reading ----------
+  var navLinks = [].slice.call(document.querySelectorAll(".site-nav [data-nav]"));
+  var navTargets = navLinks.map(function (a) { return document.getElementById(a.getAttribute("data-nav")); });
+  if (document.body.classList.contains("page-home") && navTargets.every(Boolean)) {
+    var spyQueued = false;
+    var spy = function () {
+      spyQueued = false;
+      var line = (header ? header.offsetHeight : 72) + 120;
+      var cur = -1;
+      navTargets.forEach(function (sec, i) {
+        var r = sec.getBoundingClientRect();
+        if (r.top <= line && r.bottom > line) cur = i;
+      });
+      navLinks.forEach(function (a, i) {
+        a.classList.toggle("is-current", i === cur);
+        if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    };
+    window.addEventListener("scroll", function () { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }, { passive: true });
+    spy();
+  }
+
   // ---------- the drawer ----------
   var toggle = document.querySelector(".menu-toggle");
   var sidebar = document.getElementById("sidebar");

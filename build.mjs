@@ -108,10 +108,12 @@ const ICON = {
   menu: `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   close: `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   search: `<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  github: `<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`,
+  linkedin: `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="0.5" y="0.5" width="15" height="15" rx="3" fill="currentColor"/><g class="cut"><circle cx="4.4" cy="4.3" r="1.25"/><rect x="3.3" y="6.3" width="2.2" height="6.4" rx=".4"/><path d="M7.4 6.3h2.1v.9c.4-.7 1.2-1.1 2.1-1.1 1.6 0 2.4 1 2.4 2.9v3.7h-2.2V9.3c0-.9-.3-1.4-1.1-1.4-.8 0-1.2.6-1.2 1.4v3.4H7.4z"/></g></svg>`,
   arrow: `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 };
 // the "A" mark, same drawing as the favicon
-const MARK = `<svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg>`;
+const MARK = `<svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path class="bm-tile" d="M15 7 C 35 2 69 2 87 8 C 96 13 98 35 97 55 C 96 74 95 89 85 94 C 66 99 33 98 14 94 C 5 90 3 70 3 50 C 3 30 5 12 15 7 Z"/><path class="bm-shine" d="M17 14 C 34 9 58 9 74 12 C 60 15 40 16 22 22 Z"/><path class="bm-a" d="M29 79 L50 21 L71 79 M37.5 60 L62.5 60"/></svg>`;
 const ext = (href, text, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${href}" target="_blank" rel="noopener">${text}</a>`;
 
 // The shared <head>. Every page gets proper SEO + social tags.
@@ -177,18 +179,24 @@ ${JSON.stringify(jsonld, null, 2)}
 </head>`;
 }
 
-// ---- site header: brand + main nav (+ the notes-menu button on note pages) ----
-function siteHeader(withMenu = false) {
+// ---- site header: brand, the two sections, and the profile links.
+//      `section` marks where the page belongs ("projects" | "notes"); on the
+//      home page menu.js moves the mark as you scroll. ----
+function siteHeader(withMenu = false, section = "") {
+  const navLink = (id, label, extra = "") =>
+    `<a href="/#${id}" data-nav="${id}"${section === id ? ' class="is-current" aria-current="true"' : ""}>${label}${extra}</a>`;
   return `  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-${withMenu ? `      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu">${ICON.menu}</button>\n` : ""}      <a class="brand" href="/">${MARK}<span>${AUTHOR}</span></a>
+${withMenu ? `      <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open the notes menu">${ICON.menu}</button>\n` : ""}      <a class="brand" href="/" aria-label="${AUTHOR}, home">${MARK}<span class="brand-text"><span class="brand-name">${AUTHOR}</span><span class="brand-role">${ROLE}</span></span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/#projects">Projects</a>
-        <a href="/#notes">Notes</a>
-        ${ext(GITHUB, "GitHub", "ext")}
-        ${ext(LINKEDIN, "LinkedIn", "ext")}
+        ${navLink("projects", "Projects", `<span class="nav-pulse" title="${projects.length} projects update live from GitHub"><span class="live-dot" aria-hidden="true"></span></span>`)}
+        ${navLink("notes", "Notes")}
       </nav>
+      <div class="site-actions">
+        <a class="icon-btn" href="${GITHUB}" target="_blank" rel="noopener" aria-label="GitHub profile">${ICON.github}</a>
+        <a class="btn-connect" href="${LINKEDIN}" target="_blank" rel="noopener" aria-label="Connect on LinkedIn">${ICON.linkedin}<span>Connect</span></a>
+      </div>
     </div>
   </header>`;
 }
@@ -329,7 +337,7 @@ function renderPost(post) {
     used.add(id);
     h.setAttribute("id", id);
     h.insertAdjacentHTML("beforeend", `<a class="anchor" href="#${id}" aria-label="Link to this section">#</a>`);
-    toc.push({ level: +h.tagName[1], id, text });
+    toc.push({ level: +h.tagName[1], id, text: text.replace(/\s*:\s*$/, "") });
   });
   html = root.toString();
 
@@ -461,7 +469,7 @@ for (const post of posts) {
     jsonld,
   })}
 <body class="page-doc" data-phase="${PHASE[post.id] || "project"}">
-${siteHeader(true)}
+${siteHeader(true, isProject ? "projects" : "notes")}
   <div class="doc-shell">
 ${sidebar(post.id)}
     <main id="main" class="doc">
@@ -650,7 +658,7 @@ for (const p of projects) {
   };
   const page = `${head({ title: `${p.title} (live) · ${AUTHOR}`, description: p.description, canonical, ogType: "website", jsonld })}
 <body class="page-live">
-${siteHeader()}
+${siteHeader(false, "projects")}
   <main id="main" class="live-page" data-live="${p.id}" data-repo="${attr(p.repo)}" data-visual="${p.visual}" data-ver="${attr(d ? d.synced_at : "")}">
 
     <header class="live-hero">
