@@ -4,19 +4,19 @@
  "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent",
  "branch": "main",
  "created_at": "2026-11-11T21:47:12Z",
- "pushed_at": "2026-11-11T21:59:28Z",
+ "pushed_at": "2026-12-14T11:28:37Z",
  "stars": 0,
  "languages": {
-  "Python": 304159,
-  "JavaScript": 15414,
-  "CSS": 13116,
+  "Python": 317060,
+  "CSS": 18361,
+  "JavaScript": 17622,
+  "HTML": 11204,
   "Shell": 8070,
-  "HTML": 7472,
   "Dockerfile": 1808
  },
- "commit_count": 47,
- "files": 61,
- "bytes": 423872,
+ "commit_count": 56,
+ "files": 62,
+ "bytes": 453147,
  "top": [
   {
    "path": ".gitignore",
@@ -56,6 +56,60 @@
   }
  ],
  "commits": [
+  {
+   "sha": "f5f0fd8",
+   "msg": "fix: web UI couldn't start a run — build_brains wasn't imported",
+   "date": "2026-12-14T11:28:27Z",
+   "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/f5f0fd81045b409074353e3fd05d68f9b0beea85"
+  },
+  {
+   "sha": "cd4cc6b",
+   "msg": "RAG central: research every identified service, not just stuck ones",
+   "date": "2026-12-14T11:12:39Z",
+   "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/cd4cc6be48576cd3e6f6339c6bef919ee3c74628"
+  },
+  {
+   "sha": "6c2a1eb",
+   "msg": "methodology: a complete per-service enumeration checklist (don't miss a route)",
+   "date": "2026-12-14T10:55:17Z",
+   "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/6c2a1ebb3da43fb80c03aab94521d735e8c94aed"
+  },
+  {
+   "sha": "a4469f0",
+   "msg": "internet brain: research another way in when an exploit fails",
+   "date": "2026-12-14T10:47:31Z",
+   "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/a4469f00ce2c8b72c17f2dddb66753bd889bb673"
+  },
+  {
+   "sha": "95899c7",
+   "msg": "brain: hybrid mode — fast local worker + strong remote strategist",
+   "date": "2026-12-14T10:45:17Z",
+   "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/95899c7528075512cb06696605721e72f7feaedc"
+  },
+  {
+   "sha": "0828902",
+   "msg": "agent: give a capable remote brain a longer leash (30 moves vs 12 local)",
+   "date": "2026-12-14T10:36:26Z",
+   "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/08289022d08a8474d4993c224ef193b75315cf5b"
+  },
+  {
+   "sha": "0293879",
+   "msg": "brain: clean OmniRoute/OpenRouter profiles + make the UI selector real",
+   "date": "2026-12-14T10:35:41Z",
+   "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/02938790bad507bc9a805f61dd9044edd888e6b0"
+  },
+  {
+   "sha": "fc2bf74",
+   "msg": "ui: restyle reports page to match the new console (cyan, Inter, card table)",
+   "date": "2026-12-14T10:32:36Z",
+   "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/fc2bf7454b06b972ad1b65c6bfa9dc3f6b8a3036"
+  },
+  {
+   "sha": "682623c",
+   "msg": "ui: console redesign — real design system, live summary bar, hero",
+   "date": "2026-12-14T10:31:04Z",
+   "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/682623c5a56c9c4ac0742e91c8a89cf102bb1228"
+  },
   {
    "sha": "992b219",
    "msg": "docs: fix plan all done — stage 1+2 + live root shell",
@@ -508,5 +562,5 @@
    ]
   }
  ],
- "synced_at": "2026-11-11T22:34:16.005Z"
+ "synced_at": "2026-12-15T02:50:08.497Z"
 }

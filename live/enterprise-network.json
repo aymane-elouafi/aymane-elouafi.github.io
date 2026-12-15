@@ -4,14 +4,14 @@
  "url": "https://github.com/aymane-elouafi/enterprise-network",
  "branch": "main",
  "created_at": "2026-11-11T21:48:30Z",
- "pushed_at": "2026-11-14T21:40:43Z",
+ "pushed_at": "2026-12-14T22:49:25Z",
  "stars": 0,
  "languages": {
   "Shell": 18588
  },
- "commit_count": 2,
- "files": 153,
- "bytes": 12900505,
+ "commit_count": 3,
+ "files": 154,
+ "bytes": 12914686,
  "top": [
   {
    "path": "README.md",
@@ -19,6 +19,10 @@
   },
   {
    "path": "ROADMAP.md",
+   "dir": false
+  },
+  {
+   "path": "SKILLS-ROADMAP.md",
    "dir": false
   },
   {
@@ -44,6 +48,12 @@
  ],
  "commits": [
   {
+   "sha": "5f332c1",
+   "msg": "Roadmap: add Zeek NSM, threat hunting, and IR thread; add skills roadmap",
+   "date": "2026-12-14T22:49:21Z",
+   "url": "https://github.com/aymane-elouafi/enterprise-network/commit/5f332c12c028ce88530f92713323353782a36449"
+  },
+  {
    "sha": "9a7b158",
    "msg": "Update roadmap: add frameworks part (CIS, NIST CSF, MITRE ATT&CK) and fix table",
    "date": "2026-11-14T21:40:40Z",
@@ -61,8 +71,8 @@
   {
    "id": "1",
    "label": "pfSense + VLANs + DMZ + Suricata IDS",
-   "detail": "Network base, firewall, reverse/forward proxy, IDS",
-   "statusText": "built",
+   "detail": "Network base, firewall, reverse/forward proxy, IDS. + Zeek NSM on the sensor: connection/DNS/HTTP/TLS metadata logs for detection beyond signatures (detection engineers live on this; also feeds hunting in part 3)",
+   "statusText": "built (+Zeek planned)",
    "status": "done"
   },
   {
@@ -75,14 +85,21 @@
   {
    "id": "2",
    "label": "Active Directory (DC01 + CLIENT01/02 domain-joined)",
-   "detail": "Identity: Kerberos, GPO, LDAP. Then AD attacks: Kerberoasting, AS-REP roasting, pass-the-hash, BloodHound",
+   "detail": "Identity: Kerberos, GPO, LDAP. Then AD attacks: Kerberoasting, AS-REP roasting, pass-the-hash, BloodHound. Parallel: GOAD Lite on the laptop for deeper AD attack practice",
+   "statusText": "planned",
+   "status": "todo"
+  },
+  {
+   "id": "2b",
+   "label": "Zero Trust access layer / IAM (academic Projet 1)",
+   "detail": "New IDP01 VM: Keycloak (RBAC, ABAC, MFA, risk-based), OPA for dynamic ABAC, Nginx (PROXY01) as the policy enforcement point in front of the web app. ABAC inputs: device posture, geo, time, risk score. Keycloak federates to AD (lab 2) as the identity source. Login-anomaly detection + auto response via Wazuh (lab 3) / CrowdSec. REUSES lab 1 segmentation and lab 3 SIEM — only the IAM/ZT layer is new",
    "statusText": "planned",
    "status": "todo"
   },
   {
    "id": "3",
    "label": "Wazuh SIEM (manager + indexer + dashboard)",
-   "detail": "Central logs from all VMs, agents on Linux and Windows, Suricata + pfSense logs ingested",
+   "detail": "Central logs from all VMs, agents on Linux and Windows, Suricata + Zeek + pfSense logs ingested. + Threat hunting: defined hunts across the telemetry with no alert firing (e.g. hunt beaconing in Zeek conn logs, odd parent/child in Sysmon) — the proactive side of detection",
    "statusText": "planned",
    "status": "todo"
   },
@@ -108,9 +125,23 @@
    "status": "todo"
   },
   {
+   "id": "6b",
+   "label": "CTI (Cyber Threat Intelligence)",
+   "detail": "Stand up MISP (or OpenCTI): ingest open threat feeds and IOCs (IPs, domains, hashes), map them to MITRE ATT&CK, and push them into detection — Suricata IOC rules and Wazuh CDB lists / threat-intel lookups. Enrich alerts with \"who/what is this\". Produces a short threat profile for the lab's assets",
+   "statusText": "planned",
+   "status": "todo"
+  },
+  {
+   "id": "6c",
+   "label": "Adversary emulation / purple team",
+   "detail": "Atomic Red Team: individual ATT&CK technique tests on CLIENT/WEB/DC, check if Wazuh/Suricata detect each. PurpleSharp: AD-specific attack simulation (Kerberoasting, DCSync, lateral) against lab 2. Infection Monkey: drops an agent and tries to spread — directly tests the pfSense/VLAN/DMZ segmentation. Caldera: automated full attack chains (recon→foothold→lateral→exfil) end to end. VECTR: record each run (technique, detected y/n, tuning) → builds the coverage table. Results feed the ATT&CK coverage in part 7",
+   "statusText": "planned",
+   "status": "todo"
+  },
+  {
    "id": "7",
    "label": "Frameworks review (last part): CIS Controls v8, NIST CSF 2.0, MITRE ATT&CK",
-   "detail": "CIS and NIST CSF: table of control, what we built, evidence, gap. MITRE ATT&CK: built from the technique IDs tagged in every attack note along the project; all techniques tested, which tool detected each one (pfSense, Suricata, Nginx, Wazuh), and the blind spots",
+   "detail": "CIS and NIST CSF: table of control, what we built, evidence, gap. MITRE ATT&CK: coverage heat-map built from the Atomic/Caldera results (6c) and the technique IDs tagged in every attack note; every technique tested, which tool detected each one (pfSense, Suricata, Nginx, Wazuh, EDR), and the blind spots",
    "statusText": "planned (last)",
    "status": "todo"
   }
@@ -237,5 +268,5 @@
    ]
   }
  ],
- "synced_at": "2026-11-14T21:52:03.293Z"
+ "synced_at": "2026-12-15T02:50:07.144Z"
 }
