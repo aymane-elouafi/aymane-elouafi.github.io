@@ -277,7 +277,7 @@
     [["passed", cPass, "ok"], ["blocked", cBlock, "bad"], ["IDS alerts", cAlert, "warn"]].forEach(function (x) {
       var s = el("span", "hud-" + x[2]); s.appendChild(x[1]); s.appendChild(document.createTextNode(" " + x[0])); hud.appendChild(s);
     });
-    if (!mini) hud.appendChild(el("span", "hud-note", "click a machine for details"));
+    if (!mini) hud.appendChild(el("span", "hud-note", "select a machine for details"));
     host.appendChild(hud);
 
     var banner = el("div", "net-banner");
@@ -287,7 +287,12 @@
       "aria-label": "Live map of the enterprise lab: WAN, pfSense firewall, DMZ with PROXY01 and WEB01, switch SW01, VLANs 10, 20 and 99, and the Suricata IDS." });
     var scroller = el("div", "net-scroll");            // phones: swipe the map at a readable size
     scroller.appendChild(svg);
+    if (!mini) host.appendChild(el("p", "net-hint", "Swipe sideways to explore the map"));
     host.appendChild(scroller);
+    // phones open on the firewall, the middle of the map, not its left edge
+    if (!mini) requestAnimationFrame(function () {
+      if (scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+    });
     var defs = sv("defs", {}, svg);
     var grad = sv("radialGradient", { id: "pk" }, defs);
     sv("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": "1" }, grad);

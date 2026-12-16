@@ -476,11 +476,11 @@ ${sidebar(post.id)}
       <header class="doc-head">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#${isProject ? "projects" : "notes"}">${isProject ? "Projects" : "Notes"}</a>${post.series && !isProject ? `<span aria-hidden="true">/</span><span>${esc(post.series)}</span>` : ""}</nav>
         <div class="doc-title">
+          ${stamp(PHASE[post.id], 88, "doc-stamp")}
           <div>
             <h1>${esc(post.title)}</h1>
             <p class="doc-dek">${esc(post.description)}</p>
           </div>
-          ${stamp(PHASE[post.id], 88, "doc-stamp")}
         </div>
         <p class="doc-meta"><time datetime="${attr(post.date)}">${fmtDate(post.date)}</time><span>${minutes} min read</span>${partOf}</p>
       </header>
@@ -665,7 +665,7 @@ ${siteHeader(false, "projects")}
       <div class="live-hero-top">
         <div class="live-hero-text">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#projects">Projects</a></nav>
-          <p class="live-kicker"><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span><span>Synced from ${ext(`https://github.com/${attr(p.repo)}`, esc(p.repo))}</span></p>
+          <p class="live-kicker"><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span><span>Synced from ${ext(`https://github.com/${attr(p.repo)}`, `<span class="repo-owner">${esc(p.repo.split("/")[0])}/</span>${esc(p.repo.split("/")[1])}`)}</span></p>
           <h1>${esc(p.title)}</h1>
           <p class="lede">${esc(p.tagline)}</p>
         </div>
@@ -714,6 +714,7 @@ function liveCard(p) {
   const prog = progressOf(d);
   return `        <article class="live-card${p.featured ? " is-featured" : ""}" data-color="${p.visual}">
           <div class="lc-top"><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span><span class="lc-repo">${esc(p.repo.split("/")[1])}</span><span class="lc-push">pushed <b data-ago="${attr(d ? d.pushed_at : "")}" data-push="${attr(p.repo)}">${d ? fmtDate(d.pushed_at) : "-"}</b></span></div>
+          <div class="lc-art" aria-hidden="true"><img src="/art/${LIVE_ART[p.visual]}.svg" alt="" width="600" height="${LIVE_ART[p.visual] === "hero" ? 720 : 450}" loading="lazy" decoding="async"></div>
           <div class="lc-viz" data-mini="${p.visual}" data-id="${p.id}" aria-hidden="true"></div>
           <div class="lc-body">
             <h3 class="lc-title"><a href="/${p.id}.html">${esc(p.title)}</a></h3>
