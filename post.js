@@ -116,6 +116,7 @@ document.addEventListener("click", function (e) {
   const toc = document.querySelector(".toc");
   if (!toc) return;
   if (window.matchMedia("(max-width: 1279px)").matches) toc.open = false;
+  const list = toc.querySelector(".toc-list");
   const links = Array.prototype.slice.call(toc.querySelectorAll(".toc-list a"));
   if (!links.length || !content) return;
 
@@ -136,9 +137,9 @@ document.addEventListener("click", function (e) {
       if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     });
     // long contents lists scroll on their own: keep the current entry in view
-    if (active && active !== lastActive && toc.scrollHeight > toc.clientHeight) {
-      const y = active.offsetTop;
-      if (y < toc.scrollTop + 40 || y > toc.scrollTop + toc.clientHeight - 40) toc.scrollTop = y - toc.clientHeight / 3;
+    if (active && active !== lastActive && list.scrollHeight > list.clientHeight) {
+      const y = active.offsetTop;   // relative to the list (it is position: relative)
+      if (y < list.scrollTop + 40 || y > list.scrollTop + list.clientHeight - 40) list.scrollTop = y - list.clientHeight / 3;
     }
     lastActive = active;
   }
