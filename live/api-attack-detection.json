@@ -210,7 +210,7 @@
    "url": "https://github.com/aymane-elouafi/Web-API-Attack-Detection-With-AI/commit/d12f2d80d3724eb6c6ed39d48396e8a087319a79"
   }
  ],
- "readme": "# Web API Attack Detection\n\nA web application firewall (WAF) you can put in front of a web API, built around one idea: **no single\ndetector is enough, so several are fused into one explainable risk score.** Own signature rules and\nOWASP CRS (via Coraza) catch known payloads, a payload classifier and a behavior model (both machine\nlearning) catch disguised and behavioral attacks, and an API schema detector catches structural\nanomalies. The result runs as a reverse proxy (`wafgw/`) with a management console (`dashboard/`).\n(AI module project.)\n\n## Architecture\n\n```\nclient -> wafgw proxy -> [lists, rate limit] -> 5 detectors -> noisy-OR fusion -> allow / 403 -> your app\n                                                    |                |\n                                  rules, payload ML, behavior ML,    +--> SQLite event log -> admin API -> console\n                                  schema, exemptions\n```\n\nDiagram and a table of what each detector catches: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).\nGateway API and event schema: [`wafgw/README.md`](wafgw/README.md).\n\n## Quick start\n\n```bash\npython3 -m venv .venv                       # Python 3.11+\n.venv/bin/pip install -r requirements.txt\n.venv/bin/python -m unittest discover -s tests -t .      # needs no models and no downloaded data\n\n# 1) protect the demo API with the gateway (monitor mode first)\n.venv/bin/python -m wafgw.train                           # trains models/payload.joblib + behavior.joblib\n.venv/bin/uvicorn target_api.app:app --port 8000 &        # the demo application (vulnerable on purpose, localhost only)\nWAF_ADMIN_TOKEN=change-me .venv/bin/python -m wafgw       # proxy :8080 -> :8000, admin API 127.0.0.1:9000\n\n# 2) the console (second terminal)\nWAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # http://127.0.0.1:8100\n```\n\nDocker: `WAF_ADMIN_TOKEN=change-me docker compose up --build` (not built or tested yet). Without\n`data/external/` the models are trained on the synthetic demo dataset only; with it, on real data\n(see \"Training on real datasets\"). Details of each piece are below.\n\n## Results at a glance\n\nAll numbers come from the sections below, with their caveats. Detection quality depends heavily on\nthe data: the demo dataset is synthetic, CSIC 2010 is one synthetic shop, the novel sets are small.\n\n| Test | rules | Coraza + CRS | payload ML | behavior ML | schema | hybrid |\n|---|---|---|---|---|---|---|\n| Demo dataset: recall (3,732 requests, 1,092 attacks) | 64.7% | 39.1% | 44.3% | 17.0% | - | **84.5%** (1 false alarm) |\n| Held-out CSIC 2010: recall / false alarms (25k requests) | 14.9% / 0.0% | not run | 20.3% / 0.2% | - | 82.5% / 0.1% | rules+payload+schema 86.7% / 0.3% |\n| Novel payloads (30 attacks, 15 look-alikes) | 22/30, 0 FP | 30/30, 1 FP (earlier run) | 29/30, 1 FP (real-data model); 28/30, 0 FP (demo model) | - | - | - |\n| Blind harmless text (200 sentences x 3 shapes): false-alarm rate | 1.0% | not run | 5.5% (was 51.5%) | - | - | - |\n\n\n## The detectors\n\n\n### Rules detector (own WAF-style rules)\n\n```bash\n.venv/bin/python -m detection.run_rules          # report on data/dataset.csv\n.venv/bin/python -m unittest discover -s tests -t .   # unit tests\n```\n\nEach request gets an anomaly score (every matching rule adds points); a score of\n5 or more is flagged. Baseline result on the default dataset (seed 42):\nprecision 100%, recall 64.7%, false-positive rate 0%. It catches injection, XSS, most\npath traversal and most brute force, but misses every BOLA and mass-assignment request --\nthe cases that need context or behavior, which is what the AI phases target.\n\nCaveat: the rules were written by the same author as the payload generator, so\ntheir recall on injection attacks is optimistic (see the held-out tests below).\n\n### Coraza + OWASP CRS baseline\n\n[Coraza](https://coraza.io) is an open-source, ModSecurity-compatible WAF written in Go. `waf/`\nis a small reverse proxy that runs every request through Coraza with the real OWASP Core Rule\nSet (CRS v4, paranoia level 1, anomaly threshold 5). It runs in **monitor mode**: every request\nis still forwarded to the API, and the verdict comes back as response headers\n(`X-WAF-Score`, `X-WAF-Rules`, `X-WAF-Block`), which the generator saves as `waf_*` columns.\nGo is not needed on the host -- it is compiled inside Docker.\n\n```bash\ndocker build -t web-api-coraza:local waf/\n```\n\nStart the API (terminal 1), then the proxy (terminal 2):\n\n```bash\n.venv/bin/uvicorn target_api.app:app --host 127.0.0.1 --port 8000\n```\n\n```bash\ndocker run -d --rm --name coraza-proxy --network host --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges -e LISTEN=127.0.0.1:8080 -e UPSTREAM=http://127.0.0.1:8000 web-api-coraza:local\n```\n\nGenerate traffic THROUGH the proxy and evaluate (stop it afterwards with `docker stop coraza-proxy`):\n\n```bash\n.venv/bin/python -m traffic.generate --seed 42 --url http://127.0.0.1:8080\n.venv/bin/python -m detection.run_rules\n.venv/bin/python -m detection.run_waf\n```\n\nTuning that was needed (normal when putting CRS in front of a REST API): `PUT/PATCH/DELETE`\nare allowed (CRS only allows GET/HEAD/POST/OPTIONS by default), and the generator sends a\nreal `Host` name (CRS flags bare-IP Host headers). Only request rules are evaluated;\nCRS response rules (e.g. SQL-error leakage) are not.\n\nResults on the default dataset (seed 42, 3,732 requests, 1,092 attacks):\n\n| | precision | recall | false alarms |\n|---|---|---|---|\n| own rules | 100% | 64.7% | 0 |\n| Coraza + CRS | 100% | 39.1% | 0 |\n| either one flags | 100% | 65.9% | 0 |\n\nCoraza detects 100% of SQL injection, XSS and path traversal (including double-encoded\npayloads, where our rules miss some) but nothing behavioral: BOLA, mass assignment and\nbrute force are invisible to CRS (our rate / failed-login rules catch 92% of brute force).\nBoth detectors miss every BOLA and mass-assignment request -- the target for the AI phase.\n\nUser agents: only ~12% of injection / traversal / brute-force sessions use a noisy tool's\ndefault agent (sqlmap, Nikto, Hydra), and every request in those sessions is labeled an\nattack; other attackers use ordinary-looking agents. (With seed 42 only 9 requests, 1% of the\nattacks, ended up with a tool agent.) The report also shows each detector without its\nuser-agent rule (it changes almost nothing). An earlier generator where most\nattackers used sqlmap/Nikto agents let that one rule inflate Coraza's brute-force score and\ncreated fake \"false alarms\", so it was changed. The user agent must not be an ML feature.\n\n### Payload classifier (AI model #1)\n\nLearns from labeled requests instead of hand-written rules: character n-grams of the request\n(method, path shape with ids masked, parameter names, decoded values) plus a few numeric\nfeatures (length, entropy, odd-character share) into a logistic regression. It never sees the\nclient IP, user agent, attack type or variant, and it is trained only on payload attacks\n(SQLi, XSS, traversal, mass assignment) -- BOLA and brute force are behavior, not text.\n\n```bash\n.venv/bin/python -m detection.run_ml      # 5-fold cross-validation grouped by client IP + comparison\n.venv/bin/python -m detection.run_novel   # held-out test on novel payloads\n```\n\nSame dataset: 100% recall on SQLi, XSS, traversal and mass assignment, 0 false alarms, but that\nnumber is **memorisation**: the generator re-uses ~30 attack strings for training and testing.\nThe honest number is the held-out test (30 novel attacks, 15 harmless look-alikes; small, so\nindicative only): payload ML catches 28/30 (93%) with 0 false alarms; own rules catch 22/30 (73%)\nwith 0. A first version learned `--` as \"attack\" and flagged \"a -- b\" and \"great -- would buy\nagain\"; adding ~45 varied harmless sentences (`BENIGN_TEXT` in `traffic/payloads.py`, different\nfrom the test sentences, but written by the same author) to the training data fixed it.\n\n**Hard negatives, second round (real-data model).** Once trained on real data (FWAF, payload lists,\nCRS tests) the model flagged about half of punctuation-heavy harmless text, because the benign side\nof those datasets has almost no punctuation. `detection/benign_text.py` now generates 12,000 harmless\ntexts from 38 template families (apostrophes, dashes, quotes, `< >`, `%`, SQL/HTML words in natural\nuse, code snippets, URLs, e-mails, accents and non-Latin scripts) as extra training rows, split by\ntemplate family for validation. Sample weights (x2, x4) did not help and were dropped. Blind test:\n`detection/harmless_set.py` holds 200 harmless sentences written by hand after this design was\nfrozen (no shared templates), each sent in three request shapes (`.venv/bin/python -m detection.run_external`):\n\n| model | false-alarm rate (requests) | sentences flagged in any shape |\n|---|---|---|\n| previous production model (no hard negatives) | 51.5% | 108/200 |\n| with hard negatives (first round) | 16.0% | 35/200 |\n| **+ conversational prose templates (now)** | **5.5%** | **14/200** |\n| own rules, before tightening SQLI-1/SQLI-6 | 8.5% | 17/200 |\n| **own rules (now)** | **1.0%** | **2/200** |\n\nThe price: on held-out CSIC 2010 the classifier's recall is 19.8% (was 20.7% before any hard negatives) with 0.2% false\nalarms, its recall on the SQLi-looking CSIC requests fell from 94.6% to 78.7%, and the\nnovel-attack set is unchanged (29/30 caught, 1/15 look-alikes flagged). The second round (prose templates, and rules\nSQLI-1/SQLI-6 now needing the shape of a real injection: no more hits on `\"a\" or \"b\"` or `'x' -- some words`)\nwas written after seeing which blind sentences failed, so the 5.5% / 1.0% figures are optimistic: the blind set\nis spent. Through the whole gateway (rules + model + schema) the same 600 requests gave 101 false alarms before and 34 after.\nWrite a fresh blind set before trusting a further improvement; keep monitor mode and exemptions for free-text routes.\n\n### Parser-style token model (added to the payload classifier)\n\nThe payload classifier is now two linear models whose probabilities are averaged: character n-grams (what the text\nlooks like) and token-class n-grams (what it is built from: `' or 1=1 --` becomes `q K:or n = n c` whatever the numbers\nor spacing, see `detection/tokens.py`). Same training data, held-out CSIC 2010, 30 novel attacks, 200-sentence harmless set:\n\n| model | CSIC recall | CSIC SQLi | CSIC XSS | CSIC false alarms | novel caught | look-alike false alarms | harmless-set false alarms |\n|---|---|---|---|---|---|---|---|\n| character n-grams only | 19.8% | 78.7% | 96.0% | 0.22% | 29/30 | 1/15 | 4.3% |\n| token classes only | 31.2% | 97.5% | 86.1% | 0.23% | 30/30 | 3/15 | 14.0% |\n| **average (shipped)** | **24.4%** | **94.8%** | **93.9%** | **0.09%** | **30/30** | **0/15** | 4.7% |\n\nPutting both feature sets into ONE model was worse than either alone (SQLi 67%): the token columns pulled weight away\nfrom the n-grams. The first tokenizer also had a bug the CSIC misses exposed (a balanced-string rule let one stray\nquote swallow the injection after it). The harmless set was already spent when this was measured. Overall CSIC recall\nstays low because most CSIC attacks are structural (no attack text): that is the schema detector's job.\n\n### Head-to-head with Coraza + CRS (the BunkerWeb / ModSecurity engine)\n\nHeld-out CSIC 2010, same requests for everyone (full table, caveats and how to reproduce: [docs/BENCHMARK.md](docs/BENCHMARK.md)):\n\n| detector | recall | false alarms on normal traffic |\n|---|---|---|\n| Coraza + CRS, paranoia 1 | 23.1% | 0.0% |\n| Coraza + CRS, paranoia 2 | 37.7% | 15.6% |\n| Coraza + CRS, paranoia 3 | 78.0% | 71.1% |\n| our rules + payload model (no app learning) | 28.5% | 0.1% |\n| **ours: rules + payload model + schema** | **87.4%** | **0.3%** |\n\nThe schema detector learns the application, which CRS cannot; without it we are only slightly ahead of CRS level 1. SQLi/XSS/traversal: ours 100%, CRS level 1 86% on SQLi.\n\nFirst load test (single gateway process, shared laptop): about 330 req/s and +6 ms at low load; far below enterprise WAFs. Numbers, caveats and next steps: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).\n\n### Behavior model (AI model #2)\n\nUnsupervised, no labels: for each request it summarises what that client did in the last 60 s\n(distinct order ids, share of order requests, errors, error ratio, 404s, failed logins) and an\nIsolation Forest scores how unusual that is. It targets what text-based detectors cannot see.\n\n```bash\n.venv/bin/python -m detection.run_behavior   # report + comparison with every other detector\n```\n\nRanking quality (AUC, normal vs attack): BOLA 0.99, brute force 0.995. Flagging the 5% most\nunusual requests (a policy choice, not tuned on labels): BOLA 50%, brute force 13%, 1 false\nalarm. A \"shared object\" feature (another user already requested this order) raised BOLA from\n45%. The alert budget is the only knob; trade-off (BOLA / brute force / false alarms): 5%\n50/13/0.0%, 10% 77/42/0.5%, 15% 92/80/1.2%, 20% 97/100/4.7%. Everything together (\"any of\nthem\" at 5%): 84.5% recall, 1 false alarm. The first requests of a burst are missed (the\nwindow is still empty).\n\nImprovement history: the first version used 7 generic features (BOLA AUC 0.94, brute force\n0.98). Keeping only features that describe the attacks gave 0.99 / 0.995; adding more generic\nones (request count, speed, session age, distinct paths) made it worse. I compared about ten\nfeature sets using the labels, so these AUCs are slightly optimistic. Caveats: only 8 BOLA and\n6 brute-force clients in the data, and the model is fit on the same traffic it scores (normal\nfor anomaly detection; a live system would train on earlier traffic).\n\n### API schema detection (5th detector)\n\nPositive security: learn what a normal request to each endpoint looks like (allowed methods,\nparameters, required fields, types, lengths, character classes) from clean traffic, or import an\nOpenAPI file, and flag what does not fit: unknown endpoint/method/parameter, missing required\nfield, wrong type, length or charset outlier, privileged fields (`role`, `is_admin`, ...). A\nparameter counts as normal only if seen >= 5 times and in >= 0.5% of that endpoint's traffic, so a\nfew attacks in the learning window do not poison it.\n\n```bash\n.venv/bin/python -m wafgw.schema_learn --openapi http://127.0.0.1:8000/openapi.json   # or --dataset / --events\n.venv/bin/python -m detection.run_schema --openapi http://127.0.0.1:8000/openapi.json\n```\n\nHeld-out CSIC 2010 (learned on 4.8k normal requests, tested on 4.8k unseen normal + all 15.4k\nanomalies): schema alone 82.5% recall / 0.1% false alarms; rules + payload ML + schema 86.7% /\n0.3% (before: 23.9% / 0.1%). The 13.5k anomalies with no attack text: 80.5% (payload ML 9.9%). If\nthe learning window has 5% anomalies mixed in, recall drops to 76.6%; at 20%, 53.7%. Demo API\ndataset: mass assignment 100%, 0 false alarms on 1.5k normal requests; the OpenAPI spec alone\nflags mass assignment and unknown fields with no learning. BOLA and brute force are not claimed.\nCaveats: CSIC is one synthetic shop (schema learning is unusually easy there); rarely visited\npages false-alarm as unknown endpoints; the learning window must be clean. Not done: hot reload of\n`schema.json`, repeated-parameter check, exemptions per finding kind.\n\n### Fusion and final evaluation\n\n`detection/fusion.py` turns each detector into an \"alert strength\" (0.5 = this detector alone\nwould alert: rules / Coraza score 5 of 10, payload ML p = 0.5, behavior = its alert-budget cutoff)\nand combines them with a noisy-OR, `1 - prod(1 - s)`; risk >= 0.5 is flagged. One confident\ndetector is enough, several half-convinced ones add up. The mappings are a stated policy, not\ntuned on labels.\n\n```bash\n.venv/bin/python -m detection.run_fusion                                   # needs the four predictions_*.csv\n.venv/bin/python -m detection.run_fusion --waf-url http://127.0.0.1:8080   # + Coraza on the novel payloads\n```\n\nDefault dataset (3,732 requests, 1,092 attacks):\n\n| | precision | recall | false alarms |\n|---|---|---|---|\n| rules only | 100% | 64.7% | 0 |\n| Coraza only | 100% | 39.1% | 0 |\n| AI only (payload + behavior) | 99.9% | 62.1% | 1 (0.0%) |\n| **hybrid (all four, fused)** | 99.9% | **84.5%** | 1 (0.0%) |\n\nEach detector covers a different gap: Coraza/rules/payload ML the injections, rules the\nbrute force, payload ML mass assignment, behavior ML the only BOLA hits (50%). The hybrid still\nmisses 145 BOLA and 24 brute-force requests (the start of each burst). On this data fusion\nequals the plain union of the four flags; the noisy-OR only matters when detectors are\nhalf-convinced, which the dataset rarely produces.\n\nNovel-payload test (30 unseen attacks, 15 harmless look-alikes; single requests, so no behavior\nmodel; small, indicative only): own rules 22/30, 0 false alarms; payload ML 28/30, 0; Coraza+CRS\n30/30, 1 (Coraza measured earlier, not re-run since the payload fix). Coraza is strongest on unseen injections, the hybrid's value is coverage of\nbehavior attacks, not payloads.\n\n## Reverse-proxy WAF gateway (`wafgw/`)\n\nThe detectors, packaged as a real WAF: it sits in front of your server, inspects every request\n(own rules + stateful rate/login rules, payload ML, online behavior model, noisy-OR fusion) and\neither forwards it or answers with a clean 403.\n\n```bash\n.venv/bin/python -m wafgw.train                      # trains models/payload.joblib + behavior.joblib\nWAF_ADMIN_TOKEN=change-me .venv/bin/python -m wafgw  # proxy :8080 -> upstream in waf.toml, admin 127.0.0.1:9000\n# or: WAF_ADMIN_TOKEN=... docker compose up --build   (gateway + demo API; image not built/tested yet)\n```\n\nModes: **monitor** (forward everything, log \"would block\") and **block**; IP allow/deny lists,\nper-route overrides, token-bucket rate limit, fail-open/closed policy, scoped exemptions for false\npositives, SQLite event log (WAL, background writer, passwords redacted), token-protected admin\nAPI (documented in `wafgw/README.md`, which also holds the event schema). Measured overhead:\nabout +0.3 ms for repeated requests, +5 ms for new text (the payload model runs).\nNot done: TLS termination (put it behind Caddy/nginx or add certs), Coraza chained in,\nsharing state between several gateway copies, WebSockets, log rotation.\n\n### Gateway layers beyond the five detectors\n\n- **Response protection** (`wafgw/response.py`, `guard.py`): scans the start (64 KB) of text/JSON\n  answers for stack traces, DB errors, private keys, cloud keys, JWTs, password/secret fields,\n  Luhn-valid cards, SSNs, IBANs, bulk e-mails, directory listings and abnormal response size;\n  action `alert` (default), `redact` or `block` (block mode only). Larger or binary bodies stream.\n- **Honeypots and canaries** (`wafgw/honeypot.py`): fake `/.env`, `/.git/config`, `/backup.sql`,\n  `/api/internal`, login pages answered by the gateway itself; a hit is a near-certain attacker\n  (auto-ban with expiry in block mode). Canary credentials served there raise a risk-1.0\n  `canary_used` event if later presented.\n- **Bot and reputation layer** (`wafgw/bot.py`, `intel.py`): scanner signatures, fake-browser\n  header anomalies, robotic rhythm, failing sweeps; adaptive per-client rate limits; operator\n  supplied IP blocklists/allowlists (Spamhaus/FireHOL format) and country/network rules from\n  `data/intel/` (nothing is downloaded). 0 of 2,640 normal dataset requests reached the alert\n  level; bot signals are meant to add to the other detectors, not replace them.\n- **Coraza side-car (optional 6th detector)**: the gateway sends a copy of each request to a\n  Coraza+CRS side-car (`INSPECT_ONLY=1`) and fuses its verdict (`docker compose --profile coraza`).\n- **Incidents and reports** (`wafgw/incidents.py`, `report.py`, `explainer.py`): events are grouped\n  into incidents with a rule-based write-up (timeline, outcome, severity, OWASP API Top 10 / CWE /\n  MITRE ATT&CK, fix advice, one-click actions); printable self-contained HTML reports and JSON,\n  optionally scheduled; an optional LLM narrative that is OFF by default, sends only computed\n  facts (no bodies/headers, masked IP) and is labelled \"AI-written\".\n- **Docker**: `docker compose up -d` runs gateway + demo API + console (non-root, read-only fs,\n  admin and console on 127.0.0.1, token required, volumes for the event DB and models). Through\n  the gateway requests took ~12-14 ms median (Docker port forwarding included), ~18 ms with\n  Coraza. See `docs/DEPLOYMENT.md`; its backup, systemd and nginx/Caddy examples are untested.\n\nCaveats: the demo data is all attacks against a deliberately vulnerable app, so incident\nseverities cluster high; models in the Docker image are trained on the synthetic data only\n(copy your stronger local ones in, see the deployment guide); a fast benchmark loop from one IP\nwithout cookies can itself trip the bot rhythm rules.\n\n## Management console\n\n`python -m dashboard` serves a vanilla-JS single page (no CDN, light/dark, phone width, designed\nwith the apple-design skill). The gateway token stays on the server.\n\n```bash\nWAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard                    # http://127.0.0.1:8100, no login, localhost only\nCONSOLE_PASSWORD=... WAF_ADMIN_TOKEN=change-me .venv/bin/python -m dashboard   # with a login\n```\n\nPages: **Overview** (trend, top reasons, live feed, monitor/block switch), **Events** (explain\npanel: per-detector strengths, rule evidence, the n-grams that drove the ML score, offending text\nhighlighted; mark benign/attack, exempt, ban), **Learning Inbox** (suggested scoped exemptions with\nsimulated impact; unsafe ones cannot be approved), **Policies** (mode, threshold, routes, lists,\nlive preview), **Simulator** (replays stored events + a known-attack corpus; the server refuses a\nchange that would lose a known attack), **Threats** (per-client timelines), **Alerts**\n(Slack/Discord/webhook with dedup), **Settings** (policy export/import as JSON, audit log),\n**Evaluation** (the dataset comparison of all detectors), plus **Incidents**, **Reports**, **Honeypots & Leaks** and bot/reputation panels on **Threats**. Known issue: the demo generator sends\nrequests in seconds, so the behavior detector flags ~55% of the demo traffic; a paced replay\nwould fix the demo, not the detectors.\n\n## Training on real datasets\n\nDownloaded to `data/external/` (git-ignored; sources, sizes and licence notes in\n`data/external/SOURCES.md`): FWAF, CSIC 2010 (held out, never trained on), PayloadsAllTheThings,\nSecLists Fuzzing, OWASP CRS regression tests. `detection/external_data.py` normalises, dedupes\nacross sources before any split and makes attack and benign text the same shape; headers are\nnever used. `.venv/bin/python -m detection.run_external` evaluates.\n\nHeld-out CSIC 2010 (25k requests, threshold 0.5): old model AUC 0.64 / recall 19% / false alarms\n0.2%; trained on everything AUC 0.63 / recall 20% / 0.2% (with the 12k hard negatives; 21% / 0.1% without); own rules recall 15%. Recall is low for\nevery detector because ~13.5k of the 15.4k CSIC anomalies are structural (renamed parameters,\nextra path segments), not payload text. On the ~3k classifiable payload requests the models catch\n95-100%. Catching the structural ones needs a schema / unknown-parameter check (API security), the\nnext feature. Leakage: a shape-only model (lengths, slashes, character shares) scored AUC 0.91 inside training\nbut 0.38 on CSIC, so the in-training leave-family-out cross-validation (AUC 0.99, recall 95.4%, 3.4% false alarms; harmless FWAF lines 0.6%, the 94 hand-made sentences 6.4%, CRS \"negative\" tests 50.8%) is inflated; quote CSIC only. Weak spot: held-out\nharmless text with heavy punctuation is still flagged too often (5.5% on the 200-sentence blind set after two rounds of fixes, now spent; see\nthe payload classifier section).\n\n## Generate a dataset\n\nTerminal 1 -- start the vulnerable API (restart it between runs for a clean state):\n\n```bash\n.venv/bin/uvicorn target_api.app:app --host 127.0.0.1 --port 8000\n```\n\nTerminal 2 -- generate traffic:\n\n```bash\n.venv/bin/python -m traffic.generate --seed 42\n```\n\nOutput: `data/dataset.csv` with one row per request: what the server saw\n(method, path, query, body, user agent, status, size, time) plus the ground-truth\n`label` (0 normal / 1 attack), `attack_type` and evasion `variant`.\n\n## Layout\n\n```\ncommon/seed.py          shared seed data (users, products, orders)\ntarget_api/app.py       intentionally vulnerable FastAPI app (local only, fake data)\ntraffic/payloads.py     attack payload catalogue (with evasion variants) + harmless text for training\ntraffic/generate.py     simulates users + attackers, writes data/dataset.csv\ndetection/rules.py      rules detector: signature rules + rate/login-failure rules, CRS-style scoring\ndetection/ml_payload.py supervised payload classifier (features + model + grouped cross-validation)\ndetection/ml_behavior.py unsupervised behavior model (rolling per-client features + Isolation Forest)\ndetection/schema.py     API schema detector (learned or OpenAPI)\ndetection/fusion.py     noisy-OR score fusion\ndetection/external_data.py  loaders/dedupe for real datasets (FWAF, CSIC 2010, payload corpora)\ndetection/tokens.py                        token-class (parser-style) features\ndetection/benign_text.py, harmless_set.py  hard-negative generator and the blind harmless test set\ndetection/run_*.py      evaluation scripts (rules, waf, ml, behavior, novel, fusion, external, schema)\ndetection/metrics.py, report.py  shared metrics and report printing\nwafgw/                  reverse-proxy WAF gateway (engine, proxy, event store, admin API, training)\ndashboard/              management console (FastAPI + vanilla-JS single page) and the evaluation view\nwaf/                    Coraza + OWASP CRS inspection proxy (Go, built and run in Docker)\ndocs/ARCHITECTURE.md    request-flow diagram and detector coverage table\ntests/                  unit tests (no models or downloaded data needed)\ndata/                   demo dataset and predictions; data/external/ (git-ignored) holds real datasets\n.github/workflows/ci.yml  runs the tests on Python 3.11 and 3.12\n```\n\n## Roadmap\n\n1. Foundation (done): vulnerable demo API + labeled traffic generator\n2. Rules-based detector (done) and the Coraza + OWASP CRS baseline (done)\n3. AI: supervised payload classifier and unsupervised behavior model (done)\n4. Score fusion + evaluation (done)\n5. Management console (done)\n6. Reverse-proxy WAF gateway, training on real datasets, API schema detection (done)\n7. Next: TLS termination, Coraza chained into the gateway, shared state across gateway copies, response-side leak detection, paced demo replay, a blind set for each further model change.\n\n## Attacks covered\n\nSQL injection, XSS (stored), path traversal, command injection (real-data model only), mass assignment,\nBOLA/IDOR, brute force / credential stuffing, structural API anomalies (unknown/renamed parameters, odd paths).\n\n## Safety\n\nThe demo API is vulnerable on purpose. It only uses an in-memory database and a\nfake file system, and must only be bound to 127.0.0.1. Never deploy it. The gateway admin API\nrefuses to start without `WAF_ADMIN_TOKEN`; the console has no login unless `CONSOLE_PASSWORD` is set,\nso keep it on localhost.\n\n## Contributors\n\n- [Aymane Elouafi](https://github.com/aymane-elouafi) -- project owner\n- Claude (Anthropic) -- AI pair programmer; co-author of the commits\n",
+ "readme": "",
  "milestones": [
   {
    "label": "Foundation",
@@ -279,9 +279,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 387.844,
@@ -293,11 +293,11 @@
     "a": "path_traversal",
     "s": [
      0.5,
-     1,
-     0.91,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 1344.857,
@@ -310,10 +310,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 1361.812,
@@ -326,10 +326,10 @@
     "s": [
      0,
      0,
-     0.97,
-     0.03
+     0,
+     0
     ],
-    "r": 0.97
+    "r": 0
    },
    {
     "t": 1364.488,
@@ -342,10 +342,10 @@
     "s": [
      0,
      0,
-     0.97,
-     0.03
+     0,
+     0
     ],
-    "r": 0.97
+    "r": 0
    },
    {
     "t": 1398.211,
@@ -359,9 +359,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 1429.084,
@@ -375,9 +375,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 1587.753,
@@ -391,9 +391,9 @@
      0,
      0,
      0,
-     0.06
+     0
     ],
-    "r": 0.06
+    "r": 0
    },
    {
     "t": 1597.816,
@@ -407,9 +407,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 1639.779,
@@ -422,10 +422,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 1774.239,
@@ -439,9 +439,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 1889.765,
@@ -455,9 +455,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 2195.529,
@@ -470,10 +470,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.09
+     0,
+     0
     ],
-    "r": 0.1
+    "r": 0
    },
    {
     "t": 3058.999,
@@ -487,9 +487,9 @@
      0,
      0,
      0,
-     0.13
+     0
     ],
-    "r": 0.13
+    "r": 0
    },
    {
     "t": 4762.136,
@@ -503,9 +503,9 @@
      0,
      0,
      0,
-     0.05
+     0
     ],
-    "r": 0.05
+    "r": 0
    },
    {
     "t": 4826.702,
@@ -519,9 +519,9 @@
      0,
      0,
      0,
-     0.08
+     0
     ],
-    "r": 0.08
+    "r": 0
    },
    {
     "t": 4847.697,
@@ -535,9 +535,9 @@
      0,
      0,
      0,
-     0.23
+     0
     ],
-    "r": 0.24
+    "r": 0
    },
    {
     "t": 4854.415,
@@ -551,9 +551,9 @@
      0,
      0,
      0,
-     0.21
+     0
     ],
-    "r": 0.21
+    "r": 0
    },
    {
     "t": 5036.586,
@@ -566,10 +566,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.05
+    "r": 0
    },
    {
     "t": 5079.346,
@@ -583,9 +583,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 5090.032,
@@ -599,9 +599,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 5143.157,
@@ -615,9 +615,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 5157.822,
@@ -629,9 +629,9 @@
     "a": "sqli",
     "s": [
      1,
-     1,
-     0.99,
-     0.13
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -647,9 +647,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 5304.477,
@@ -663,9 +663,9 @@
      0,
      0,
      0,
-     0.23
+     0
     ],
-    "r": 0.23
+    "r": 0
    },
    {
     "t": 5472.77,
@@ -679,9 +679,9 @@
      0,
      0,
      0,
-     0.13
+     0
     ],
-    "r": 0.13
+    "r": 0
    },
    {
     "t": 5489.102,
@@ -695,9 +695,9 @@
      0,
      0,
      0,
-     0.13
+     0
     ],
-    "r": 0.13
+    "r": 0
    },
    {
     "t": 5492.205,
@@ -711,9 +711,9 @@
      0,
      0,
      0,
-     0.13
+     0
     ],
-    "r": 0.13
+    "r": 0
    },
    {
     "t": 7123.901,
@@ -726,10 +726,10 @@
     "s": [
      0,
      0,
-     0.97,
-     0.03
+     0,
+     0
     ],
-    "r": 0.97
+    "r": 0
    },
    {
     "t": 8484.678,
@@ -743,9 +743,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 8605.08,
@@ -759,9 +759,9 @@
      0,
      0,
      0,
-     0.06
+     0
     ],
-    "r": 0.06
+    "r": 0
    },
    {
     "t": 8804.874,
@@ -774,10 +774,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.27
+     0,
+     0
     ],
-    "r": 0.27
+    "r": 0
    },
    {
     "t": 8807.437,
@@ -790,10 +790,10 @@
     "s": [
      0.5,
      0,
-     0.16,
-     0.32
+     0,
+     0
     ],
-    "r": 0.72
+    "r": 0.5
    },
    {
     "t": 8809.066,
@@ -806,10 +806,10 @@
     "s": [
      0.5,
      0,
-     0.01,
-     0.35
+     0,
+     0
     ],
-    "r": 0.68
+    "r": 0.5
    },
    {
     "t": 8815.205,
@@ -822,8 +822,8 @@
     "s": [
      1,
      0,
-     0.01,
-     0.4
+     0,
+     0
     ],
     "r": 1
    },
@@ -838,8 +838,8 @@
     "s": [
      1,
      0,
-     0.01,
-     0.49
+     0,
+     0
     ],
     "r": 1
    },
@@ -853,11 +853,11 @@
     "a": "path_traversal",
     "s": [
      0.5,
-     1,
-     0.99,
-     0.32
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 8959.366,
@@ -869,9 +869,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.27
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -887,9 +887,9 @@
      0,
      0,
      0,
-     0.14
+     0
     ],
-    "r": 0.14
+    "r": 0
    },
    {
     "t": 9993.85,
@@ -903,9 +903,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 10026.89,
@@ -917,11 +917,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 11129.599,
@@ -935,9 +935,9 @@
      0,
      0,
      0,
-     0.07
+     0
     ],
-    "r": 0.07
+    "r": 0
    },
    {
     "t": 11392.605,
@@ -951,9 +951,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 11493.032,
@@ -967,9 +967,9 @@
      0,
      0,
      0,
-     0.06
+     0
     ],
-    "r": 0.06
+    "r": 0
    },
    {
     "t": 12202.575,
@@ -982,10 +982,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 12260.234,
@@ -999,9 +999,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 12507.604,
@@ -1014,10 +1014,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 12571.032,
@@ -1029,11 +1029,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.13
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 12911.448,
@@ -1046,10 +1046,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 12912.803,
@@ -1061,9 +1061,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -1077,11 +1077,11 @@
     "a": "path_traversal",
     "s": [
      0.5,
-     1,
-     0.91,
-     0.19
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 15805.007,
@@ -1095,9 +1095,9 @@
      0,
      0,
      0,
-     0.34
+     0
     ],
-    "r": 0.35
+    "r": 0
    },
    {
     "t": 15851.513,
@@ -1111,9 +1111,9 @@
      0,
      0,
      0,
-     0.45
+     0
     ],
-    "r": 0.45
+    "r": 0
    },
    {
     "t": 15893.497,
@@ -1127,9 +1127,9 @@
      0,
      0,
      0,
-     0.45
+     0
     ],
-    "r": 0.45
+    "r": 0
    },
    {
     "t": 15958.79,
@@ -1142,10 +1142,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.18
+     0,
+     0
     ],
-    "r": 0.19
+    "r": 0
    },
    {
     "t": 15959.508,
@@ -1159,9 +1159,9 @@
      0,
      0,
      0,
-     0.55
+     0
     ],
-    "r": 0.55
+    "r": 0
    },
    {
     "t": 16209.095,
@@ -1174,10 +1174,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.07
+     0,
+     0
     ],
-    "r": 0.08
+    "r": 0
    },
    {
     "t": 16681.464,
@@ -1189,9 +1189,9 @@
     "a": "sqli",
     "s": [
      1,
-     1,
-     0.99,
-     0.03
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -1205,11 +1205,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.1
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 16741.88,
@@ -1221,11 +1221,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     0.5,
-     1,
-     0.23
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 16749.837,
@@ -1238,10 +1238,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.24
+     0,
+     0
     ],
-    "r": 0.25
+    "r": 0
    },
    {
     "t": 17265.736,
@@ -1255,9 +1255,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 17412.075,
@@ -1271,9 +1271,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 17820.129,
@@ -1287,9 +1287,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 18277.799,
@@ -1301,11 +1301,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.22
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 18504.905,
@@ -1319,9 +1319,9 @@
      0,
      0,
      0,
-     0.09
+     0
     ],
-    "r": 0.09
+    "r": 0
    },
    {
     "t": 19454.173,
@@ -1335,9 +1335,9 @@
      0,
      0,
      0,
-     0.13
+     0
     ],
-    "r": 0.13
+    "r": 0
    },
    {
     "t": 19476.969,
@@ -1351,9 +1351,9 @@
      0,
      0,
      0,
-     0.09
+     0
     ],
-    "r": 0.1
+    "r": 0
    },
    {
     "t": 19499.53,
@@ -1367,9 +1367,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 19540.656,
@@ -1383,9 +1383,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 19555.676,
@@ -1398,10 +1398,10 @@
     "s": [
      0,
      0,
-     0.02,
-     0.03
+     0,
+     0
     ],
-    "r": 0.05
+    "r": 0
    },
    {
     "t": 20533.777,
@@ -1415,9 +1415,9 @@
      0,
      0,
      0,
-     0.05
+     0
     ],
-    "r": 0.05
+    "r": 0
    },
    {
     "t": 22620.114,
@@ -1429,11 +1429,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 22673.982,
@@ -1445,11 +1445,11 @@
     "a": "xss",
     "s": [
      0.5,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 22943.87,
@@ -1462,10 +1462,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.29
+     0,
+     0
     ],
-    "r": 0.29
+    "r": 0
    },
    {
     "t": 22954.604,
@@ -1478,8 +1478,8 @@
     "s": [
      1,
      0,
-     0.01,
-     0.41
+     0,
+     0
     ],
     "r": 1
    },
@@ -1494,8 +1494,8 @@
     "s": [
      1,
      0,
-     0.01,
-     0.47
+     0,
+     0
     ],
     "r": 1
    },
@@ -1511,9 +1511,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 23970.708,
@@ -1527,9 +1527,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 23981.578,
@@ -1543,9 +1543,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 24075.91,
@@ -1559,9 +1559,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 24192.315,
@@ -1575,9 +1575,9 @@
      0,
      0,
      0,
-     0.09
+     0
     ],
-    "r": 0.09
+    "r": 0
    },
    {
     "t": 25072.761,
@@ -1591,9 +1591,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 25481.105,
@@ -1607,9 +1607,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 25505.394,
@@ -1623,9 +1623,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 25610.904,
@@ -1639,9 +1639,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 25739.536,
@@ -1655,9 +1655,9 @@
      0,
      0,
      0,
-     0.07
+     0
     ],
-    "r": 0.07
+    "r": 0
    },
    {
     "t": 27325.803,
@@ -1671,9 +1671,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 27433.72,
@@ -1687,9 +1687,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 27539.794,
@@ -1702,10 +1702,10 @@
     "s": [
      0,
      0,
-     0.05,
-     0.07
+     0,
+     0
     ],
-    "r": 0.12
+    "r": 0
    },
    {
     "t": 28304.826,
@@ -1718,10 +1718,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 28511.577,
@@ -1735,9 +1735,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 28585.829,
@@ -1751,9 +1751,9 @@
      0,
      0,
      0,
-     0.16
+     0
     ],
-    "r": 0.16
+    "r": 0
    },
    {
     "t": 28795.097,
@@ -1767,9 +1767,9 @@
      0,
      0,
      0,
-     0.07
+     0
     ],
-    "r": 0.07
+    "r": 0
    },
    {
     "t": 29183.608,
@@ -1783,9 +1783,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 29246.483,
@@ -1798,10 +1798,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.07
+     0,
+     0
     ],
-    "r": 0.08
+    "r": 0
    },
    {
     "t": 30143.542,
@@ -1815,9 +1815,9 @@
      0,
      0,
      0,
-     0.11
+     0
     ],
-    "r": 0.11
+    "r": 0
    },
    {
     "t": 30151.965,
@@ -1829,11 +1829,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.12
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 30403.549,
@@ -1847,9 +1847,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 30507.356,
@@ -1862,10 +1862,10 @@
     "s": [
      0,
      0,
-     0.96,
-     0.03
+     0,
+     0
     ],
-    "r": 0.96
+    "r": 0
    },
    {
     "t": 30531.925,
@@ -1879,9 +1879,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 30752.663,
@@ -1894,10 +1894,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 31131.757,
@@ -1911,9 +1911,9 @@
      0,
      0,
      0,
-     0.14
+     0
     ],
-    "r": 0.14
+    "r": 0
    },
    {
     "t": 31252.007,
@@ -1927,9 +1927,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 31421.827,
@@ -1942,10 +1942,10 @@
     "s": [
      0.5,
      0,
-     0.01,
-     0.33
+     0,
+     0
     ],
-    "r": 0.67
+    "r": 0.5
    },
    {
     "t": 31423.453,
@@ -1958,10 +1958,10 @@
     "s": [
      0.5,
      0,
-     0.01,
-     0.34
+     0,
+     0
     ],
-    "r": 0.67
+    "r": 0.5
    },
    {
     "t": 31426.217,
@@ -1974,8 +1974,8 @@
     "s": [
      1,
      0,
-     0.01,
-     0.38
+     0,
+     0
     ],
     "r": 1
    },
@@ -1990,10 +1990,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 32448.25,
@@ -2007,9 +2007,9 @@
      0,
      0,
      0,
-     0.14
+     0
     ],
-    "r": 0.14
+    "r": 0
    },
    {
     "t": 32849.26,
@@ -2021,11 +2021,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 32867.726,
@@ -2037,11 +2037,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 33718.587,
@@ -2055,9 +2055,9 @@
      0,
      0,
      0,
-     0.28
+     0
     ],
-    "r": 0.28
+    "r": 0
    },
    {
     "t": 33721.8,
@@ -2071,9 +2071,9 @@
      0,
      0,
      0,
-     0.35
+     0
     ],
-    "r": 0.35
+    "r": 0
    },
    {
     "t": 33886.014,
@@ -2087,9 +2087,9 @@
      0,
      0,
      0,
-     0.16
+     0
     ],
-    "r": 0.16
+    "r": 0
    },
    {
     "t": 33920.012,
@@ -2102,10 +2102,10 @@
     "s": [
      0,
      0,
-     0.03,
-     0.03
+     0,
+     0
     ],
-    "r": 0.07
+    "r": 0
    },
    {
     "t": 34186.198,
@@ -2119,9 +2119,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 34730.142,
@@ -2133,11 +2133,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 34884.827,
@@ -2151,9 +2151,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 34892.853,
@@ -2167,9 +2167,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 34902.821,
@@ -2182,10 +2182,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 34907.498,
@@ -2198,10 +2198,10 @@
     "s": [
      0,
      0,
-     0.97,
-     0.03
+     0,
+     0
     ],
-    "r": 0.97
+    "r": 0
    },
    {
     "t": 35530.654,
@@ -2214,10 +2214,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 36271.861,
@@ -2229,9 +2229,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -2245,11 +2245,11 @@
     "a": "path_traversal",
     "s": [
      0.5,
-     1,
-     0.95,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 36293.072,
@@ -2261,11 +2261,11 @@
     "a": "path_traversal",
     "s": [
      0.5,
-     1,
-     0.99,
-     0.19
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 37156.13,
@@ -2279,9 +2279,9 @@
      0,
      0,
      0,
-     0.51
+     0
     ],
-    "r": 0.51
+    "r": 0
    },
    {
     "t": 37164.53,
@@ -2295,9 +2295,9 @@
      0,
      0,
      0,
-     0.58
+     0
     ],
-    "r": 0.58
+    "r": 0
    },
    {
     "t": 37995.279,
@@ -2311,9 +2311,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 38008.442,
@@ -2327,9 +2327,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 38059.689,
@@ -2343,9 +2343,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 38093.694,
@@ -2359,9 +2359,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 38145.33,
@@ -2375,9 +2375,9 @@
      0,
      0,
      0,
-     0.14
+     0
     ],
-    "r": 0.14
+    "r": 0
    },
    {
     "t": 38152.927,
@@ -2391,9 +2391,9 @@
      0,
      0,
      0,
-     0.06
+     0
     ],
-    "r": 0.06
+    "r": 0
    },
    {
     "t": 39671.888,
@@ -2406,10 +2406,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 42269.181,
@@ -2422,10 +2422,10 @@
     "s": [
      0,
      0,
-     0.04,
-     0.07
+     0,
+     0
     ],
-    "r": 0.11
+    "r": 0
    },
    {
     "t": 42645.317,
@@ -2437,11 +2437,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 42679.776,
@@ -2453,11 +2453,11 @@
     "a": "sqli",
     "s": [
      0.6,
-     0.5,
-     1,
-     0.24
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.6
    },
    {
     "t": 42782.943,
@@ -2469,11 +2469,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 43195.839,
@@ -2485,9 +2485,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.32
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -2503,9 +2503,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 44377.5,
@@ -2519,9 +2519,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 44400.682,
@@ -2535,9 +2535,9 @@
      0,
      0,
      0,
-     0.12
+     0
     ],
-    "r": 0.12
+    "r": 0
    },
    {
     "t": 44583.381,
@@ -2551,9 +2551,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 44664.375,
@@ -2567,9 +2567,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 44723.801,
@@ -2583,9 +2583,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 45412.26,
@@ -2597,11 +2597,11 @@
     "a": "sqli",
     "s": [
      0.5,
-     0.5,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 46337.013,
@@ -2614,10 +2614,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 46497.192,
@@ -2631,9 +2631,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 46555.18,
@@ -2647,9 +2647,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 47010.787,
@@ -2663,9 +2663,9 @@
      0,
      0,
      0,
-     0.33
+     0
     ],
-    "r": 0.33
+    "r": 0
    },
    {
     "t": 47135.549,
@@ -2677,9 +2677,9 @@
     "a": "sqli",
     "s": [
      1,
-     1,
-     1,
-     0.12
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -2695,9 +2695,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 47852.441,
@@ -2711,9 +2711,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 48673.372,
@@ -2727,9 +2727,9 @@
      0,
      0,
      0,
-     0.2
+     0
     ],
-    "r": 0.2
+    "r": 0
    },
    {
     "t": 48690.98,
@@ -2741,11 +2741,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     1,
-     1,
-     0.26
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 50264.936,
@@ -2759,9 +2759,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 50848.159,
@@ -2773,9 +2773,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.28
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -2790,10 +2790,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 53568.5,
@@ -2807,9 +2807,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 54768.849,
@@ -2822,10 +2822,10 @@
     "s": [
      0,
      0,
-     0.03,
-     0.03
+     0,
+     0
     ],
-    "r": 0.07
+    "r": 0
    },
    {
     "t": 54818.102,
@@ -2838,10 +2838,10 @@
     "s": [
      0,
      0,
-     0.02,
-     0.03
+     0,
+     0
     ],
-    "r": 0.05
+    "r": 0
    },
    {
     "t": 54851.323,
@@ -2854,10 +2854,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 55045.824,
@@ -2869,11 +2869,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     1,
-     1,
-     0.24
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 55379.708,
@@ -2885,11 +2885,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 55402.138,
@@ -2901,11 +2901,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 55522.212,
@@ -2919,9 +2919,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 56269.934,
@@ -2934,10 +2934,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 56603.211,
@@ -2951,9 +2951,9 @@
      0,
      0,
      0,
-     0.28
+     0
     ],
-    "r": 0.28
+    "r": 0
    },
    {
     "t": 56773.591,
@@ -2967,9 +2967,9 @@
      0,
      0,
      0,
-     0.43
+     0
     ],
-    "r": 0.43
+    "r": 0
    },
    {
     "t": 56775.779,
@@ -2983,9 +2983,9 @@
      0,
      0,
      0,
-     0.48
+     0
     ],
-    "r": 0.48
+    "r": 0
    },
    {
     "t": 56791.569,
@@ -2999,9 +2999,9 @@
      0,
      0,
      0,
-     0.59
+     0
     ],
-    "r": 0.59
+    "r": 0
    },
    {
     "t": 56792.225,
@@ -3015,9 +3015,9 @@
      0,
      0,
      0,
-     0.6
+     0
     ],
-    "r": 0.6
+    "r": 0
    },
    {
     "t": 58005.158,
@@ -3031,9 +3031,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 58027.481,
@@ -3046,10 +3046,10 @@
     "s": [
      0,
      0,
-     0.96,
-     0.03
+     0,
+     0
     ],
-    "r": 0.96
+    "r": 0
    },
    {
     "t": 58049.984,
@@ -3062,10 +3062,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 58052.123,
@@ -3078,10 +3078,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 58351.56,
@@ -3095,9 +3095,9 @@
      0,
      0,
      0,
-     0.06
+     0
     ],
-    "r": 0.06
+    "r": 0
    },
    {
     "t": 58359.432,
@@ -3110,10 +3110,10 @@
     "s": [
      0,
      0,
-     0.02,
-     0.19
+     0,
+     0
     ],
-    "r": 0.2
+    "r": 0
    },
    {
     "t": 58466.282,
@@ -3127,9 +3127,9 @@
      0,
      0,
      0,
-     0.07
+     0
     ],
-    "r": 0.08
+    "r": 0
    },
    {
     "t": 58807.082,
@@ -3143,9 +3143,9 @@
      0,
      0,
      0,
-     0.14
+     0
     ],
-    "r": 0.14
+    "r": 0
    },
    {
     "t": 58913.086,
@@ -3157,11 +3157,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 58927.922,
@@ -3173,11 +3173,11 @@
     "a": "xss",
     "s": [
      0.5,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 59053.739,
@@ -3190,10 +3190,10 @@
     "s": [
      0,
      0,
-     0.96,
-     0.03
+     0,
+     0
     ],
-    "r": 0.96
+    "r": 0
    },
    {
     "t": 59181.793,
@@ -3207,9 +3207,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 59229.59,
@@ -3222,10 +3222,10 @@
     "s": [
      0,
      0,
-     0.97,
-     0.03
+     0,
+     0
     ],
-    "r": 0.97
+    "r": 0
    },
    {
     "t": 59240.362,
@@ -3239,9 +3239,9 @@
      0,
      0,
      0,
-     0.14
+     0
     ],
-    "r": 0.14
+    "r": 0
    },
    {
     "t": 59293.572,
@@ -3255,9 +3255,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 59349.445,
@@ -3271,9 +3271,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 59642.545,
@@ -3287,9 +3287,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 59683.355,
@@ -3303,9 +3303,9 @@
      0,
      0,
      0,
-     0.06
+     0
     ],
-    "r": 0.06
+    "r": 0
    },
    {
     "t": 59841.269,
@@ -3319,9 +3319,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 59971.623,
@@ -3334,10 +3334,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 60312.305,
@@ -3351,9 +3351,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 60341.564,
@@ -3367,9 +3367,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 61339.569,
@@ -3381,9 +3381,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.23
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -3399,9 +3399,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 61766.899,
@@ -3415,9 +3415,9 @@
      0,
      0,
      0,
-     0.11
+     0
     ],
-    "r": 0.11
+    "r": 0
    },
    {
     "t": 61837.413,
@@ -3429,11 +3429,11 @@
     "a": "path_traversal",
     "s": [
      0.5,
-     1,
-     0.99,
-     0.19
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 61839.026,
@@ -3445,9 +3445,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.18
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -3462,10 +3462,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.27
+     0,
+     0
     ],
-    "r": 0.27
+    "r": 0
    },
    {
     "t": 62458.997,
@@ -3478,8 +3478,8 @@
     "s": [
      1,
      0,
-     0.01,
-     0.42
+     0,
+     0
     ],
     "r": 1
    },
@@ -3494,8 +3494,8 @@
     "s": [
      1,
      0,
-     0.01,
-     0.49
+     0,
+     0
     ],
     "r": 1
    },
@@ -3509,11 +3509,11 @@
     "a": "xss",
     "s": [
      0.5,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 63117.082,
@@ -3526,10 +3526,10 @@
     "s": [
      0,
      0,
-     0.04,
-     0.03
+     0,
+     0
     ],
-    "r": 0.07
+    "r": 0
    },
    {
     "t": 63137.213,
@@ -3543,9 +3543,9 @@
      0,
      0,
      0,
-     0.52
+     0
     ],
-    "r": 0.52
+    "r": 0
    },
    {
     "t": 63142.146,
@@ -3559,9 +3559,9 @@
      0,
      0,
      0,
-     0.54
+     0
     ],
-    "r": 0.54
+    "r": 0
    },
    {
     "t": 63158.054,
@@ -3575,9 +3575,9 @@
      0,
      0,
      0,
-     0.6
+     0
     ],
-    "r": 0.61
+    "r": 0
    },
    {
     "t": 63159.555,
@@ -3591,9 +3591,9 @@
      0,
      0,
      0,
-     0.61
+     0
     ],
-    "r": 0.61
+    "r": 0
    },
    {
     "t": 63167.149,
@@ -3607,9 +3607,9 @@
      0,
      0,
      0,
-     0.61
+     0
     ],
-    "r": 0.61
+    "r": 0
    },
    {
     "t": 63431.585,
@@ -3622,10 +3622,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.08
+     0,
+     0
     ],
-    "r": 0.09
+    "r": 0
    },
    {
     "t": 63539.92,
@@ -3639,9 +3639,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 63548.659,
@@ -3655,9 +3655,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 63550.824,
@@ -3671,9 +3671,9 @@
      0,
      0,
      0,
-     0.11
+     0
     ],
-    "r": 0.11
+    "r": 0
    },
    {
     "t": 63587.508,
@@ -3687,9 +3687,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 63790.697,
@@ -3701,9 +3701,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.37
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -3719,9 +3719,9 @@
      0,
      0,
      0,
-     0.09
+     0
     ],
-    "r": 0.09
+    "r": 0
    },
    {
     "t": 64382.973,
@@ -3735,9 +3735,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 64566.657,
@@ -3750,10 +3750,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 65049.013,
@@ -3767,9 +3767,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 65189.068,
@@ -3782,10 +3782,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 65217.539,
@@ -3799,9 +3799,9 @@
      0,
      0,
      0,
-     0.05
+     0
     ],
-    "r": 0.05
+    "r": 0
    },
    {
     "t": 65303.764,
@@ -3815,9 +3815,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 65304.073,
@@ -3830,10 +3830,10 @@
     "s": [
      0.5,
      0,
-     0.24,
-     0.3
+     0,
+     0
     ],
-    "r": 0.74
+    "r": 0.5
    },
    {
     "t": 68019.853,
@@ -3847,9 +3847,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 68449.255,
@@ -3863,9 +3863,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 68557.307,
@@ -3879,9 +3879,9 @@
      0,
      0,
      0,
-     0.16
+     0
     ],
-    "r": 0.17
+    "r": 0
    },
    {
     "t": 68650.869,
@@ -3895,9 +3895,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 68670.656,
@@ -3911,9 +3911,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 68776.103,
@@ -3927,9 +3927,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 68833.931,
@@ -3943,9 +3943,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 70463.096,
@@ -3959,9 +3959,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 72928.065,
@@ -3974,10 +3974,10 @@
     "s": [
      0.5,
      0,
-     0.01,
-     0.33
+     0,
+     0
     ],
-    "r": 0.67
+    "r": 0.5
    },
    {
     "t": 72937.327,
@@ -3990,8 +3990,8 @@
     "s": [
      1,
      0,
-     0.01,
-     0.42
+     0,
+     0
     ],
     "r": 1
    },
@@ -4006,8 +4006,8 @@
     "s": [
      1,
      0,
-     0.01,
-     0.52
+     0,
+     0
     ],
     "r": 1
    },
@@ -4022,10 +4022,10 @@
     "s": [
      0,
      0,
-     0.03,
-     0.03
+     0,
+     0
     ],
-    "r": 0.07
+    "r": 0
    },
    {
     "t": 74085.738,
@@ -4039,9 +4039,9 @@
      0,
      0,
      0,
-     0.07
+     0
     ],
-    "r": 0.07
+    "r": 0
    },
    {
     "t": 74130.609,
@@ -4053,11 +4053,11 @@
     "a": "sqli",
     "s": [
      0.5,
-     0.5,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 74305.205,
@@ -4071,9 +4071,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 74395.35,
@@ -4087,9 +4087,9 @@
      0,
      0,
      0,
-     0.1
+     0
     ],
-    "r": 0.1
+    "r": 0
    },
    {
     "t": 74931.518,
@@ -4102,10 +4102,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 75037.385,
@@ -4117,11 +4117,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 75081.697,
@@ -4133,11 +4133,11 @@
     "a": "xss",
     "s": [
      0.5,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 75128.791,
@@ -4149,11 +4149,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 75254.402,
@@ -4165,9 +4165,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.28
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -4181,11 +4181,11 @@
     "a": "sqli",
     "s": [
      0.5,
-     0.5,
-     1,
-     0.24
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 75488.235,
@@ -4197,11 +4197,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     0.5,
-     1,
-     0.16
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 75493.948,
@@ -4214,10 +4214,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.27
+     0,
+     0
     ],
-    "r": 0.28
+    "r": 0
    },
    {
     "t": 75880.213,
@@ -4231,9 +4231,9 @@
      0,
      0,
      0,
-     0.05
+     0
     ],
-    "r": 0.05
+    "r": 0
    },
    {
     "t": 76261.712,
@@ -4247,9 +4247,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 76269.201,
@@ -4263,9 +4263,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 76391.151,
@@ -4277,11 +4277,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.12
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 76394.701,
@@ -4293,11 +4293,11 @@
     "a": "sqli",
     "s": [
      0.5,
-     0.5,
-     1,
-     0.22
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 76658.613,
@@ -4311,9 +4311,9 @@
      0,
      0,
      0,
-     0.3
+     0
     ],
-    "r": 0.3
+    "r": 0
    },
    {
     "t": 76677.168,
@@ -4327,9 +4327,9 @@
      0,
      0,
      0,
-     0.27
+     0
     ],
-    "r": 0.27
+    "r": 0
    },
    {
     "t": 76817.717,
@@ -4341,11 +4341,11 @@
     "a": "xss",
     "s": [
      0.5,
-     1,
-     0.99,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 76855.434,
@@ -4358,10 +4358,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.03
+     0,
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 77123.664,
@@ -4374,10 +4374,10 @@
     "s": [
      0,
      0,
-     0.99,
-     0.03
+     0,
+     0
     ],
-    "r": 0.99
+    "r": 0
    },
    {
     "t": 78600.866,
@@ -4391,9 +4391,9 @@
      0,
      0,
      0,
-     0.08
+     0
     ],
-    "r": 0.08
+    "r": 0
    },
    {
     "t": 79099.742,
@@ -4405,11 +4405,11 @@
     "a": "xss",
     "s": [
      0.8,
-     1,
-     1,
-     0.03
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 80052.251,
@@ -4421,11 +4421,11 @@
     "a": "path_traversal",
     "s": [
      0.5,
-     1,
-     0.99,
-     0.32
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.5
    },
    {
     "t": 80062.517,
@@ -4437,9 +4437,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.28
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -4453,9 +4453,9 @@
     "a": "path_traversal",
     "s": [
      1,
-     1,
-     1,
-     0.27
+     0,
+     0,
+     0
     ],
     "r": 1
    },
@@ -4470,10 +4470,10 @@
     "s": [
      0,
      0,
-     0.01,
-     0.27
+     0,
+     0
     ],
-    "r": 0.28
+    "r": 0
    },
    {
     "t": 80141.179,
@@ -4486,10 +4486,10 @@
     "s": [
      0,
      0,
-     0.02,
-     0.03
+     0,
+     0
     ],
-    "r": 0.06
+    "r": 0
    },
    {
     "t": 80236.922,
@@ -4503,9 +4503,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.04
+    "r": 0
    },
    {
     "t": 80358.553,
@@ -4519,9 +4519,9 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    },
    {
     "t": 81941.689,
@@ -4533,11 +4533,11 @@
     "a": "sqli",
     "s": [
      0.8,
-     1,
-     0.99,
-     0.1
+     0,
+     0,
+     0
     ],
-    "r": 1
+    "r": 0.8
    },
    {
     "t": 82868.484,
@@ -4551,11 +4551,11 @@
      0,
      0,
      0,
-     0.03
+     0
     ],
-    "r": 0.03
+    "r": 0
    }
   ]
  },
- "synced_at": "2026-11-21T23:56:57.671Z"
+ "synced_at": "2026-12-27T20:04:17.647Z"
 }

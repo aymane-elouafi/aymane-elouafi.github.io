@@ -393,7 +393,7 @@
    "url": "https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/commit/f7022469442d719bba0c069c9bb090bef1c15441"
   }
  ],
- "readme": "# recon-agent\n\nAn agentic recon & footprinting assistant for **authorized** network pentesting\n(HTB labs, internal/external engagements). You give it a scope; it scans in-scope\nhosts, enumerates each service, looks up public exploits for the versions it finds,\nand writes a report. It runs its tools inside a locked-down Kali container and uses\na **local** LLM.\n\n> **Authorized use only.** The agent refuses any target not in `scope.yaml`, and the\n> container firewall physically drops traffic to anything out of scope. It performs\n> recon and enumeration only — it does **not** run exploits. Exploit matches in the\n> report are leads for your own manual, authorized follow-up.\n\n## How it works\n\n```\nPlanner (rules + optional LLM advice)\n  → approval gate (autonomy tier)\n    → Sandbox: validate binary + scope + no shell metachars\n      → Kali container (firewall = scope only)\n        → parse output → state map (SQLite) → findings\n          → Markdown report\n```\n\nThe design is deliberately **not** \"let the model run commands\". A small local model\n(tested: a 9B on an 8 GB GPU) is not reliable enough to decide what is vulnerable, so:\n\n- **Discovery, per-service enumeration and exploit lookup are rule-based** — they always run.\n- **The LLM only advises** (suggests at most one extra step from the fixed tool list,\n  validated against scope before it can run) and helps write up results.\n- **Safety is structural, not prompt-based:** an allowlist of binaries, scope checks on\n  every IP in every command, no shell (argv only), and a container that can't route off-scope.\n\n## Setup\n\n```bash\ncd recon-agent\npython3 -m venv .venv && . .venv/bin/activate\npip install -r requirements.txt\ndocker build -t recon-agent-kali:latest kali/      # one-time (large)\npython -m agent.cli doctor                          # check prerequisites\n```\n\nPoint an OpenAI-compatible local LLM at the defaults (LM Studio on :1234), or set\n`RECON_LLM_URL` / `RECON_LLM_MODEL`. The agent runs without an LLM too (rule-based only).\n\n## Run\n\n```bash\ncp config/scope.example.yaml config/scope.yaml      # then edit targets + authorized_by\npython -m agent.cli run --scope config/scope.yaml   # CLI, asks before gated steps\n```\n\nWeb UI (start runs, watch live, approve steps, read the report):\n\n```bash\nuvicorn web.app:app --host 127.0.0.1 --port 8700\n# open http://127.0.0.1:8700\n```\n\n## Scope file\n\nSee [`config/scope.example.yaml`](config/scope.example.yaml). Key fields: `targets`\n(CIDRs/IPs), `exclude`, `autonomy` (`low`/`medium`/`high` — how much runs without\nasking; exploitation is never auto), and `limits`.\n\n## Autonomy tiers\n\n| Tier | Tools | Runs |\n|------|-------|------|\n| low | nmap, host_discovery, whatweb, smb_enum, smb_shares, nmap_nse, dns_axfr, searchsploit | auto at autonomy ≥ low |\n| medium | ffuf directory brute-force, nikto | auto at autonomy ≥ medium, else asks |\n| shell | `run_command` (ad-hoc command, allowed binary) | **always** asks — never auto |\n| exploit | `msf_exploit` (validate a known vuln with Metasploit, confirm RCE) | **always** asks (approval button) — never auto |\n\n## Knowledge base + web research (the \"brain\")\n\nBefore enumerating a service the planner consults a persistent knowledge base\n(`knowledge` table). On a miss, if research is enabled it looks the service up on the\nweb (`agent/research.py`: SearXNG → page extraction → local-embedding ranking) and\nsaves what it learns as **unverified**, promoting entries that actually produce\nfindings and demoting ones that don't — so the agent improves across runs. Web text is\nuntrusted: it can only *select* from a fixed technique vocabulary and is mapped to the\ntool allow-list; it is never turned into a command. Set `research.offline_only: true`\nto disable all web access (and for reproducible benchmarks).\n\n## Restricted shell\n\n`run_command` lets the agent (via its LLM advisor) propose a single ad-hoc command for\na case the typed tools don't cover — a specific NSE script, an `smbclient` action,\ncurling a discovered path. It goes through the exact same gate as everything else\n(binary on the allow-list, every IP in scope, no shell metacharacters — commands run\nargv-style, never through a shell) and it **always** requires operator approval.\n\n## Deep footprinting + exploit validation\n\nEach service is enumerated with **several** tools, not one (e.g. a web port runs\nwhatweb + directory brute-force + NSE `http-*` scripts + nikto; SMB runs enum4linux-ng\n+ anonymous share listing + `smb-vuln-*`), and the knowledge base / web research can add\nmore. Where a service fingerprint matches a **curated** vulnerability\n(`agent/exploits.py`, e.g. vsftpd 2.3.4, Samba 3.0.20 usermap_script, distccd,\nUnrealIRCd), the agent can **validate** it: it runs the matching Metasploit module via\n`kali/msf-run.sh` and proves code execution by running `id`/`uname` on any session it\nopens — a confirmed finding, not a guess.\n\n**This is for authorized labs only.** Exploit validation is tier `exploit`, which\n**never** runs automatically: every attempt waits in the approval queue (a red card in\nthe web UI) until you approve it, and only ever targets an in-scope host. The scope\nfirewall + command-level scope check still apply, so the exploit can only reach the\nauthorized target. `host_network: true` in a scope lets the container reach a VM on your\nown machine's networks directly (firewall skipped there; scope still enforced in-tool).\n\n## Layout\n\n```\nagent/        scope, sandbox, container, store, tools, parsers, planner, research, llm, engine, cli\nkali/         Dockerfile + firewall.sh + entrypoint.sh (the locked-down toolbox)\nweb/          FastAPI app + single-page UI\nconfig/       scope files\ndata/         SQLite DB (state + audit log + knowledge base) + per-run raw tool output\nreports/      generated Markdown reports\ntests/        logic tests (no Docker/LLM/network): python tests/test_core.py (also test_research, test_kb, test_shell)\n```\n\n## Status\n\n- **v1** — rule-based flow, typed tools, container sandbox, CLI + web UI, Markdown report.\n- **v2** — persistent knowledge base + web research (`agent/research.py`).\n- **v3** — restricted shell (`run_command`) with the approval queue.\n- **v4** — styled HTML reports + history page; deep per-service footprinting; host-network\n  mode for local VMs; Metasploit exploit validation (`msf_exploit`, approval-gated).\n\nPlanned: cross-run experience weighting, multi-host internal sweeps, benchmark scoring\non retired HTB boxes.\n",
+ "readme": "",
  "milestones": [
   {
    "label": "v1",
@@ -443,35 +443,7 @@
    "stage": "recon",
    "cmd": "nmap -Pn -sV -sC -T4 172.16.148.152",
    "path": "tests/fixtures/run25/recon-nmap.txt",
-   "lines": [
-    "Nmap scan report for 172.16.148.152",
-    "PORT      STATE  SERVICE      VERSION",
-    "22/tcp    open   ssh          OpenSSH 2.9p2 (protocol 1.99)",
-    "| sshv1: Server supports SSHv1",
-    "| ssh-hostkey: 1024 b8:74:6c:db:fd:8b:e6:66:e9:2a:2b:df:5e:6f:64:86 (RSA1)",
-    "|  1024 8f:8e:5b:81:ed:21:ab:c1:80:e1:57:a3:3c:85:c4:71 (DSA)",
-    "|  1024 ed:4e:a9:4a:06:14:ff:15:14:ce:da:3a:80:db:e2:81 (RSA)",
-    "80/tcp    open   http         Apache httpd 1.3.20 ((Unix)  (Red-Hat/Linux) mod_ssl/2.8.4 OpenSSL/0.9.6b)",
-    "| http-server-header: Apache/1.3.20 (Unix)  (Red-Hat/Linux) mod_ssl/2.8.4 OpenSSL/0.9.6b",
-    "| http-methods: Potentially risky methods: TRACE",
-    "| http-title: Test Page for the Apache Web Server on Red Hat Linux",
-    "111/tcp   open   rpcbind      2 (RPC #100000)",
-    "| rpcinfo: program version    port/proto  service",
-    "|  100000  2            111/tcp   rpcbind",
-    "|  100000  2            111/udp   rpcbind",
-    "139/tcp   open   netbios-ssn  Samba smbd (workgroup: MYGROUP)",
-    "443/tcp   open   https        Apache/1.3.20 (Unix)  (Red-Hat/Linux) mod_ssl/2.8.4 OpenSSL/0.9.6b",
-    "| sslv2: SSLv2 supported",
-    "|  ciphers:",
-    "|  SSL2_RC4_128_EXPORT40_WITH_MD5",
-    "| http-title: 400 Bad Request",
-    "| ssl-cert: Subject: commonName=localhost.localdomain/organizationName=SomeOrganization/stateOrProvinceName=SomeState/countryName=--",
-    "|  Not valid before: 2009-09-26T09:32:06",
-    "|  Not valid after:  2010-09-26T09:32:06",
-    "| ssl-date: 2026-10-15T10:26:46+00:00; -26d06h15m30s from scanner time.",
-    "| http-server-header: Apache/1.3.20 (Unix)  (Red-Hat/Linux) mod_ssl/2.8.4 OpenSSL/0.9.6b",
-    "1024/tcp  open   status       1 (RPC #100024)"
-   ]
+   "lines": []
   },
   {
    "stage": "enum",
@@ -532,35 +504,8 @@
    "stage": "lookup",
    "cmd": "msf-search samba",
    "path": "tests/fixtures/run25/msf-search-samba.txt",
-   "lines": [
-    "QUERY: samba",
-    "",
-    "Matching Modules",
-    "================",
-    "",
-    "   #   Full Name                                                    Disclosure Date  Rank       Check  Name",
-    "   -   ---------                                                    ---------------  ----       -----  ----",
-    "   0   exploit/unix/webapp/citrix_access_gateway_exec               2010-12-21       excellent  Yes    Citrix Access Gateway Command Execution",
-    "   1   exploit/windows/license/calicclnt_getconfig                  2005-03-02       average    No     Computer Associates License Client GETCONFIG Overflow",
-    "   2     \\_ target: Automatic                                       .                .          .      .",
-    "   3     \\_ target: Windows 2000 English                            .                .          .      .",
-    "   4     \\_ target: Windows XP English SP0-1                        .                .          .      .",
-    "   5     \\_ target: Windows XP English SP2                          .                .          .      .",
-    "   6     \\_ target: Windows 2003 English SP0                        .                .          .      .",
-    "   7   exploit/unix/misc/distcc_exec                                2002-02-01       excellent  Yes    DistCC Daemon Command Execution",
-    "   8   exploit/windows/smb/group_policy_startup                     2015-01-26       manual     No     Group Policy Script Execution From Shared Resource",
-    "   9     \\_ target: Windows x86                                     .                .          .      .",
-    "   10    \\_ target: Windows x64                                     .                .          .      .",
-    "   11  exploit/windows/fileformat/ms14_060_sandworm                 2014-10-14       excellent  No     MS14-060 Microsoft Windows OLE Package Manager Code Execution",
-    "   12  exploit/unix/http/quest_kace_systems_management_rce          2018-05-31       excellent  Yes    Quest KACE Systems Management Command Injection",
-    "   13  exploit/multi/samba/usermap_script                           2007-05-14       excellent  No     Samba \"username map script\" Command Execution",
-    "   14  exploit/multi/samba/nttrans                                  2003-04-07       average    No     Samba 2.2.2 - 2.2.6 nttrans Buffer Overflow",
-    "   15  exploit/linux/samba/setinfopolicy_heap                       2012-04-10       normal     Yes    Samba SetInformationPolicy AuditEventsInfo Heap Overflow",
-    "   16    \\_ target: 2:3.5.11~dfsg-1ubuntu2 on Ubuntu Server 11.10   .                .          .      .",
-    "   17    \\_ target: 2:3.5.8~dfsg-1ubuntu2 on Ubuntu Server 11.10    .                .          .      .",
-    "   18    \\_ target: 2:3.5.8~dfsg-1ubuntu2 on Ubuntu Server 11.04    .                .          .      ."
-   ]
+   "lines": []
   }
  ],
- "synced_at": "2026-12-15T02:50:08.497Z"
+ "synced_at": "2026-12-27T20:04:15.142Z"
 }
