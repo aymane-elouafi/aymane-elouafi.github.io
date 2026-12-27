@@ -122,7 +122,7 @@
       </div>
     </div>
   </header>
-  <main id="main" class="live-page" data-live="recon-agent" data-repo="aymane-elouafi/AI-powered-penetration-testing-agent" data-visual="pipeline" data-ver="2026-12-27T20:04:15.142Z">
+  <main id="main" class="live-page" data-live="recon-agent" data-repo="aymane-elouafi/AI-powered-penetration-testing-agent" data-visual="pipeline" data-ver="2026-12-27T23:54:47.967Z">
 
     <header class="live-hero">
       <div class="live-hero-top">
@@ -226,7 +226,105 @@
         </ol>
       </div>
     </section>
+    <section class="live-section readme-section" aria-labelledby="readme-title">
+      <header class="live-section-head"><h2 id="readme-title">README</h2><p>Synced from <a href="https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent" target="_blank" rel="noopener">aymane-elouafi/AI-powered-penetration-testing-agent</a>.</p></header>
+      <article id="content" class="prose readme">
+<p>An agentic recon &amp; footprinting assistant for <strong>authorized</strong> network pentesting<br>(HTB labs, internal/external engagements). You give it a scope; it scans in-scope<br>hosts, enumerates each service, looks up public exploits for the versions it finds,<br>and writes a report. It runs its tools inside a locked-down Kali container and uses<br>a <strong>local</strong> LLM.</p>
+<blockquote>
+<p><strong>Authorized use only.</strong> The agent refuses any target not in <code>scope.yaml</code>, and the<br>container firewall physically drops traffic to anything out of scope. It performs<br>recon and enumeration only — it does <strong>not</strong> run exploits. Exploit matches in the<br>report are leads for your own manual, authorized follow-up.</p>
+</blockquote>
+<h2>How it works</h2>
+<div class="codeblock"><div class="code-head"><span>Output</span><button class="copy-btn" type="button">Copy</button></div><pre><code>Planner (rules + optional LLM advice)
+  → approval gate (autonomy tier)
+    → Sandbox: validate binary + scope + no shell metachars
+      → Kali container (firewall = scope only)
+        → parse output → state map (SQLite) → findings
+          → Markdown report
+</code></pre></div>
+<p>The design is deliberately <strong>not</strong> &quot;let the model run commands&quot;. A small local model<br>(tested: a 9B on an 8 GB GPU) is not reliable enough to decide what is vulnerable, so:</p>
+<ul>
+<li><strong>Discovery, per-service enumeration and exploit lookup are rule-based</strong> — they always run.</li>
+<li><strong>The LLM only advises</strong> (suggests at most one extra step from the fixed tool list,<br>validated against scope before it can run) and helps write up results.</li>
+<li><strong>Safety is structural, not prompt-based:</strong> an allowlist of binaries, scope checks on<br>every IP in every command, no shell (argv only), and a container that can&#39;t route off-scope.</li>
+</ul>
+<h2>Setup</h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">cd recon-agent
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements.txt
+docker build -t recon-agent-kali:latest kali/      # one-time (large)
+python -m agent.cli doctor                          # check prerequisites
+</code></pre></div>
+<p>Point an OpenAI-compatible local LLM at the defaults (LM Studio on :1234), or set<br><code>RECON_LLM_URL</code> / <code>RECON_LLM_MODEL</code>. The agent runs without an LLM too (rule-based only).</p>
+<h2>Run</h2>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">cp config/scope.example.yaml config/scope.yaml      # then edit targets + authorized_by
+python -m agent.cli run --scope config/scope.yaml   # CLI, asks before gated steps
+</code></pre></div>
+<p>Web UI (start runs, watch live, approve steps, read the report):</p>
+<div class="codeblock"><div class="code-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">uvicorn web.app:app --host 127.0.0.1 --port 8700
+# open http://127.0.0.1:8700
+</code></pre></div>
+<h2>Scope file</h2>
+<p>See <a href="https://github.com/aymane-elouafi/AI-powered-penetration-testing-agent/blob/main/config/scope.example.yaml" target="_blank" rel="noopener"><code>config/scope.example.yaml</code></a>. Key fields: <code>targets</code><br>(CIDRs/IPs), <code>exclude</code>, <code>autonomy</code> (<code>low</code>/<code>medium</code>/<code>high</code> — how much runs without<br>asking; exploitation is never auto), and <code>limits</code>.</p>
+<h2>Autonomy tiers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Tools</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>low</td>
+<td>nmap, host_discovery, whatweb, smb_enum, smb_shares, nmap_nse, dns_axfr, searchsploit</td>
+<td>auto at autonomy ≥ low</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>ffuf directory brute-force, nikto</td>
+<td>auto at autonomy ≥ medium, else asks</td>
+</tr>
+<tr>
+<td>shell</td>
+<td><code>run_command</code> (ad-hoc command, allowed binary)</td>
+<td><strong>always</strong> asks — never auto</td>
+</tr>
+<tr>
+<td>exploit</td>
+<td><code>msf_exploit</code> (validate a known vuln with Metasploit, confirm RCE)</td>
+<td><strong>always</strong> asks (approval button) — never auto</td>
+</tr>
+</tbody></table></div>
+<h2>Knowledge base + web research (the &quot;brain&quot;)</h2>
+<p>Before enumerating a service the planner consults a persistent knowledge base<br>(<code>knowledge</code> table). On a miss, if research is enabled it looks the service up on the<br>web (<code>agent/research.py</code>: SearXNG → page extraction → local-embedding ranking) and<br>saves what it learns as <strong>unverified</strong>, promoting entries that actually produce<br>findings and demoting ones that don&#39;t — so the agent improves across runs. Web text is<br>untrusted: it can only <em>select</em> from a fixed technique vocabulary and is mapped to the<br>tool allow-list; it is never turned into a command. Set <code>research.offline_only: true</code><br>to disable all web access (and for reproducible benchmarks).</p>
+<h2>Restricted shell</h2>
+<p><code>run_command</code> lets the agent (via its LLM advisor) propose a single ad-hoc command for<br>a case the typed tools don&#39;t cover — a specific NSE script, an <code>smbclient</code> action,<br>curling a discovered path. It goes through the exact same gate as everything else<br>(binary on the allow-list, every IP in scope, no shell metacharacters — commands run<br>argv-style, never through a shell) and it <strong>always</strong> requires operator approval.</p>
+<h2>Deep footprinting + exploit validation</h2>
+<p>Each service is enumerated with <strong>several</strong> tools, not one (e.g. a web port runs<br>whatweb + directory brute-force + NSE <code>http-*</code> scripts + nikto; SMB runs enum4linux-ng</p>
+<ul>
+<li>anonymous share listing + <code>smb-vuln-*</code>), and the knowledge base / web research can add<br>more. Where a service fingerprint matches a <strong>curated</strong> vulnerability<br>(<code>agent/exploits.py</code>, e.g. vsftpd 2.3.4, Samba 3.0.20 usermap_script, distccd,<br>UnrealIRCd), the agent can <strong>validate</strong> it: it runs the matching Metasploit module via<br><code>kali/msf-run.sh</code> and proves code execution by running <code>id</code>/<code>uname</code> on any session it<br>opens — a confirmed finding, not a guess.</li>
+</ul>
+<p><strong>This is for authorized labs only.</strong> Exploit validation is tier <code>exploit</code>, which<br><strong>never</strong> runs automatically: every attempt waits in the approval queue (a red card in<br>the web UI) until you approve it, and only ever targets an in-scope host. The scope<br>firewall + command-level scope check still apply, so the exploit can only reach the<br>authorized target. <code>host_network: true</code> in a scope lets the container reach a VM on your<br>own machine&#39;s networks directly (firewall skipped there; scope still enforced in-tool).</p>
+<h2>Layout</h2>
+<div class="codeblock"><div class="code-head"><span>Output</span><button class="copy-btn" type="button">Copy</button></div><pre><code>agent/        scope, sandbox, container, store, tools, parsers, planner, research, llm, engine, cli
+kali/         Dockerfile + firewall.sh + entrypoint.sh (the locked-down toolbox)
+web/          FastAPI app + single-page UI
+config/       scope files
+data/         SQLite DB (state + audit log + knowledge base) + per-run raw tool output
+reports/      generated Markdown reports
+tests/        logic tests (no Docker/LLM/network): python tests/test_core.py (also test_research, test_kb, test_shell)
+</code></pre></div>
+<h2>Status</h2>
+<ul>
+<li><strong>v1</strong> — rule-based flow, typed tools, container sandbox, CLI + web UI, Markdown report.</li>
+<li><strong>v2</strong> — persistent knowledge base + web research (<code>agent/research.py</code>).</li>
+<li><strong>v3</strong> — restricted shell (<code>run_command</code>) with the approval queue.</li>
+<li><strong>v4</strong> — styled HTML reports + history page; deep per-service footprinting; host-network<br>mode for local VMs; Metasploit exploit validation (<code>msf_exploit</code>, approval-gated).</li>
+</ul>
+<p>Planned: cross-run experience weighting, multi-host internal sweeps, benchmark scoring<br>on retired HTB boxes.</p>
 
+      </article>
+    </section>
 
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

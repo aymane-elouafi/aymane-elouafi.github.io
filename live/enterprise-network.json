@@ -66,7 +66,7 @@
    "url": "https://github.com/aymane-elouafi/enterprise-network/commit/eedc8d700492cafc358d760daae2ad542f2eaf15"
   }
  ],
- "readme": "",
+ "readme": "# Enterprise network lab\n\nA virtualized enterprise network built in VMware, documented step by step: pfSense firewall with VLANs and a DMZ, a VLAN-aware Debian switch, Nginx reverse proxy, Squid proxy, Apache/DVWA and Samba servers, a Suricata IDS, then attack simulations to test detection at each layer.\n\n- [Part 1: main installation](part-1-main-installation/Part%201%20-%20Building%20a%20Segmented%20Enterprise%20Lab.md)\n- [Part 2: attack phase](part-2-attack-phase/screenshots) (in progress)\n- [Roadmap](ROADMAP.md)\n- `configs/`: setup scripts for each VM. `diagrams/`: architecture diagram.\n\nLab only: all addresses are private and the vulnerable apps (DVWA) are deliberately insecure.\n",
  "milestones": [
   {
    "id": "1",
@@ -268,5 +268,5 @@
    ]
   }
  ],
- "synced_at": "2026-12-27T20:04:14.014Z"
+ "synced_at": "2026-12-27T23:54:46.805Z"
 }
